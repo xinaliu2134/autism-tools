@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Child Development Milestone Tracker | 儿童发育里程碑追踪器</title>
+<meta name="description" content="Track your child's developmental milestones from 2 months to 5 years. Based on CDC 'Learn the Signs. Act Early.' (2022) and WHO standards. 追踪宝宝发育里程碑，基于CDC和WHO标准。">
+<meta name="keywords" content="child development milestones tracker, baby milestone checklist, CDC milestones, 儿童发育里程碑, 宝宝发育对照表, 发育追踪器">
+<meta name="author" content="Kids Explorer Hub">
+<meta property="og:title" content="Child Development Milestone Tracker | 儿童发育里程碑追踪器">
+<meta property="og:description" content="Track your child's developmental milestones based on CDC and WHO standards.">
+<meta property="og:type" content="website">
+<style>
+:root {
+  --pastel-blue: #B8D4E3;
+  --pastel-pink: #F2C4CE;
+  --pastel-green: #B5D8B2;
+  --pastel-yellow: #F5E6A3;
+  --pastel-purple: #D4B8E0;
+  --pastel-orange: #F5CBA7;
+  --green: #4CAF50;
+  --yellow: #FFC107;
+  --red: #E57373;
+  --bg: #FDF6F0;
+  --card-bg: #FFFFFF;
+  --text: #4A4A4A;
+  --text-light: #7A7A7A;
+  --border: #E8E0DA;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --radius: 16px;
+  --domain-social: #E8A0B5;
+  --domain-language: #7EB8D0;
+  --domain-cognitive: #C4A0D8;
+  --domain-movement: #8CC084;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container { max-width: 800px; margin: 0 auto; padding: 16px; }
+
+header {
+  text-align: center;
+  padding: 32px 16px 24px;
+  background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-blue), var(--pastel-purple));
+  border-radius: 0 0 32px 32px;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+header h1 { font-size: 1.6em; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 4px; }
+header p { color: rgba(255,255,255,0.9); font-size: 0.95em; }
+
+.lang-toggle {
+  position: absolute; top: 12px; right: 16px;
+  background: rgba(255,255,255,0.3); border: none; color: #fff;
+  padding: 6px 14px; border-radius: 20px; cursor: pointer;
+  font-size: 0.85em; font-weight: 600; backdrop-filter: blur(4px);
+  transition: background 0.2s;
+}
+.lang-toggle:hover { background: rgba(255,255,255,0.5); }
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.card h2 {
+  font-size: 1.15em;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon { font-size: 1.3em; }
+
+label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9em; color: var(--text-light); }
+
+input[type="date"], input[type="text"] {
+  width: 100%; padding: 12px 16px; border: 2px solid var(--border);
+  border-radius: 12px; font-size: 1em; color: var(--text);
+  background: #FAFAFA; transition: border-color 0.2s;
+  font-family: inherit;
+}
+input:focus { outline: none; border-color: var(--pastel-blue); background: #fff; }
+
+.input-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.input-row > div { flex: 1; min-width: 200px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 28px; border: none; border-radius: 12px;
+  font-size: 1em; font-weight: 600; cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.2s;
+  font-family: inherit;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-purple));
+  color: #fff; box-shadow: 0 3px 12px rgba(212,184,224,0.4);
+}
+.btn-primary:hover { box-shadow: 0 5px 20px rgba(212,184,224,0.6); }
+
+.btn-secondary {
+  background: var(--pastel-blue); color: #fff;
+  box-shadow: 0 3px 12px rgba(184,212,227,0.4);
+}
+
+.btn-sm { padding: 8px 16px; font-size: 0.85em; border-radius: 10px; }
+
+.btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+
+.age-badge {
+  display: inline-block; background: var(--pastel-purple);
+  color: #fff; padding: 4px 16px; border-radius: 20px;
+  font-size: 0.85em; font-weight: 600;
+}
+
+.age-info {
+  text-align: center; padding: 16px 0;
+  font-size: 1.1em; margin-bottom: 8px;
+}
+.age-info .child-name { color: var(--domain-social); font-weight: 600; }
+
+.domain-section {
+  margin-bottom: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.domain-header {
+  padding: 12px 16px;
+  font-weight: 600;
+  font-size: 0.95em;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.domain-header.social { background: var(--domain-social); }
+.domain-header.language { background: var(--domain-language); }
+.domain-header.cognitive { background: var(--domain-cognitive); }
+.domain-header.movement { background: var(--domain-movement); }
+
+.domain-body { padding: 8px 0; }
+
+.milestone-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 16px;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+.milestone-item:hover { background: #F9F5F2; }
+
+.milestone-item input[type="checkbox"] {
+  width: 22px; height: 22px; margin-top: 2px;
+  accent-color: var(--green); flex-shrink: 0;
+  cursor: pointer;
+}
+
+.milestone-text { font-size: 0.92em; line-height: 1.5; }
+.milestone-text .en { display: block; }
+.milestone-text .zh { display: block; color: var(--text-light); font-size: 0.9em; }
+
+.red-flag { border-left: 3px solid var(--red); background: #FFF5F5; }
+.red-flag .milestone-text .en::after {
+  content: ' ⚠';
+  color: var(--red);
+  font-size: 0.9em;
+}
+
+/* Results Dashboard */
+.dashboard { display: none; }
+
+.progress-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.progress-card {
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+  color: #fff;
+}
+.progress-card.social { background: var(--domain-social); }
+.progress-card.language { background: var(--domain-language); }
+.progress-card.cognitive { background: var(--domain-cognitive); }
+.progress-card.movement { background: var(--domain-movement); }
+
+.progress-card .pct { font-size: 2em; font-weight: 700; }
+.progress-card .domain-label { font-size: 0.8em; opacity: 0.9; margin-top: 4px; }
+
+.progress-bar-container {
+  background: rgba(255,255,255,0.3);
+  border-radius: 8px;
+  height: 8px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.8);
+  transition: width 0.5s ease;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+  margin: 4px;
+}
+.status-green { background: #E8F5E9; color: #2E7D32; }
+.status-yellow { background: #FFF8E1; color: #F57F17; }
+.status-red { background: #FFEBEE; color: #C62828; }
+
+.celebration {
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #FFF9E6, #FFF0F5);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.celebration .emoji { font-size: 2em; margin-bottom: 8px; }
+.celebration p { font-size: 1em; color: var(--text); }
+
+.alert-box {
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.alert-box.warning { background: #FFF3E0; border: 1px solid #FFE0B2; }
+.alert-box.danger { background: #FFEBEE; border: 1px solid #FFCDD2; }
+.alert-box .alert-icon { font-size: 1.3em; flex-shrink: 0; }
+.alert-box .alert-text { font-size: 0.9em; }
+.alert-box .alert-text strong { display: block; margin-bottom: 4px; }
+
+/* History Timeline */
+.history-section { display: none; }
+
+.timeline {
+  position: relative;
+  padding-left: 24px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+.timeline-item {
+  position: relative;
+  padding: 12px 0 12px 16px;
+  border-bottom: 1px solid #F5F0EB;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -20px; top: 18px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--pastel-purple);
+  border: 2px solid #fff;
+}
+.timeline-item .t-date { font-size: 0.8em; color: var(--text-light); }
+.timeline-item .t-age { font-weight: 600; font-size: 0.95em; }
+.timeline-item .t-score {
+  display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap;
+}
+.t-score .t-domain {
+  font-size: 0.75em; padding: 2px 10px; border-radius: 10px; color: #fff;
+}
+.timeline-item .t-actions { margin-top: 6px; }
+.t-delete {
+  background: none; border: none; color: var(--red);
+  font-size: 0.8em; cursor: pointer; padding: 2px 6px;
+}
+.t-delete:hover { text-decoration: underline; }
+
+/* Print styles */
+.print-section { display: none; }
+
+@media print {
+  body { background: #fff; }
+  header, .lang-toggle, .btn-group, .history-section, .no-print { display: none !important; }
+  .print-section { display: block !important; }
+  .card { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+  .dashboard { display: block !important; }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container { padding: 8px; }
+  header { padding: 24px 12px 20px; }
+  header h1 { font-size: 1.3em; }
+  .card { padding: 16px; }
+  .progress-grid { grid-template-columns: 1fr; }
+  .input-row > div { min-width: 100%; }
+}
+
+.hidden { display: none !important; }
+
+.tab-bar {
+  display: flex; gap: 4px; margin-bottom: 16px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 4px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.tab-btn {
+  flex: 1; padding: 10px 8px; border: none;
+  background: transparent; border-radius: 10px;
+  font-size: 0.85em; font-weight: 600;
+  color: var(--text-light); cursor: pointer;
+  transition: all 0.2s; font-family: inherit;
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-purple));
+  color: #fff;
+}
+
+.disclaimer {
+  text-align: center;
+  font-size: 0.75em;
+  color: var(--text-light);
+  padding: 16px;
+  line-height: 1.5;
+}
+
+.age-nav {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  justify-content: center; margin-bottom: 16px;
+}
+.age-nav-btn {
+  padding: 6px 12px; border: 2px solid var(--border);
+  background: #fff; border-radius: 20px;
+  font-size: 0.8em; cursor: pointer;
+  font-family: inherit; color: var(--text);
+  transition: all 0.2s;
+}
+.age-nav-btn:hover { border-color: var(--pastel-purple); }
+.age-nav-btn.active {
+  background: var(--pastel-purple); color: #fff;
+  border-color: var(--pastel-purple);
+}
+.age-nav-btn.completed {
+  background: var(--pastel-green); color: #fff;
+  border-color: var(--pastel-green);
+}
+
+.overall-ring {
+  width: 120px; height: 120px;
+  margin: 0 auto 16px;
+  position: relative;
+}
+.overall-ring svg { transform: rotate(-90deg); }
+.overall-ring .ring-text {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.overall-ring .ring-pct { font-size: 1.8em; font-weight: 700; color: var(--text); }
+.overall-ring .ring-label { font-size: 0.7em; color: var(--text-light); }
+</style>
+</head>
+<body>
+
+<header>
+  <button class="lang-toggle" onclick="toggleLang()" id="langBtn">中文</button>
+  <h1 id="headerTitle">Child Milestone Tracker</h1>
+  <p id="headerSub">Based on CDC &amp; WHO developmental milestones</p>
+</header>
+
+<div class="container">
+  <!-- Tab Bar -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="showTab('check')" id="tabCheck">Checklist</button>
+    <button class="tab-btn" onclick="showTab('results')" id="tabResults">Results</button>
+    <button class="tab-btn" onclick="showTab('history')" id="tabHistory">History</button>
+  </div>
+
+  <!-- CHECK TAB -->
+  <div id="checkTab">
+    <div class="card">
+      <h2><span class="icon">👶</span> <span data-i18n="childInfo">Child Information</span></h2>
+      <div class="input-row">
+        <div>
+          <label data-i18n="nameLabel">Child's Name (optional)</label>
+          <input type="text" id="childName" data-i18n-placeholder="namePlaceholder" placeholder="e.g. Emma">
+        </div>
+        <div>
+          <label data-i18n="birthLabel">Date of Birth</label>
+          <input type="date" id="birthDate">
+        </div>
+      </div>
+      <div id="ageDisplay" class="age-info hidden"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="calculateAge()" id="startBtn">
+          <span data-i18n="startBtn">Show Milestones</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Age Navigation -->
+    <div id="ageNav" class="age-nav hidden"></div>
+
+    <!-- Milestone Checklist -->
+    <div id="milestoneArea"></div>
+  </div>
+
+  <!-- RESULTS TAB -->
+  <div id="resultsTab" class="hidden">
+    <div id="resultsContent"></div>
+  </div>
+
+  <!-- HISTORY TAB -->
+  <div id="historyTab" class="hidden">
+    <div id="historyContent"></div>
+  </div>
+
+  <div class="disclaimer" id="disclaimer">
+    <strong data-i18n="disclaimerTitle">Important Notice</strong><br>
+    <span data-i18n="disclaimerText">This tool is for informational purposes only and does not replace professional medical advice. If you have concerns about your child's development, please consult your pediatrician. Based on CDC "Learn the Signs. Act Early." (2022 updated) and WHO Child Growth Standards.</span>
+  </div>
+</div>
+
+<!-- Print Report -->
+<div class="print-section" id="printReport"></div>
+
+<script>
+// ============================================================
+// MILESTONE DATA — CDC "Learn the Signs. Act Early." 2022
+// ============================================================
+const MILESTONES = {
+  2: {
+    label: { en: "2 Months", zh: "2个月" },
+    social: [
+      { en: "Calms down when spoken to or picked up", zh: "被抱起或和他说话时会安静下来", flag: false },
+      { en: "Looks at your face", zh: "会看你的脸", flag: false },
+      { en: "Seems happy to see you when you walk up to her", zh: "你走近时看起来很开心", flag: false },
+      { en: "Smiles when you talk to or smile at her", zh: "你和他说话或微笑时会笑", flag: false }
+    ],
+    language: [
+      { en: "Makes sounds other than crying", zh: "会发出哭声以外的声音", flag: false },
+      { en: "Reacts to loud sounds", zh: "对大的声音有反应", flag: false }
+    ],
+    cognitive: [
+      { en: "Watches you as you move", zh: "你移动时会用眼睛追随你", flag: false },
+      { en: "Looks at a toy for several seconds", zh: "会看一个玩具好几秒", flag: false }
+    ],
+    movement: [
+      { en: "Holds head up when on tummy", zh: "趴着时能抬头", flag: false },
+      { en: "Moves both arms and both legs", zh: "能活动双臂和双腿", flag: false },
+      { en: "Opens hands briefly", zh: "会短暂地张开双手", flag: false }
+    ],
+    actEarly: [
+      { en: "Doesn't respond to loud sounds", zh: "对大的声音没反应" },
+      { en: "Doesn't watch things as they move", zh: "不会追随移动的物体" },
+      { en: "Doesn't smile at people", zh: "不会对人微笑" },
+      { en: "Doesn't bring hands to mouth", zh: "不会把手放到嘴边" },
+      { en: "Can't hold head up when pushing up on tummy", zh: "趴着时撑不起头" }
+    ]
+  },
+  4: {
+    label: { en: "4 Months", zh: "4个月" },
+    social: [
+      { en: "Smiles on his own to get your attention", zh: "会主动微笑来吸引你的注意", flag: false },
+      { en: "Chuckles (not yet a full laugh) when you try to make her laugh", zh: "你逗他时会咯咯笑（还不是大笑）", flag: false },
+      { en: "Looks at you, moves, or makes sounds to get or keep your attention", zh: "会看你、动作或发声来吸引或保持你的注意", flag: false }
+    ],
+    language: [
+      { en: "Makes sounds like \"oooo\", \"aahh\" (cooing)", zh: "会发出"咕咕""啊啊"的声音", flag: false },
+      { en: "Makes sounds back when you talk to him", zh: "你和他说话时会发声回应", flag: false },
+      { en: "Turns head towards the sound of your voice", zh: "会转头朝向你声音的方向", flag: false }
+    ],
+    cognitive: [
+      { en: "If hungry, opens mouth when she sees breast or bottle", zh: "饿的时候看到乳房或奶瓶会张嘴", flag: false },
+      { en: "Looks at his hands with interest", zh: "会饶有兴趣地看自己的手", flag: false }
+    ],
+    movement: [
+      { en: "Holds head steady without support when you are holding her", zh: "你抱着他时头能稳定不用支撑", flag: false },
+      { en: "Holds a toy when you put it in his hand", zh: "你把玩具放他手里时会握住", flag: false },
+      { en: "Uses her arm to swing at toys", zh: "会用手臂去够玩具", flag: false },
+      { en: "Brings hands to mouth", zh: "会把手放到嘴边", flag: false },
+      { en: "Pushes up onto elbows/forearms when on tummy", zh: "趴着时能用肘/前臂撑起来", flag: false }
+    ],
+    actEarly: [
+      { en: "Doesn't watch things as they move", zh: "不会追随移动的物体" },
+      { en: "Doesn't smile at people", zh: "不会对人微笑" },
+      { en: "Can't hold head steady", zh: "头不能保持稳定" },
+      { en: "Doesn't coo or make sounds", zh: "不会发出咕咕声或其他声音" },
+      { en: "Doesn't bring things to mouth", zh: "不会把东西放到嘴边" }
+    ]
+  },
+  6: {
+    label: { en: "6 Months", zh: "6个月" },
+    social: [
+      { en: "Knows familiar people", zh: "认识熟悉的人", flag: false },
+      { en: "Likes to look at himself in a mirror", zh: "喜欢在镜子里看自己", flag: false },
+      { en: "Laughs", zh: "会大笑", flag: false }
+    ],
+    language: [
+      { en: "Takes turns making sounds with you", zh: "会和你轮流发声", flag: false },
+      { en: "Blows \"raspberries\" (sticks tongue out and blows)", zh: "会吹"嘟嘟"（伸出舌头吹气）", flag: false },
+      { en: "Makes squealing noises", zh: "会发出尖叫声", flag: false }
+    ],
+    cognitive: [
+      { en: "Puts things in her mouth to explore them", zh: "把东西放到嘴里探索", flag: false },
+      { en: "Reaches to grab a toy he wants", zh: "会伸手去拿想要的玩具", flag: false },
+      { en: "Closes lips to show she doesn't want more food", zh: "不想吃了会闭嘴", flag: false }
+    ],
+    movement: [
+      { en: "Rolls from tummy to back", zh: "能从趴着翻到仰躺", flag: false },
+      { en: "Pushes up with straight arms when on tummy", zh: "趴着时能用直臂撑起", flag: false },
+      { en: "Leans on hands to support himself when sitting", zh: "坐着时能用手撑着支持自己", flag: false }
+    ],
+    actEarly: [
+      { en: "Doesn't try to get things that are in reach", zh: "不试着去拿够得着的东西" },
+      { en: "Shows no affection for caregivers", zh: "对照顾者没有感情反应" },
+      { en: "Doesn't respond to sounds around him", zh: "对周围的声音没有反应" },
+      { en: "Doesn't make vowel sounds (\"ah\", \"eh\", \"oh\")", zh: "不会发元音（"啊""呃""哦"）" },
+      { en: "Doesn't roll in either direction", zh: "不会翻身" },
+      { en: "Doesn't laugh or make squealing sounds", zh: "不会大笑或发出尖叫声" }
+    ]
+  },
+  9: {
+    label: { en: "9 Months", zh: "9个月" },
+    social: [
+      { en: "Is shy, clingy, or fearful around strangers", zh: "对陌生人害羞、粘人或害怕", flag: false },
+      { en: "Shows several facial expressions, like happy, sad, angry, and surprised", zh: "会表现出多种面部表情，如高兴、悲伤、生气和惊讶", flag: false },
+      { en: "Looks when you call her name", zh: "叫他名字时会看", flag: true },
+      { en: "Reacts when you leave (looks, reaches for you, or cries)", zh: "你离开时有反应（看、伸手或哭）", flag: false },
+      { en: "Smiles or laughs when you play peek-a-boo", zh: "你玩躲猫猫时会笑", flag: false }
+    ],
+    language: [
+      { en: "Makes different sounds like \"mamamama\" and \"babababa\"", zh: "会发出不同的声音如"妈妈妈妈""爸爸爸爸"", flag: false },
+      { en: "Lifts arms up to be picked up", zh: "举起双臂要被抱起", flag: false }
+    ],
+    cognitive: [
+      { en: "Looks for objects when dropped out of sight (like his spoon or toy)", zh: "东西掉到看不见的地方会寻找（如勺子或玩具）", flag: false },
+      { en: "Bangs two things together", zh: "会把两个东西碰在一起", flag: false }
+    ],
+    movement: [
+      { en: "Gets to a sitting position by herself", zh: "能自己坐起来", flag: false },
+      { en: "Moves things from one hand to the other hand", zh: "能把东西从一只手换到另一只手", flag: false },
+      { en: "Uses fingers to \"rake\" food towards himself", zh: "会用手指"耙"食物到自己面前", flag: false },
+      { en: "Sits without support", zh: "能不用支撑地坐着", flag: false }
+    ],
+    actEarly: [
+      { en: "Doesn't bear weight on legs with support", zh: "有支撑时也不能承受腿部重量" },
+      { en: "Doesn't sit with help", zh: "有帮助也坐不住" },
+      { en: "Doesn't babble (\"mama\", \"baba\", \"dada\")", zh: "不会发出"妈妈""爸爸""哒哒"等声音" },
+      { en: "Doesn't play any back-and-forth games", zh: "不会玩任何互动游戏" },
+      { en: "Doesn't respond to own name", zh: "对自己的名字没有反应" },
+      { en: "Doesn't seem to recognize familiar people", zh: "似乎不认识熟悉的人" }
+    ]
+  },
+  12: {
+    label: { en: "12 Months", zh: "12个月（1岁）" },
+    social: [
+      { en: "Plays games with you, like pat-a-cake", zh: "会和你玩拍手游戏等", flag: false },
+      { en: "Waves \"bye-bye\"", zh: "会挥手说"再见"", flag: false },
+      { en: "Calls a parent \"mama\" or \"dada\" or another special name", zh: "会叫爸爸妈妈或其他称呼", flag: false },
+      { en: "Understands \"no\" (pauses briefly or stops when you say it)", zh: "理解"不"（你说时会短暂停下）", flag: false }
+    ],
+    language: [
+      { en: "Waves \"bye-bye\"", zh: "会挥手说"再见"", flag: false },
+      { en: "Calls a parent \"mama\" or \"dada\" or another special name", zh: "会叫"妈妈""爸爸"或其他特别称呼", flag: true },
+      { en: "Understands \"no\" (pauses briefly or stops when you say it)", zh: "理解"不"（你说时会短暂停下）", flag: false }
+    ],
+    cognitive: [
+      { en: "Puts something in a container, like a block in a cup", zh: "会把东西放进容器里，如把积木放进杯子", flag: false },
+      { en: "Looks for things he sees you hide, like a toy under a blanket", zh: "会找你藏起来的东西，如毯子下的玩具", flag: false }
+    ],
+    movement: [
+      { en: "Pulls up to stand", zh: "能抓着东西拉起自己站立", flag: false },
+      { en: "Walks holding on to furniture", zh: "扶着家具走路", flag: false },
+      { en: "Drinks from a cup without a lid, as you hold it", zh: "你拿着时能从没有盖的杯子喝水", flag: false },
+      { en: "Picks things up between thumb and pointer finger, like small bits of food", zh: "能用拇指和食指捡东西，如小块食物", flag: false }
+    ],
+    actEarly: [
+      { en: "Doesn't crawl", zh: "不会爬" },
+      { en: "Can't stand when supported", zh: "有支撑也站不起来" },
+      { en: "Doesn't search for things that she sees you hide", zh: "不会找你藏起来的东西" },
+      { en: "Doesn't say single words like \"mama\" or \"dada\"", zh: "不会说"妈妈""爸爸"等单词" },
+      { en: "Doesn't learn gestures like waving or shaking head", zh: "不会学挥手或摇头等手势" },
+      { en: "Doesn't point to things", zh: "不会用手指东西" },
+      { en: "Loses skills he once had", zh: "丢失了以前会的能力" }
+    ]
+  },
+  15: {
+    label: { en: "15 Months", zh: "15个月" },
+    social: [
+      { en: "Copies other children while playing, like taking toys out of a container when another child does", zh: "玩耍时会模仿其他孩子，如看到别人把玩具拿出来也会这样做", flag: false },
+      { en: "Shows you an object she likes", zh: "会给你看他喜欢的东西", flag: false },
+      { en: "Claps when excited", zh: "兴奋时会拍手", flag: false },
+      { en: "Hugs stuffed doll or other toy", zh: "会抱毛绒玩具或其他玩具", flag: false },
+      { en: "Shows you affection (hugs, cuddles, or kisses you)", zh: "会向你表达感情（拥抱、依偎或亲你）", flag: false }
+    ],
+    language: [
+      { en: "Tries to say one or two words besides \"mama\" or \"dada\", like \"ba\" for ball or \"da\" for dog", zh: "试着说一两个"妈妈""爸爸"以外的词，如"球""狗"", flag: true },
+      { en: "Looks at a familiar object when you name it", zh: "你说出一个熟悉物品的名字时会看", flag: false },
+      { en: "Follows directions given with both a gesture and words", zh: "能跟随手势加语言的指令", flag: false },
+      { en: "Points to ask for something or to get help", zh: "用手指来要东西或寻求帮助", flag: false }
+    ],
+    cognitive: [
+      { en: "Tries to use things the right way, like a phone, cup, or book", zh: "试着正确使用东西，如电话、杯子或书", flag: false },
+      { en: "Stacks at least two small objects, like blocks", zh: "能叠起至少两个小东西，如积木", flag: false }
+    ],
+    movement: [
+      { en: "Takes a few steps on his own", zh: "能自己走几步", flag: false },
+      { en: "Uses fingers to feed herself some food", zh: "能用手指自己吃些食物", flag: false }
+    ],
+    actEarly: [
+      { en: "Doesn't point to show you something interesting", zh: "不会用手指给你看有趣的东西" },
+      { en: "Doesn't have at least 3 words", zh: "不会说至少3个词" },
+      { en: "Doesn't copy others", zh: "不会模仿别人" },
+      { en: "Doesn't gain new words", zh: "不会学新词" },
+      { en: "Doesn't notice or mind when a caregiver leaves or returns", zh: "照顾者离开或回来时没有反应" },
+      { en: "Loses skills he once had", zh: "丢失了以前会的能力" }
+    ]
+  },
+  18: {
+    label: { en: "18 Months", zh: "18个月（1岁半）" },
+    social: [
+      { en: "Moves away from you, but looks to make sure you are close by", zh: "会离开你，但会回头确认你在附近", flag: false },
+      { en: "Points to show you something interesting", zh: "用手指给你看有趣的东西", flag: false },
+      { en: "Puts hands out for you to wash them", zh: "把手伸出来让你洗", flag: false },
+      { en: "Looks at a few pages in a book with you", zh: "和你一起看书翻几页", flag: false },
+      { en: "Helps you dress him by pushing arm through sleeve or lifting up foot", zh: "帮你穿衣，如把手伸进袖子或抬脚", flag: false }
+    ],
+    language: [
+      { en: "Tries to say three or more words besides \"mama\" or \"dada\"", zh: "试着说三个或更多"妈妈""爸爸"以外的词", flag: true },
+      { en: "Follows one-step directions without any gestures, like giving you the toy when you say \"Give it to me\"", zh: "能在没有手势的情况下跟随一步指令，如你说"给我"时会给你玩具", flag: false }
+    ],
+    cognitive: [
+      { en: "Copies you doing chores, like sweeping with a broom", zh: "会模仿你做家务，如用扫帚扫地", flag: false },
+      { en: "Plays with toys in a simple way, like pushing a toy car", zh: "会简单地玩玩具，如推玩具车", flag: false }
+    ],
+    movement: [
+      { en: "Walks without holding on to anyone or anything", zh: "能不扶任何人或东西地走路", flag: false },
+      { en: "Scribbles", zh: "会涂鸦", flag: false },
+      { en: "Drinks from a cup without a lid and may spill sometimes", zh: "能用没有盖的杯子喝水，偶尔会洒", flag: false },
+      { en: "Feeds herself with her fingers", zh: "会用手指自己吃东西", flag: false },
+      { en: "Tries to use a spoon", zh: "试着用勺子", flag: false },
+      { en: "Climbs on and off a couch or chair without help", zh: "能不用帮助地上下沙发或椅子", flag: false }
+    ],
+    actEarly: [
+      { en: "Doesn't point to show you things", zh: "不会用手指给你看东西" },
+      { en: "Can't walk", zh: "不会走路" },
+      { en: "Doesn't know what familiar things are for", zh: "不知道熟悉的东西有什么用" },
+      { en: "Doesn't copy others", zh: "不会模仿别人" },
+      { en: "Doesn't have at least 6 words", zh: "不会说至少6个词" },
+      { en: "Doesn't notice or mind when a caregiver leaves or returns", zh: "照顾者离开或回来时没有反应" },
+      { en: "Loses skills he once had", zh: "丢失了以前会的能力" }
+    ]
+  },
+  24: {
+    label: { en: "2 Years", zh: "2岁" },
+    social: [
+      { en: "Notices when others are hurt or upset, like pausing or looking sad when someone is crying", zh: "注意到别人受伤或不高兴，如看到有人哭会停下来或看起来难过", flag: false },
+      { en: "Looks at your face to see how to react in a new situation", zh: "在新环境中看你的脸来判断如何反应", flag: false }
+    ],
+    language: [
+      { en: "Points to things in a book when you ask, like \"Where is the bear?\"", zh: "你问的时候会指书里的东西，如"熊在哪里？"", flag: false },
+      { en: "Says at least two words together, like \"More milk\"", zh: "能说至少两个词的组合，如"还要奶"", flag: true },
+      { en: "Points to at least two body parts when you ask him to show you", zh: "你问时能指出至少两个身体部位", flag: false },
+      { en: "Uses more gestures than just waving and pointing, like blowing a kiss or nodding yes", zh: "会使用更多手势，不只是挥手和指，如飞吻或点头", flag: false }
+    ],
+    cognitive: [
+      { en: "Holds something in one hand while using the other hand; for example, holding a container and taking a lid off", zh: "一只手拿着东西，另一只手在用，如拿着容器取盖子", flag: false },
+      { en: "Tries to use switches, knobs, or buttons on a toy", zh: "试着使用玩具上的开关、旋钮或按钮", flag: false },
+      { en: "Plays with more than one toy at the same time, like putting toy food on a toy plate", zh: "同时玩多个玩具，如把玩具食物放到玩具盘子上", flag: false }
+    ],
+    movement: [
+      { en: "Kicks a ball", zh: "会踢球", flag: false },
+      { en: "Runs", zh: "会跑", flag: false },
+      { en: "Walks (not climbs) up a few stairs with or without help", zh: "能走（不是爬）上几个台阶，有或没有帮助", flag: false },
+      { en: "Eats with a spoon", zh: "会用勺子吃东西", flag: false }
+    ],
+    actEarly: [
+      { en: "Doesn't use 2-word phrases (like \"drink milk\")", zh: "不会说两个词的短语（如"喝奶"）" },
+      { en: "Doesn't know what to do with common things, like a brush, phone, fork, spoon", zh: "不知道如何使用常见物品，如刷子、电话、叉子、勺子" },
+      { en: "Doesn't copy actions and words", zh: "不会模仿动作和语言" },
+      { en: "Doesn't follow simple instructions", zh: "不能跟随简单的指令" },
+      { en: "Doesn't walk steadily", zh: "走路不稳" },
+      { en: "Loses skills he once had", zh: "丢失了以前会的能力" }
+    ]
+  },
+  30: {
+    label: { en: "30 Months", zh: "30个月（2岁半）" },
+    social: [
+      { en: "Plays next to other children and sometimes plays with them", zh: "在其他孩子旁边玩，有时和他们一起玩", flag: false },
+      { en: "Shows you what she can do by saying \"Look at me!\"", zh: "会说"看我！"来展示他能做的事", flag: false },
+      { en: "Follows simple routines when told, like helping to pick up toys when you say \"It's clean-up time\"", zh: "被告知时能遵循简单的规则，如你说"该收拾了"时帮忙收玩具", flag: false }
+    ],
+    language: [
+      { en: "Says about 50 words", zh: "会说大约50个词", flag: false },
+      { en: "Says two or more words together, with one action word, like \"Doggie run\"", zh: "能说两个或更多词的组合，包含一个动词，如"狗跑"", flag: false },
+      { en: "Names things in a book when you point and ask \"What is this?\"", zh: "你指着书问"这是什么？"时能说出名字", flag: false },
+      { en: "Says words like \"I\", \"me\", or \"we\"", zh: "会说"我""我们"等词", flag: false }
+    ],
+    cognitive: [
+      { en: "Uses things to pretend, like feeding a toy bear with a toy bottle", zh: "会假装，如用玩具奶瓶喂玩具熊", flag: false },
+      { en: "Shows simple problem-solving skills, like standing on a small stool to reach something", zh: "表现出简单的解决问题能力，如站在小凳子上去够东西", flag: false },
+      { en: "Follows two-step instructions like \"Put the toy down and close the door\"", zh: "能跟随两步指令，如"把玩具放下，关上门"", flag: false },
+      { en: "Shows he knows at least one color, like pointing to a red crayon when you ask \"Which one is red?\"", zh: "表明他至少认识一种颜色，如你问"哪个是红色？"时会指", flag: false }
+    ],
+    movement: [
+      { en: "Uses hands to twist things, like turning doorknobs or unscrewing lids", zh: "会用手扭东西，如转门把手或拧瓶盖", flag: false },
+      { en: "Takes some clothes off by himself, like loose pants or an open jacket", zh: "能自己脱一些衣服，如松的裤子或开着的夹克", flag: false },
+      { en: "Jumps off the ground with both feet", zh: "双脚能离地跳", flag: false },
+      { en: "Turns book pages, one at a time", zh: "能一页一页地翻书", flag: false }
+    ],
+    actEarly: [
+      { en: "Doesn't use 2-word phrases", zh: "不会说两个词的短语" },
+      { en: "Doesn't know what to do with common things", zh: "不知道常见物品的用法" },
+      { en: "Doesn't copy actions and words", zh: "不会模仿动作和语言" },
+      { en: "Doesn't follow simple instructions", zh: "不能跟随简单的指令" },
+      { en: "Doesn't walk steadily", zh: "走路不稳" },
+      { en: "Loses skills she once had", zh: "丢失了以前会的能力" }
+    ]
+  },
+  36: {
+    label: { en: "3 Years", zh: "3岁" },
+    social: [
+      { en: "Calms down within 10 minutes after you leave her, like at a childcare drop-off", zh: "你离开后10分钟内能平静下来，如送到幼儿园", flag: false },
+      { en: "Notices other children and joins them to play", zh: "注意到其他孩子并加入他们玩", flag: false }
+    ],
+    language: [
+      { en: "Talks with you in conversation using at least two back-and-forth exchanges", zh: "能和你对话，至少两个来回", flag: false },
+      { en: "Asks \"who\", \"what\", \"where\", or \"why\" questions, like \"Where is mommy/daddy?\"", zh: "会问"谁""什么""哪里""为什么"的问题，如"妈妈在哪里？"", flag: false },
+      { en: "Says what action is happening in a picture or book when asked, like \"running\", \"eating\", or \"playing\"", zh: "被问到时能说出图片或书中的动作，如"跑""吃""玩"", flag: false },
+      { en: "Says first name, when asked", zh: "被问时能说出自己的名字", flag: false },
+      { en: "Talks well enough for others to understand, most of the time", zh: "说话大部分时候别人能听懂", flag: false }
+    ],
+    cognitive: [
+      { en: "Draws a circle, when you show him how", zh: "你示范后会画圆", flag: false },
+      { en: "Avoids touching hot objects, like a stove, when you warn her", zh: "你警告时会避免碰烫的东西，如炉子", flag: false }
+    ],
+    movement: [
+      { en: "Strings items together, like large beads or macaroni", zh: "能把东西串在一起，如大珠子或通心粉", flag: false },
+      { en: "Puts on some clothes by himself, like loose pants or a jacket", zh: "能自己穿一些衣服，如松的裤子或夹克", flag: false },
+      { en: "Uses a fork", zh: "会用叉子", flag: false }
+    ],
+    actEarly: [
+      { en: "Falls down a lot or has trouble with stairs", zh: "经常摔倒或上楼梯困难" },
+      { en: "Drools or has very unclear speech", zh: "流口水或说话很不清楚" },
+      { en: "Can't work simple toys (such as peg boards, simple puzzles, turning handle)", zh: "不会玩简单的玩具（如插板、简单拼图、转动手柄）" },
+      { en: "Doesn't speak in sentences", zh: "不会说完整的句子" },
+      { en: "Doesn't understand simple instructions", zh: "不理解简单的指令" },
+      { en: "Doesn't play pretend or make-believe", zh: "不会假装玩或想象游戏" },
+      { en: "Doesn't want to play with other children or with toys", zh: "不想和其他孩子或玩具玩" },
+      { en: "Doesn't make eye contact", zh: "不会眼神接触" },
+      { en: "Loses skills he once had", zh: "丢失了以前会的能力" }
+    ]
+  },
+  48: {
+    label: { en: "4 Years", zh: "4岁" },
+    social: [
+      { en: "Pretends to be something else during play (teacher, superhero, dog)", zh: "玩耍时会假扮别人（老师、超级英雄、狗）", flag: false },
+      { en: "Asks to go play with children if none are around, like \"Can I play with Alex?\"", zh: "周围没有孩子时会要求去找人玩，如"我能和小明玩吗？"", flag: false },
+      { en: "Comforts others who are hurt or sad, like hugging a crying friend", zh: "安慰受伤或难过的人，如拥抱哭泣的朋友", flag: false },
+      { en: "Avoids danger, like not jumping from tall heights at the playground", zh: "会避开危险，如不从高处跳下", flag: false },
+      { en: "Likes to be a \"helper\"", zh: "喜欢当"小帮手"", flag: false },
+      { en: "Changes behavior based on where she is (place of worship, library, playground)", zh: "能根据场合改变行为（礼堂、图书馆、操场）", flag: false }
+    ],
+    language: [
+      { en: "Says sentences with four or more words", zh: "能说四个词或更多的句子", flag: false },
+      { en: "Says some words from a song, story, or nursery rhyme", zh: "能说出歌曲、故事或儿歌中的一些词", flag: false },
+      { en: "Talks about at least one thing that happened during the day, like \"I played soccer\"", zh: "能说出白天发生的至少一件事，如"我踢足球了"", flag: false },
+      { en: "Answers simple questions like \"What is a coat for?\" or \"What is a crayon for?\"", zh: "能回答简单问题，如"外套是干什么用的？""蜡笔是干什么用的？"", flag: false }
+    ],
+    cognitive: [
+      { en: "Names a few colors of items", zh: "能说出一些物品的颜色", flag: false },
+      { en: "Tells you what comes next in a well-known story", zh: "能说出熟悉故事接下来会发生什么", flag: false },
+      { en: "Draws a person with 3 or more body parts", zh: "能画出有3个或更多身体部位的人", flag: false }
+    ],
+    movement: [
+      { en: "Catches a large ball most of the time", zh: "大多数时候能接住大球", flag: false },
+      { en: "Serves himself food or pours water, with adult supervision", zh: "在大人看着时能自己盛食物或倒水", flag: false },
+      { en: "Unbuttons some buttons", zh: "能解开一些扣子", flag: false },
+      { en: "Holds crayon or pencil between fingers and thumb (not a fist)", zh: "用手指和拇指握蜡笔或铅笔（不是拳头握法）", flag: false }
+    ],
+    actEarly: [
+      { en: "Can't jump in place", zh: "不能原地跳" },
+      { en: "Has trouble scribbling", zh: "涂鸦有困难" },
+      { en: "Shows no interest in interactive games or make-believe", zh: "对互动游戏或假装游戏没兴趣" },
+      { en: "Ignores other children or doesn't respond to people outside the family", zh: "忽视其他孩子或对家人以外的人没有反应" },
+      { en: "Resists dressing, sleeping, and using the toilet", zh: "抗拒穿衣、睡觉和上厕所" },
+      { en: "Can't retell a favorite story", zh: "不能复述喜欢的故事" },
+      { en: "Doesn't follow 3-part commands", zh: "不能跟随三步指令" },
+      { en: "Doesn't understand \"same\" and \"different\"", zh: "不理解"相同"和"不同"" },
+      { en: "Doesn't use \"me\" and \"you\" correctly", zh: "不会正确使用"我"和"你"" },
+      { en: "Speaks unclearly", zh: "说话不清楚" },
+      { en: "Loses skills he once had", zh: "丢失了以前会的能力" }
+    ]
+  },
+  60: {
+    label: { en: "5 Years", zh: "5岁" },
+    social: [
+      { en: "Follows rules or takes turns when playing games with other children", zh: "和其他孩子玩游戏时能遵守规则或轮流", flag: false },
+      { en: "Sings, dances, or acts for you", zh: "会给你唱歌、跳舞或表演", flag: false },
+      { en: "Does simple chores at home, like matching socks or clearing the table after eating", zh: "会做简单的家务，如配对袜子或吃完饭收拾桌子", flag: false }
+    ],
+    language: [
+      { en: "Tells a story she heard or made up with at least 2 events. For example, a cat was stuck in a tree and a firefighter saved it", zh: "能讲述听到或编造的故事，至少包含两个事件，如"猫被困在树上，消防员救了它"", flag: false },
+      { en: "Answers simple questions about a book or story after you read or tell it to him", zh: "你读或讲故事后能回答简单的问题", flag: false },
+      { en: "Keeps a conversation going with more than 3 back-and-forth exchanges", zh: "能保持超过三个来回的对话", flag: false },
+      { en: "Uses or recognizes simple rhymes (bat-cat, ball-tall)", zh: "会使用或识别简单的押韵（猫-毛，花-瓜）", flag: false }
+    ],
+    cognitive: [
+      { en: "Counts to 10", zh: "能数到10", flag: false },
+      { en: "Names some numbers between 1 and 5 when you point to them", zh: "你指着1到5之间的数字时能说出来", flag: false },
+      { en: "Uses words about time, like \"yesterday\", \"tomorrow\", \"morning\", or \"night\"", zh: "会使用关于时间的词，如"昨天""明天""早上""晚上"", flag: false },
+      { en: "Pays attention for 5 to 10 minutes during activities. For example, during story time or making arts and crafts", zh: "能在活动中集中注意力5到10分钟，如听故事或做手工", flag: false },
+      { en: "Writes some letters in her name", zh: "能写出名字中的一些字母", flag: false },
+      { en: "Names some letters when you point to them", zh: "你指着字母时能说出一些", flag: false }
+    ],
+    movement: [
+      { en: "Buttons some buttons", zh: "能扣上一些扣子", flag: false },
+      { en: "Hops on one foot", zh: "能单脚跳", flag: false }
+    ],
+    actEarly: [
+      { en: "Doesn't show a wide range of emotions", zh: "不会表现出各种情绪" },
+      { en: "Shows extreme behavior (unusually fearful, aggressive, shy, or sad)", zh: "表现出极端行为（异常恐惧、攻击性、害羞或悲伤）" },
+      { en: "Is unusually withdrawn and not active", zh: "异常退缩和不活跃" },
+      { en: "Is easily distracted, has trouble focusing on one activity for more than 5 minutes", zh: "容易分心，难以专注一项活动超过5分钟" },
+      { en: "Doesn't respond to people, or responds only superficially", zh: "不回应别人，或只是表面地回应" },
+      { en: "Can't tell what's real and what's make-believe", zh: "分不清真实和假想" },
+      { en: "Doesn't play a variety of games and activities", zh: "不会玩各种游戏和活动" },
+      { en: "Can't give first and last name", zh: "不能说出自己的姓名" },
+      { en: "Doesn't use plurals or past tense properly", zh: "不能正确使用复数或过去式" },
+      { en: "Doesn't talk about daily activities or experiences", zh: "不会谈论日常活动或经历" },
+      { en: "Doesn't draw pictures", zh: "不会画画" },
+      { en: "Can't brush teeth, wash and dry hands, or get undressed without help", zh: "不能自己刷牙、洗手擦干或脱衣服" },
+      { en: "Loses skills he once had", zh: "丢失了以前会的能力" }
+    ]
+  }
+};
+
+const AGE_RANGES = [2, 4, 6, 9, 12, 15, 18, 24, 30, 36, 48, 60];
+
+// ============================================================
+// I18N
+// ============================================================
+let lang = localStorage.getItem('ms_lang') || 'en';
+
+const I18N = {
+  en: {
+    headerTitle: "Child Milestone Tracker",
+    headerSub: "Based on CDC & WHO developmental milestones",
+    childInfo: "Child Information",
+    nameLabel: "Child's Name (optional)",
+    birthLabel: "Date of Birth",
+    namePlaceholder: "e.g. Emma",
+    startBtn: "Show Milestones",
+    tabCheck: "Checklist",
+    tabResults: "Results",
+    tabHistory: "History",
+    ageText: "is {age}",
+    ageMonths: "{m} months old",
+    ageYears: "{y} year(s) and {m} month(s) old",
+    yourChild: "Your child",
+    domainSocial: "Social / Emotional",
+    domainLanguage: "Language / Communication",
+    domainCognitive: "Cognitive",
+    domainMovement: "Movement / Physical",
+    saveBtn: "Save Check-in",
+    printBtn: "Print Report",
+    resetBtn: "Reset",
+    viewResults: "View Results",
+    saved: "Saved!",
+    noHistory: "No check-in history yet. Complete a milestone checklist and save it to start tracking!",
+    historyTitle: "Check-in History",
+    deleteConfirm: "Delete this check-in?",
+    actEarlyTitle: "\"Act Early\" Red Flags",
+    actEarlyIntro: "These are signs to discuss with your pediatrician:",
+    celebrateTitle: "Great Progress!",
+    celebrateText: "{name} is doing wonderfully! Keep up the great work.",
+    onTrack: "On Track",
+    monitor: "Monitor",
+    discuss: "Discuss with Doctor",
+    overallProgress: "Overall Progress",
+    domainBreakdown: "Progress by Domain",
+    milestonesFor: "Milestones for",
+    actEarlySection: "\"Act Early\" — Discuss These With Your Doctor",
+    printTitle: "Developmental Milestone Report",
+    printDate: "Report Date",
+    printChild: "Child",
+    printAge: "Age",
+    printRef: "References: CDC \"Learn the Signs. Act Early.\" (2022); WHO Child Growth Standards",
+    disclaimerTitle: "Important Notice",
+    disclaimerText: "This tool is for informational purposes only and does not replace professional medical advice. If you have concerns about your child's development, please consult your pediatrician. Based on CDC \"Learn the Signs. Act Early.\" (2022 updated) and WHO Child Growth Standards.",
+    langBtn: "中文",
+    closestAge: "Showing milestones for the closest checkpoint:",
+    deleteAll: "Clear All History",
+    deleteAllConfirm: "Delete all check-in history? This cannot be undone.",
+    skillLoss: "Loss of previously acquired skills at any age is a red flag — talk to your doctor immediately.",
+    noMilestones: "Enter your child's birthdate to see age-appropriate milestones.",
+    tooYoung: "Your child is under 2 months. The first milestone checkpoint is at 2 months.",
+    tooOld: "Your child is over 5 years. This tracker covers ages 2 months to 5 years."
+  },
+  zh: {
+    headerTitle: "儿童发育里程碑追踪器",
+    headerSub: "基于CDC和WHO儿童发育标准",
+    childInfo: "孩子信息",
+    nameLabel: "孩子姓名（选填）",
+    birthLabel: "出生日期",
+    namePlaceholder: "例：小明",
+    startBtn: "查看里程碑",
+    tabCheck: "检查清单",
+    tabResults: "结果",
+    tabHistory: "历史记录",
+    ageText: "{age}",
+    ageMonths: "{m}个月",
+    ageYears: "{y}岁{m}个月",
+    yourChild: "您的孩子",
+    domainSocial: "社交 / 情感",
+    domainLanguage: "语言 / 交流",
+    domainCognitive: "认知",
+    domainMovement: "运动 / 体能",
+    saveBtn: "保存记录",
+    printBtn: "打印报告",
+    resetBtn: "重置",
+    viewResults: "查看结果",
+    saved: "已保存！",
+    noHistory: "还没有检查记录。完成里程碑清单并保存来开始追踪！",
+    historyTitle: "检查历史",
+    deleteConfirm: "删除这条记录？",
+    actEarlyTitle: ""及早行动"警示",
+    actEarlyIntro: "以下迹象需要与儿科医生讨论：",
+    celebrateTitle: "进展很好！",
+    celebrateText: "{name}做得非常好！继续加油。",
+    onTrack: "发育正常",
+    monitor: "需关注",
+    discuss: "建议就医",
+    overallProgress: "总体进展",
+    domainBreakdown: "各领域进展",
+    milestonesFor: "里程碑 —",
+    actEarlySection: ""及早行动" — 请与医生讨论以下问题",
+    printTitle: "发育里程碑报告",
+    printDate: "报告日期",
+    printChild: "孩子",
+    printAge: "年龄",
+    printRef: "参考：CDC"了解标志，及早行动"(2022)；WHO儿童生长标准",
+    disclaimerTitle: "重要提示",
+    disclaimerText: "本工具仅供参考，不能替代专业医学建议。如果您对孩子的发育有任何疑虑，请咨询儿科医生。基于CDC"了解标志，及早行动"(2022更新版)和WHO儿童生长标准。",
+    langBtn: "EN",
+    closestAge: "显示最接近的检查节点里程碑：",
+    deleteAll: "清除所有记录",
+    deleteAllConfirm: "删除所有检查记录？此操作无法撤销。",
+    skillLoss: "在任何年龄丢失以前会的能力都是警示信号——请立即咨询医生。",
+    noMilestones: "输入孩子的出生日期来查看对应年龄的里程碑。",
+    tooYoung: "您的孩子不到2个月。第一个里程碑检查点是2个月。",
+    tooOld: "您的孩子超过5岁。本追踪器覆盖2个月到5岁。"
+  }
+};
+
+function t(key) { return I18N[lang][key] || I18N.en[key] || key; }
+
+function toggleLang() {
+  lang = lang === 'en' ? 'zh' : 'en';
+  localStorage.setItem('ms_lang', lang);
+  applyLang();
+  if (currentAgeKey) renderMilestones(currentAgeKey);
+  if (document.getElementById('resultsTab').classList.contains('hidden') === false) showResults();
+  if (document.getElementById('historyTab').classList.contains('hidden') === false) renderHistory();
+}
+
+function applyLang() {
+  document.getElementById('langBtn').textContent = t('langBtn');
+  document.getElementById('headerTitle').textContent = t('headerTitle');
+  document.getElementById('headerSub').textContent = t('headerSub');
+  document.getElementById('tabCheck').textContent = t('tabCheck');
+  document.getElementById('tabResults').textContent = t('tabResults');
+  document.getElementById('tabHistory').textContent = t('tabHistory');
+  document.getElementById('startBtn').querySelector('[data-i18n]').textContent = t('startBtn');
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (key && I18N[lang][key]) el.textContent = I18N[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (key && I18N[lang][key]) el.placeholder = I18N[lang][key];
+  });
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  renderAgeNav();
+}
+
+// ============================================================
+// STATE
+// ============================================================
+let currentAgeKey = null;
+let checkedItems = {};
+
+function getClosestAge(months) {
+  if (months < 2) return null;
+  if (months > 66) return null;
+  let closest = AGE_RANGES[0];
+  for (const age of AGE_RANGES) {
+    if (months >= age) closest = age;
+    else break;
+  }
+  return closest;
+}
+
+function calculateAge() {
+  const bd = document.getElementById('birthDate').value;
+  if (!bd) return;
+  const birth = new Date(bd);
+  const now = new Date();
+  let months = (now.getFullYear() - birth.getFullYear()) * 12 + (now.getMonth() - birth.getMonth());
+  if (now.getDate() < birth.getDate()) months--;
+  if (months < 0) months = 0;
+
+  const name = document.getElementById('childName').value.trim();
+  const display = document.getElementById('ageDisplay');
+  display.classList.remove('hidden');
+
+  if (months < 2) {
+    display.innerHTML = `<p>${t('tooYoung')}</p>`;
+    document.getElementById('milestoneArea').innerHTML = '';
+    document.getElementById('ageNav').classList.add('hidden');
+    currentAgeKey = null;
+    return;
+  }
+  if (months > 66) {
+    display.innerHTML = `<p>${t('tooOld')}</p>`;
+    document.getElementById('milestoneArea').innerHTML = '';
+    document.getElementById('ageNav').classList.add('hidden');
+    currentAgeKey = null;
+    return;
+  }
+
+  const years = Math.floor(months / 12);
+  const rem = months % 12;
+  let ageStr;
+  if (years === 0) ageStr = t('ageMonths').replace('{m}', months);
+  else ageStr = t('ageYears').replace('{y}', years).replace('{m}', rem);
+
+  const nameHtml = name ? `<span class="child-name">${escHtml(name)}</span> ` : `${t('yourChild')} `;
+  display.innerHTML = `<p>${nameHtml}${t('ageText').replace('{age}', ageStr)}</p>`;
+
+  const ageKey = getClosestAge(months);
+  currentAgeKey = ageKey;
+
+  document.getElementById('ageNav').classList.remove('hidden');
+  renderAgeNav();
+  renderMilestones(ageKey);
+}
+
+function renderAgeNav() {
+  const nav = document.getElementById('ageNav');
+  if (nav.classList.contains('hidden')) return;
+  const history = JSON.parse(localStorage.getItem('ms_history') || '[]');
+  const completedAges = new Set(history.map(h => h.ageKey));
+
+  nav.innerHTML = AGE_RANGES.map(age => {
+    const ms = MILESTONES[age];
+    const label = lang === 'zh' ? ms.label.zh : ms.label.en;
+    const active = age === currentAgeKey ? ' active' : '';
+    const completed = completedAges.has(age) && age !== currentAgeKey ? ' completed' : '';
+    return `<button class="age-nav-btn${active}${completed}" onclick="switchAge(${age})">${label}</button>`;
+  }).join('');
+}
+
+function switchAge(age) {
+  currentAgeKey = age;
+  renderAgeNav();
+  renderMilestones(age);
+}
+
+function renderMilestones(ageKey) {
+  const ms = MILESTONES[ageKey];
+  if (!ms) return;
+
+  const savedChecks = checkedItems[ageKey] || loadCheckedForAge(ageKey);
+  checkedItems[ageKey] = savedChecks;
+
+  const domains = [
+    { key: 'social', cls: 'social', icon: '🤝', label: t('domainSocial') },
+    { key: 'language', cls: 'language', icon: '🗣️', label: t('domainLanguage') },
+    { key: 'cognitive', cls: 'cognitive', icon: '🧠', label: t('domainCognitive') },
+    { key: 'movement', cls: 'movement', icon: '🏃', label: t('domainMovement') }
+  ];
+
+  const ageLabel = lang === 'zh' ? ms.label.zh : ms.label.en;
+
+  let html = `<div class="card"><h2><span class="age-badge">${ageLabel}</span> ${t('milestonesFor')} ${ageLabel}</h2>`;
+
+  domains.forEach(d => {
+    const items = ms[d.key];
+    if (!items || items.length === 0) return;
+    html += `<div class="domain-section">`;
+    html += `<div class="domain-header ${d.cls}">${d.icon} ${d.label}</div>`;
+    html += `<div class="domain-body">`;
+    items.forEach((item, i) => {
+      const id = `ms_${ageKey}_${d.key}_${i}`;
+      const checked = savedChecks[id] ? 'checked' : '';
+      const flagCls = item.flag ? ' red-flag' : '';
+      html += `<div class="milestone-item${flagCls}" onclick="toggleCheck('${id}', this)">`;
+      html += `<input type="checkbox" id="${id}" ${checked} onclick="event.stopPropagation(); updateCheck('${id}')">`;
+      html += `<div class="milestone-text"><span class="en">${item.en}</span><span class="zh">${item.zh}</span></div>`;
+      html += `</div>`;
+    });
+    html += `</div></div>`;
+  });
+
+  // Act Early section
+  if (ms.actEarly && ms.actEarly.length > 0) {
+    html += `<div class="domain-section"><div class="domain-header" style="background:var(--red);">⚠️ ${t('actEarlySection')}</div>`;
+    html += `<div class="domain-body" style="background:#FFF8F8;">`;
+    ms.actEarly.forEach(item => {
+      html += `<div class="milestone-item red-flag" style="cursor:default;"><div class="milestone-text"><span class="en">${item.en}</span><span class="zh">${item.zh}</span></div></div>`;
+    });
+    html += `<div class="milestone-item" style="cursor:default; background:#FFF0F0; border-left:3px solid var(--red);"><div class="milestone-text"><span class="en" style="font-weight:600;">${t('skillLoss')}</span></div></div>`;
+    html += `</div></div>`;
+  }
+
+  html += `<div class="btn-group">`;
+  html += `<button class="btn btn-primary" onclick="saveCheckin()">${t('saveBtn')}</button>`;
+  html += `<button class="btn btn-secondary" onclick="showTab('results'); showResults();">${t('viewResults')}</button>`;
+  html += `<button class="btn btn-sm" style="background:var(--pastel-yellow);color:var(--text);" onclick="printReport()">${t('printBtn')}</button>`;
+  html += `</div></div>`;
+
+  document.getElementById('milestoneArea').innerHTML = html;
+}
+
+function toggleCheck(id, el) {
+  const cb = document.getElementById(id);
+  cb.checked = !cb.checked;
+  updateCheck(id);
+}
+
+function updateCheck(id) {
+  const cb = document.getElementById(id);
+  const ageKey = id.split('_')[1];
+  if (!checkedItems[ageKey]) checkedItems[ageKey] = {};
+  checkedItems[ageKey][id] = cb.checked;
+  localStorage.setItem('ms_checks_' + ageKey, JSON.stringify(checkedItems[ageKey]));
+}
+
+function loadCheckedForAge(ageKey) {
+  const saved = localStorage.getItem('ms_checks_' + ageKey);
+  return saved ? JSON.parse(saved) : {};
+}
+
+// ============================================================
+// RESULTS
+// ============================================================
+function getScores(ageKey) {
+  const ms = MILESTONES[ageKey];
+  if (!ms) return null;
+  const checks = checkedItems[ageKey] || loadCheckedForAge(ageKey);
+  const domains = ['social', 'language', 'cognitive', 'movement'];
+  const scores = {};
+  let totalChecked = 0;
+  let totalItems = 0;
+
+  domains.forEach(d => {
+    const items = ms[d] || [];
+    const count = items.length;
+    let checked = 0;
+    items.forEach((_, i) => {
+      if (checks[`ms_${ageKey}_${d}_${i}`]) checked++;
+    });
+    scores[d] = { checked, total: count, pct: count > 0 ? Math.round((checked / count) * 100) : 0 };
+    totalChecked += checked;
+    totalItems += count;
+  });
+
+  scores.overall = { checked: totalChecked, total: totalItems, pct: totalItems > 0 ? Math.round((totalChecked / totalItems) * 100) : 0 };
+  return scores;
+}
+
+function getStatus(pct) {
+  if (pct >= 75) return { label: t('onTrack'), cls: 'status-green', color: '#4CAF50' };
+  if (pct >= 50) return { label: t('monitor'), cls: 'status-yellow', color: '#FFC107' };
+  return { label: t('discuss'), cls: 'status-red', color: '#E57373' };
+}
+
+function showResults() {
+  if (!currentAgeKey) {
+    document.getElementById('resultsContent').innerHTML = `<div class="card"><p style="text-align:center;">${t('noMilestones')}</p></div>`;
+    return;
+  }
+
+  const scores = getScores(currentAgeKey);
+  if (!scores) return;
+
+  const ms = MILESTONES[currentAgeKey];
+  const ageLabel = lang === 'zh' ? ms.label.zh : ms.label.en;
+  const name = document.getElementById('childName').value.trim() || t('yourChild');
+  const overall = scores.overall;
+  const status = getStatus(overall.pct);
+
+  // SVG ring
+  const circumference = 2 * Math.PI * 52;
+  const offset = circumference - (overall.pct / 100) * circumference;
+
+  let html = '';
+
+  // Celebration
+  if (overall.pct >= 75) {
+    html += `<div class="celebration"><div class="emoji">🌟</div><p><strong>${t('celebrateTitle')}</strong><br>${t('celebrateText').replace('{name}', escHtml(name))}</p></div>`;
+  }
+
+  html += `<div class="card"><h2>${t('overallProgress')} — ${ageLabel}</h2>`;
+  html += `<div class="overall-ring"><svg width="120" height="120"><circle cx="60" cy="60" r="52" stroke="#F0E8E0" stroke-width="8" fill="none"/><circle cx="60" cy="60" r="52" stroke="${status.color}" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}" style="transition:stroke-dashoffset 0.8s ease;"/></svg><div class="ring-text"><div class="ring-pct">${overall.pct}%</div><div class="ring-label">${overall.checked}/${overall.total}</div></div></div>`;
+  html += `<div style="text-align:center;"><span class="status-badge ${status.cls}">${status.label}</span></div>`;
+  html += `</div>`;
+
+  // Domain breakdown
+  html += `<div class="card"><h2>${t('domainBreakdown')}</h2><div class="progress-grid">`;
+
+  const domainMeta = [
+    { key: 'social', cls: 'social', label: t('domainSocial') },
+    { key: 'language', cls: 'language', label: t('domainLanguage') },
+    { key: 'cognitive', cls: 'cognitive', label: t('domainCognitive') },
+    { key: 'movement', cls: 'movement', label: t('domainMovement') }
+  ];
+
+  domainMeta.forEach(d => {
+    const s = scores[d.key];
+    html += `<div class="progress-card ${d.cls}"><div class="pct">${s.pct}%</div><div class="domain-label">${d.label}</div><div style="font-size:0.75em;opacity:0.8;">${s.checked}/${s.total}</div><div class="progress-bar-container"><div class="progress-bar-fill" style="width:${s.pct}%"></div></div></div>`;
+  });
+
+  html += `</div></div>`;
+
+  // Unchecked red-flag items
+  const checks = checkedItems[currentAgeKey] || {};
+  const domains = ['social', 'language', 'cognitive', 'movement'];
+  const missedFlags = [];
+  domains.forEach(d => {
+    (ms[d] || []).forEach((item, i) => {
+      if (item.flag && !checks[`ms_${currentAgeKey}_${d}_${i}`]) {
+        missedFlags.push(item);
+      }
+    });
+  });
+
+  if (missedFlags.length > 0) {
+    html += `<div class="card"><h2 style="color:var(--red);">⚠️ ${t('actEarlyTitle')}</h2><p style="margin-bottom:12px;font-size:0.9em;">${t('actEarlyIntro')}</p>`;
+    missedFlags.forEach(item => {
+      html += `<div class="alert-box danger"><span class="alert-icon">⚠️</span><div class="alert-text"><span class="en">${item.en}</span><br><span style="color:var(--text-light);font-size:0.9em;">${item.zh}</span></div></div>`;
+    });
+    html += `</div>`;
+  }
+
+  // Act Early general list
+  if (ms.actEarly && ms.actEarly.length > 0) {
+    html += `<div class="card"><h2>📋 ${t('actEarlySection')}</h2>`;
+    ms.actEarly.forEach(item => {
+      html += `<div class="alert-box warning"><span class="alert-icon">👀</span><div class="alert-text"><span>${lang === 'zh' ? item.zh : item.en}</span></div></div>`;
+    });
+    html += `</div>`;
+  }
+
+  document.getElementById('resultsContent').innerHTML = html;
+}
+
+// ============================================================
+// HISTORY
+// ============================================================
+function saveCheckin() {
+  if (!currentAgeKey) return;
+  const scores = getScores(currentAgeKey);
+  if (!scores) return;
+
+  const history = JSON.parse(localStorage.getItem('ms_history') || '[]');
+  const entry = {
+    id: Date.now(),
+    date: new Date().toISOString().split('T')[0],
+    ageKey: currentAgeKey,
+    name: document.getElementById('childName').value.trim(),
+    scores: scores
+  };
+  history.push(entry);
+  localStorage.setItem('ms_history', JSON.stringify(history));
+
+  // Flash save confirmation
+  const btn = event.target;
+  const orig = btn.textContent;
+  btn.textContent = t('saved');
+  btn.style.background = 'var(--green)';
+  setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 1500);
+
+  renderAgeNav();
+}
+
+function renderHistory() {
+  const history = JSON.parse(localStorage.getItem('ms_history') || '[]');
+  if (history.length === 0) {
+    document.getElementById('historyContent').innerHTML = `<div class="card"><p style="text-align:center;">${t('noHistory')}</p></div>`;
+    return;
+  }
+
+  let html = `<div class="card"><h2>📊 ${t('historyTitle')}</h2><div class="timeline">`;
+
+  [...history].reverse().forEach(entry => {
+    const ms = MILESTONES[entry.ageKey];
+    const ageLabel = ms ? (lang === 'zh' ? ms.label.zh : ms.label.en) : entry.ageKey + 'm';
+    const nameStr = entry.name ? `${escHtml(entry.name)} — ` : '';
+    const status = getStatus(entry.scores.overall.pct);
+
+    html += `<div class="timeline-item"><div class="t-date">${entry.date}</div>`;
+    html += `<div class="t-age">${nameStr}${ageLabel} <span class="status-badge ${status.cls}" style="font-size:0.7em;padding:2px 10px;">${status.label} ${entry.scores.overall.pct}%</span></div>`;
+    html += `<div class="t-score">`;
+    ['social', 'language', 'cognitive', 'movement'].forEach(d => {
+      const s = entry.scores[d];
+      if (!s) return;
+      const colors = { social: 'var(--domain-social)', language: 'var(--domain-language)', cognitive: 'var(--domain-cognitive)', movement: 'var(--domain-movement)' };
+      html += `<span class="t-domain" style="background:${colors[d]}">${s.pct}%</span>`;
+    });
+    html += `</div>`;
+    html += `<div class="t-actions"><button class="t-delete" onclick="deleteEntry(${entry.id})">&#10005;</button></div>`;
+    html += `</div>`;
+  });
+
+  html += `</div>`;
+  if (history.length > 1) {
+    html += `<div class="btn-group"><button class="btn btn-sm" style="background:var(--red);color:#fff;" onclick="clearHistory()">${t('deleteAll')}</button></div>`;
+  }
+  html += `</div>`;
+
+  document.getElementById('historyContent').innerHTML = html;
+}
+
+function deleteEntry(id) {
+  if (!confirm(t('deleteConfirm'))) return;
+  let history = JSON.parse(localStorage.getItem('ms_history') || '[]');
+  history = history.filter(h => h.id !== id);
+  localStorage.setItem('ms_history', JSON.stringify(history));
+  renderHistory();
+  renderAgeNav();
+}
+
+function clearHistory() {
+  if (!confirm(t('deleteAllConfirm'))) return;
+  localStorage.setItem('ms_history', '[]');
+  renderHistory();
+  renderAgeNav();
+}
+
+// ============================================================
+// PRINT
+// ============================================================
+function printReport() {
+  if (!currentAgeKey) return;
+  const scores = getScores(currentAgeKey);
+  const ms = MILESTONES[currentAgeKey];
+  const ageLabel = lang === 'zh' ? ms.label.zh : ms.label.en;
+  const name = document.getElementById('childName').value.trim() || t('yourChild');
+  const today = new Date().toISOString().split('T')[0];
+
+  let html = `<h2>${t('printTitle')}</h2>`;
+  html += `<p><strong>${t('printDate')}:</strong> ${today}</p>`;
+  html += `<p><strong>${t('printChild')}:</strong> ${escHtml(name)}</p>`;
+  html += `<p><strong>${t('printAge')}:</strong> ${ageLabel}</p>`;
+  html += `<p><strong>${t('overallProgress')}:</strong> ${scores.overall.pct}% (${scores.overall.checked}/${scores.overall.total})</p>`;
+  html += `<hr style="margin:12px 0;">`;
+
+  const domainMeta = [
+    { key: 'social', label: t('domainSocial') },
+    { key: 'language', label: t('domainLanguage') },
+    { key: 'cognitive', label: t('domainCognitive') },
+    { key: 'movement', label: t('domainMovement') }
+  ];
+  const checks = checkedItems[currentAgeKey] || {};
+
+  domainMeta.forEach(d => {
+    const items = ms[d.key] || [];
+    html += `<h3>${d.label} — ${scores[d.key].pct}%</h3><ul>`;
+    items.forEach((item, i) => {
+      const checked = checks[`ms_${currentAgeKey}_${d.key}_${i}`];
+      const mark = checked ? '✅' : '❌';
+      const flagStr = item.flag ? ' ⚠️' : '';
+      html += `<li>${mark} ${lang === 'zh' ? item.zh : item.en}${flagStr}</li>`;
+    });
+    html += `</ul>`;
+  });
+
+  if (ms.actEarly && ms.actEarly.length > 0) {
+    html += `<h3>⚠️ ${t('actEarlySection')}</h3><ul>`;
+    ms.actEarly.forEach(item => {
+      html += `<li>${lang === 'zh' ? item.zh : item.en}</li>`;
+    });
+    html += `</ul>`;
+  }
+
+  html += `<hr style="margin:12px 0;"><p style="font-size:0.8em;color:#999;">${t('printRef')}</p>`;
+
+  document.getElementById('printReport').innerHTML = html;
+  setTimeout(() => window.print(), 200);
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function showTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('checkTab').classList.add('hidden');
+  document.getElementById('resultsTab').classList.add('hidden');
+  document.getElementById('historyTab').classList.add('hidden');
+
+  if (tab === 'check') {
+    document.getElementById('checkTab').classList.remove('hidden');
+    document.getElementById('tabCheck').classList.add('active');
+  } else if (tab === 'results') {
+    document.getElementById('resultsTab').classList.remove('hidden');
+    document.getElementById('tabResults').classList.add('active');
+    showResults();
+  } else if (tab === 'history') {
+    document.getElementById('historyTab').classList.remove('hidden');
+    document.getElementById('tabHistory').classList.add('active');
+    renderHistory();
+  }
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function escHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// ============================================================
+// INIT
+// ============================================================
+(function init() {
+  applyLang();
+
+  // Restore saved name and birthdate
+  const savedName = localStorage.getItem('ms_childName');
+  const savedBirth = localStorage.getItem('ms_birthDate');
+  if (savedName) document.getElementById('childName').value = savedName;
+  if (savedBirth) document.getElementById('birthDate').value = savedBirth;
+
+  // Auto-save name and birthdate
+  document.getElementById('childName').addEventListener('input', function() {
+    localStorage.setItem('ms_childName', this.value);
+  });
+  document.getElementById('birthDate').addEventListener('change', function() {
+    localStorage.setItem('ms_birthDate', this.value);
+    calculateAge();
+  });
+
+  if (savedBirth) calculateAge();
+})();
+</script>
+</body>
+</html>

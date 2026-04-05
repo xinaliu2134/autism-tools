@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autism Tools: AQ-10 Adult Screen & ASD Feature Encyclopedia | 自闭症工具</title>
+<meta name="description" content="Free AQ-10 adult autism screening test and comprehensive ASD feature encyclopedia by age. 成人自闭症自测(AQ-10)与各年龄段ASD特征百科。">
+<meta name="keywords" content="autism signs by age, adult autism test, 成人自闭症测试, AQ-10中文, ASD screening, autism spectrum, 自闭症筛查">
+<meta property="og:title" content="Autism Tools: AQ-10 Adult Screen & ASD Feature Encyclopedia">
+<meta property="og:description" content="Validated AQ-10 autism screening and age-based ASD feature reference. Bilingual EN/中文.">
+<style>
+:root {
+  --teal-50: #f0fdfa;
+  --teal-100: #ccfbf1;
+  --teal-200: #99f6e4;
+  --teal-300: #5eead4;
+  --teal-400: #2dd4bf;
+  --teal-500: #14b8a6;
+  --teal-600: #0d9488;
+  --teal-700: #0f766e;
+  --teal-800: #115e59;
+  --teal-900: #134e4a;
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-800: #1e40af;
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+  --amber-100: #fef3c7;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  --green-100: #dcfce7;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --purple-50: #faf5ff;
+  --purple-100: #f3e8ff;
+  --purple-500: #a855f7;
+  --purple-600: #9333ea;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
+  --shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,.07), 0 2px 4px rgba(0,0,0,.06);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,.1), 0 4px 6px rgba(0,0,0,.05);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--slate-800);background:linear-gradient(135deg,var(--teal-50) 0%,var(--blue-50) 50%,var(--purple-50) 100%);min-height:100vh;line-height:1.6}
+a{color:var(--teal-700);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Header */
+.site-header{background:linear-gradient(135deg,var(--teal-800),var(--blue-800));color:#fff;padding:2rem 1rem;text-align:center}
+.site-header h1{font-size:1.75rem;margin-bottom:.5rem}
+.site-header p{opacity:.85;max-width:600px;margin:0 auto;font-size:.95rem}
+.lang-toggle{display:inline-flex;gap:4px;margin-top:1rem;background:rgba(255,255,255,.15);border-radius:20px;padding:3px}
+.lang-btn{border:none;background:transparent;color:rgba(255,255,255,.7);padding:6px 16px;border-radius:18px;cursor:pointer;font-size:.85rem;font-weight:600;transition:all .2s}
+.lang-btn.active{background:#fff;color:var(--teal-800)}
+
+/* Navigation tabs */
+.tool-nav{display:flex;justify-content:center;gap:8px;padding:1rem;background:#fff;border-bottom:1px solid var(--slate-200);position:sticky;top:0;z-index:100}
+.tool-nav button{border:2px solid var(--teal-600);background:transparent;color:var(--teal-700);padding:10px 24px;border-radius:24px;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .25s}
+.tool-nav button.active,.tool-nav button:hover{background:var(--teal-600);color:#fff}
+
+/* Container */
+.container{max-width:860px;margin:0 auto;padding:1.5rem 1rem 4rem}
+
+/* Tool sections */
+.tool-section{display:none}
+.tool-section.active{display:block}
+
+/* Cards */
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem;margin-bottom:1.25rem}
+.card h2{font-size:1.3rem;color:var(--teal-800);margin-bottom:.75rem}
+.card h3{font-size:1.05rem;color:var(--slate-700);margin-bottom:.5rem}
+
+/* AQ-10 */
+.aq-intro{background:linear-gradient(135deg,var(--teal-100),var(--blue-100));border-left:4px solid var(--teal-600)}
+.aq-intro p{margin-bottom:.5rem;font-size:.95rem}
+.question-card{border-left:4px solid var(--teal-400);transition:border-color .3s}
+.question-card.answered{border-left-color:var(--green-500)}
+.question-num{display:inline-block;background:var(--teal-600);color:#fff;width:28px;height:28px;border-radius:50%;text-align:center;line-height:28px;font-size:.85rem;font-weight:700;margin-right:8px}
+.question-text{font-weight:500;margin-bottom:.75rem;line-height:1.5}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.option-btn{border:2px solid var(--slate-200);background:var(--slate-50);padding:10px 14px;border-radius:var(--radius-sm);cursor:pointer;font-size:.9rem;text-align:center;transition:all .2s;color:var(--slate-700)}
+.option-btn:hover{border-color:var(--teal-400);background:var(--teal-50)}
+.option-btn.selected{border-color:var(--teal-600);background:var(--teal-100);color:var(--teal-800);font-weight:600}
+
+/* Progress */
+.progress-bar{height:6px;background:var(--slate-200);border-radius:3px;overflow:hidden;margin-bottom:1.5rem}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal-500),var(--blue-500));border-radius:3px;transition:width .4s ease}
+.progress-text{text-align:center;font-size:.85rem;color:var(--slate-500);margin-bottom:.5rem}
+
+/* Results */
+.result-box{padding:2rem;text-align:center;border-radius:var(--radius);margin:1.5rem 0}
+.result-box.below{background:linear-gradient(135deg,var(--green-100),var(--teal-100));border:2px solid var(--green-500)}
+.result-box.above{background:linear-gradient(135deg,var(--amber-100),#fef9c3);border:2px solid var(--amber-500)}
+.result-score{font-size:3rem;font-weight:800;margin:.5rem 0}
+.result-box.below .result-score{color:var(--green-700)}
+.result-box.above .result-score{color:var(--amber-600)}
+.result-label{font-size:1.1rem;font-weight:600;margin-bottom:.75rem}
+.result-desc{font-size:.95rem;color:var(--slate-600);max-width:560px;margin:0 auto}
+.item-results{text-align:left;margin-top:1.5rem}
+.item-result{display:flex;align-items:center;padding:6px 0;border-bottom:1px solid var(--slate-100);font-size:.9rem}
+.item-result .dot{width:10px;height:10px;border-radius:50%;margin-right:10px;flex-shrink:0}
+.dot.scored{background:var(--amber-500)}
+.dot.not-scored{background:var(--slate-300)}
+.disclaimer{background:var(--slate-100);padding:1rem;border-radius:var(--radius-sm);font-size:.85rem;color:var(--slate-600);margin-top:1.5rem;line-height:1.5}
+.btn-primary{display:inline-block;background:var(--teal-600);color:#fff;border:none;padding:12px 28px;border-radius:24px;font-size:1rem;font-weight:600;cursor:pointer;transition:background .2s;margin-top:1rem}
+.btn-primary:hover{background:var(--teal-700);text-decoration:none}
+.btn-secondary{display:inline-block;background:transparent;color:var(--teal-700);border:2px solid var(--teal-600);padding:10px 24px;border-radius:24px;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s;margin-top:.75rem}
+.btn-secondary:hover{background:var(--teal-50)}
+.hidden{display:none}
+
+/* Encyclopedia */
+.age-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem}
+.age-tab{border:2px solid var(--slate-200);background:#fff;padding:8px 16px;border-radius:20px;cursor:pointer;font-size:.85rem;font-weight:600;transition:all .2s;white-space:nowrap}
+.age-tab:hover{border-color:var(--teal-400)}
+.age-tab.active{background:var(--teal-600);color:#fff;border-color:var(--teal-600)}
+.age-icon{margin-right:4px;font-size:1rem}
+.age-panel{display:none}
+.age-panel.active{display:block}
+.feature-section{margin-bottom:1.25rem}
+.feature-section h4{font-size:.95rem;font-weight:700;color:var(--teal-700);margin-bottom:.5rem;display:flex;align-items:center;gap:6px}
+.feature-section ul{padding-left:1.25rem}
+.feature-section li{margin-bottom:4px;font-size:.92rem;line-height:1.5}
+.red-flag{background:#fef2f2;border:1px solid #fecaca;border-radius:var(--radius-sm);padding:.75rem 1rem;margin-bottom:1rem}
+.red-flag h4{color:var(--red-600)}
+.strength-box{background:var(--teal-50);border:1px solid var(--teal-200);border-radius:var(--radius-sm);padding:.75rem 1rem;margin-bottom:1rem}
+.strength-box h4{color:var(--green-700)}
+.tips-box{background:var(--blue-50);border:1px solid var(--blue-100);border-radius:var(--radius-sm);padding:.75rem 1rem;margin-bottom:1rem}
+.tips-box h4{color:var(--blue-700)}
+
+/* References */
+.references{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:var(--radius-sm);padding:1rem;margin-top:2rem;font-size:.85rem}
+.references h4{margin-bottom:.5rem;color:var(--slate-700)}
+.references li{margin-bottom:4px;color:var(--slate-600)}
+
+/* Footer */
+.site-footer{text-align:center;padding:2rem 1rem;font-size:.82rem;color:var(--slate-500)}
+
+/* Responsive */
+@media(max-width:600px){
+  .site-header h1{font-size:1.35rem}
+  .options{grid-template-columns:1fr}
+  .age-tabs{gap:4px}
+  .age-tab{padding:6px 12px;font-size:.8rem}
+  .tool-nav{gap:4px}
+  .tool-nav button{padding:8px 16px;font-size:.85rem}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1 id="headerTitle">Autism Tools</h1>
+  <p id="headerDesc">AQ-10 Adult Screening & ASD Feature Encyclopedia by Age</p>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+
+<nav class="tool-nav">
+  <button class="active" onclick="showTool('screen')" id="navScreen">AQ-10 Screening</button>
+  <button onclick="showTool('encyclopedia')" id="navEncyclopedia">ASD Encyclopedia</button>
+</nav>
+
+<div class="container">
+
+<!-- ========== TOOL 1: AQ-10 ========== -->
+<section class="tool-section active" id="sectionScreen">
+
+  <div class="card aq-intro">
+    <h2 id="aqTitle">Adult Autism Self-Screen (AQ-10)</h2>
+    <p id="aqDesc1">The Autism Spectrum Quotient-10 (AQ-10) is a validated 10-item screening tool developed by Allison, Auyeung & Baron-Cohen (2012) at the Autism Research Centre, University of Cambridge.</p>
+    <p id="aqDesc2">It is recommended by the WHO and NICE guidelines as an initial screening instrument for adults who may be on the autism spectrum.</p>
+    <p id="aqDesc3"><strong>Instructions:</strong> For each statement, select the response that best describes you. There are no right or wrong answers.</p>
+  </div>
+
+  <div id="aqQuestions"></div>
+
+  <div class="progress-text" id="progressText">0 / 10</div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+  <div style="text-align:center">
+    <button class="btn-primary hidden" id="submitBtn" onclick="showResults()">
+      <span id="submitLabel">View Results</span>
+    </button>
+  </div>
+
+  <div id="resultsArea" class="hidden"></div>
+
+</section>
+
+<!-- ========== TOOL 2: ENCYCLOPEDIA ========== -->
+<section class="tool-section" id="sectionEncyclopedia">
+
+  <div class="card aq-intro">
+    <h2 id="encTitle">ASD Feature Encyclopedia by Age</h2>
+    <p id="encDesc">A comprehensive reference of autism spectrum characteristics across developmental stages. This resource uses neurodiversity-affirming language alongside clinical descriptions to provide a balanced perspective.</p>
+  </div>
+
+  <div class="age-tabs" id="ageTabs"></div>
+  <div id="agePanels"></div>
+
+  <div class="references">
+    <h4 id="refTitle">References</h4>
+    <ul>
+      <li>Allison C, Auyeung B, Baron-Cohen S (2012). Toward brief "Red Flags" for autism screening. <em>Journal of the American Academy of Child & Adolescent Psychiatry</em>, 51(2), 202-212.</li>
+      <li>American Psychiatric Association (2013). <em>Diagnostic and Statistical Manual of Mental Disorders</em> (5th ed.). DSM-5 criteria for Autism Spectrum Disorder (299.00).</li>
+      <li>Centers for Disease Control and Prevention. Developmental milestones. <a href="https://www.cdc.gov/ncbddd/actearly/milestones/" target="_blank" rel="noopener">cdc.gov/ncbddd/actearly/milestones</a></li>
+      <li>National Institute for Health and Care Excellence (NICE). Autism spectrum disorder in adults: diagnosis and management [CG142].</li>
+    </ul>
+  </div>
+
+</section>
+
+</div><!-- /container -->
+
+<footer class="site-footer">
+  <p id="footerText">This tool is for informational and screening purposes only. It does not provide a clinical diagnosis. Always consult a qualified healthcare professional.</p>
+  <p style="margin-top:.5rem">&copy; 2026 Autism Tools. Built with care for the neurodivergent community.</p>
+</footer>
+
+<script>
+// ====== LANGUAGE DATA ======
+const T = {
+  en: {
+    headerTitle: 'Autism Tools',
+    headerDesc: 'AQ-10 Adult Screening & ASD Feature Encyclopedia by Age',
+    navScreen: 'AQ-10 Screening',
+    navEncyclopedia: 'ASD Encyclopedia',
+    aqTitle: 'Adult Autism Self-Screen (AQ-10)',
+    aqDesc1: 'The Autism Spectrum Quotient-10 (AQ-10) is a validated 10-item screening tool developed by Allison, Auyeung & Baron-Cohen (2012) at the Autism Research Centre, University of Cambridge.',
+    aqDesc2: 'It is recommended by the WHO and NICE guidelines as an initial screening instrument for adults who may be on the autism spectrum.',
+    aqDesc3: '<strong>Instructions:</strong> For each statement, select the response that best describes you. There are no right or wrong answers.',
+    submitLabel: 'View Results',
+    encTitle: 'ASD Feature Encyclopedia by Age',
+    encDesc: 'A comprehensive reference of autism spectrum characteristics across developmental stages. This resource uses neurodiversity-affirming language alongside clinical descriptions to provide a balanced perspective.',
+    refTitle: 'References',
+    footerText: 'This tool is for informational and screening purposes only. It does not provide a clinical diagnosis. Always consult a qualified healthcare professional.',
+    options: ['Definitely Agree', 'Slightly Agree', 'Slightly Disagree', 'Definitely Disagree'],
+    progressOf: 'of',
+    belowLabel: 'Below Cutoff',
+    aboveLabel: 'Above Cutoff',
+    belowDesc: 'Your score is below the clinical cutoff. Autistic traits are not significantly elevated based on this screening. However, if you have concerns about your social communication, sensory experiences, or daily functioning, speaking with a professional is always a valid choice.',
+    aboveDesc: 'Your score meets or exceeds the clinical cutoff of 6, which suggests elevated autistic traits. This does not mean you are autistic — it means a professional assessment could be helpful to explore further.',
+    itemResultsTitle: 'Item-by-item Results',
+    scored: 'Scored',
+    notScored: 'Did not score',
+    findPro: 'Find a Professional',
+    retake: 'Retake Screening',
+    disclaimerTitle: 'Important Disclaimer',
+    disclaimerText: 'The AQ-10 is a screening tool, not a diagnostic instrument. A score above the cutoff does not mean you are autistic, and a score below the cutoff does not rule it out. Autism diagnosis requires a comprehensive clinical assessment by a qualified professional (psychiatrist, psychologist, or specialist team). Many factors can influence screening results, including mental health conditions, personality, and cultural background.',
+    questions: [
+      'I often notice small sounds when others do not',
+      'I usually concentrate more on the whole picture, rather than the small details',
+      'I find it easy to do more than one thing at once',
+      'If there is an interruption, I can switch back to what I was doing very quickly',
+      'I find it easy to \'read between the lines\' when someone is talking to me',
+      'I know how to tell if someone listening to me is getting bored',
+      'When I\'m reading a story, I find it difficult to work out the characters\' intentions',
+      'I like to collect information about categories of things',
+      'I find it easy to work out what someone is thinking or feeling just by looking at their face',
+      'I find it difficult to work out people\'s intentions'
+    ]
+  },
+  zh: {
+    headerTitle: '自闭症工具',
+    headerDesc: 'AQ-10 成人自闭症筛查 & 各年龄段ASD特征百科',
+    navScreen: 'AQ-10 筛查',
+    navEncyclopedia: 'ASD特征百科',
+    aqTitle: '成人自闭症自我筛查 (AQ-10)',
+    aqDesc1: '自闭症谱系商数-10 (AQ-10) 是由剑桥大学自闭症研究中心的 Allison、Auyeung 和 Baron-Cohen (2012) 开发的经过验证的10项筛查工具。',
+    aqDesc2: '该工具被世界卫生组织(WHO)和英国NICE指南推荐作为可能处于自闭症谱系的成人的初步筛查工具。',
+    aqDesc3: '<strong>使用说明：</strong>请对每个陈述选择最能描述您的选项。没有对错之分。',
+    submitLabel: '查看结果',
+    encTitle: '各年龄段ASD特征百科',
+    encDesc: '一份涵盖各发育阶段的自闭症谱系特征综合参考。本资源采用神经多样性肯定性语言与临床描述相结合，提供平衡的视角。',
+    refTitle: '参考文献',
+    footerText: '本工具仅用于信息和筛查目的，不提供临床诊断。请始终咨询合格的医疗专业人员。',
+    options: ['完全同意', '略微同意', '略微不同意', '完全不同意'],
+    progressOf: '/',
+    belowLabel: '低于临界值',
+    aboveLabel: '高于临界值',
+    belowDesc: '您的得分低于临床临界值。基于此筛查，自闭症特质并未显著升高。但是，如果您对自己的社交沟通、感觉体验或日常功能有疑虑，咨询专业人员始终是合理的选择。',
+    aboveDesc: '您的得分达到或超过了临界值6分，这表明自闭症特质有所升高。这并不意味着您是自闭症患者——这意味着专业评估可能有助于进一步探索。',
+    itemResultsTitle: '逐项结果',
+    scored: '得分',
+    notScored: '未得分',
+    findPro: '寻找专业人员',
+    retake: '重新筛查',
+    disclaimerTitle: '重要声明',
+    disclaimerText: 'AQ-10是一项筛查工具，而非诊断工具。高于临界值的分数不意味着您是自闭症患者，低于临界值的分数也不能排除自闭症。自闭症诊断需要由合格的专业人员（精神科医生、心理学家或专科团队）进行综合临床评估。许多因素可能影响筛查结果，包括心理健康状况、个性和文化背景。',
+    questions: [
+      '我经常注意到别人没有注意到的细小声音',
+      '我通常更关注整体画面，而不是细节',
+      '我觉得同时做几件事很容易',
+      '如果被打断，我能很快切换回之前在做的事情',
+      '当别人和我说话时，我觉得很容易"读懂言外之意"',
+      '我知道如何判断听我说话的人是否感到无聊',
+      '当我读故事时，我发现很难理解角色的意图',
+      '我喜欢收集各类事物的分类信息',
+      '我觉得只要看一个人的脸就能轻松判断他在想什么或感受什么',
+      '我觉得很难理解别人的意图'
+    ]
+  }
+};
+
+// Scoring: items where agree=1
+const AGREE_ITEMS = [0, 6, 7, 9]; // Q1,7,8,10 (0-indexed)
+const DISAGREE_ITEMS = [1, 2, 3, 4, 5, 8]; // Q2,3,4,5,6,9
+
+let currentLang = 'en';
+let answers = new Array(10).fill(null);
+
+// ====== ENCYCLOPEDIA DATA ======
+const ageGroups = [
+  {
+    id: 'infant',
+    icon: '\uD83D\uDC76',
+    en: {
+      label: '0-12 mo',
+      title: 'Infancy (0-12 months)',
+      signs: [
+        'Reduced or absent eye contact during feeding and face-to-face interactions',
+        'Limited social smiling or delayed onset of social smile',
+        'Not responding to their name by 12 months',
+        'Limited babbling or unusual vocalizations',
+        'Reduced pointing, waving, or gesturing',
+        'Unusual repetitive movements (hand flapping, body rocking)',
+        'Reduced interest in other people\'s faces',
+        'Atypical responses to sensory stimuli (sounds, textures, lights)',
+        'Limited imitation of facial expressions or sounds',
+        'Reduced shared attention (not following a caregiver\'s gaze)'
+      ],
+      redFlags: [
+        'No babbling by 12 months',
+        'No gestures (pointing, waving, reaching) by 12 months',
+        'No response to name by 12 months',
+        'Loss of any previously acquired skills'
+      ],
+      strengths: [
+        'Strong visual attention to patterns and objects',
+        'Heightened awareness of environmental details',
+        'Early interest in systematic aspects of the environment',
+        'Strong memory for visual and spatial information'
+      ],
+      tips: [
+        'Maintain regular well-child checkups and mention any concerns to your pediatrician',
+        'Engage in face-to-face play and follow the baby\'s lead in interactions',
+        'Create a sensory-friendly environment; observe which stimuli the baby prefers or avoids',
+        'Early intervention services can begin before a formal diagnosis, so do not wait if you have concerns'
+      ]
+    },
+    zh: {
+      label: '0-12月',
+      title: '婴儿期 (0-12个月)',
+      signs: [
+        '喂养和面对面互动时目光接触减少或缺失',
+        '社交性微笑有限或出现延迟',
+        '12个月时对自己的名字没有反应',
+        '牙牙学语有限或发出不寻常的声音',
+        '指向、挥手或手势动作减少',
+        '不寻常的重复性动作（拍手、摇晃身体）',
+        '对他人面部的兴趣减少',
+        '对感官刺激（声音、质地、光线）的非典型反应',
+        '模仿面部表情或声音的能力有限',
+        '共同注意力减少（不跟随照顾者的目光）'
+      ],
+      redFlags: [
+        '12个月时没有牙牙学语',
+        '12个月时没有手势（指向、挥手、伸手）',
+        '12个月时对名字没有反应',
+        '任何已获得技能的丧失'
+      ],
+      strengths: [
+        '对图案和物体有较强的视觉注意力',
+        '对环境细节的感知能力增强',
+        '早期对环境系统性方面的兴趣',
+        '较强的视觉和空间信息记忆力'
+      ],
+      tips: [
+        '定期进行儿童保健检查，向儿科医生提及任何疑虑',
+        '进行面对面的游戏互动，跟随宝宝的兴趣进行互动',
+        '创造感官友好的环境；观察宝宝偏好或回避哪些刺激',
+        '早期干预服务可以在正式诊断之前开始，如有疑虑请不要等待'
+      ]
+    }
+  },
+  {
+    id: 'toddler',
+    icon: '\uD83D\uDEB6',
+    en: {
+      label: '1-2 yrs',
+      title: 'Toddler (1-2 years)',
+      signs: [
+        'Limited or absent pretend play',
+        'Strong preference for solitary play over interactive play',
+        'Delayed speech: no single words by 16 months, no two-word phrases by 24 months',
+        'Loss of previously acquired words or social skills (regression)',
+        'Unusual sensory interests (staring at spinning objects, sniffing items)',
+        'Lining up toys or objects in specific patterns',
+        'Difficulty with changes in routine or transitions',
+        'Limited joint attention (not showing or bringing objects to share interest)',
+        'Walking on tiptoes',
+        'Intense focus on parts of objects rather than whole toys'
+      ],
+      redFlags: [
+        'No single words by 16 months',
+        'No two-word meaningful phrases by 24 months',
+        'Any loss of speech, babbling, or social skills at any age',
+        'Not pointing to indicate interest by 18 months'
+      ],
+      strengths: [
+        'Exceptional attention to detail in objects and patterns',
+        'Strong visual-spatial processing abilities',
+        'Impressive memory for routines and sequences',
+        'Deep focus and concentration on preferred activities'
+      ],
+      tips: [
+        'Request an M-CHAT-R screening at your 18-month and 24-month well-child visits',
+        'Use visual supports (pictures, simple schedules) to aid communication',
+        'Allow transition time and give advance warnings before changes in activities',
+        'Early intervention services (speech therapy, occupational therapy) can significantly support development'
+      ]
+    },
+    zh: {
+      label: '1-2岁',
+      title: '幼儿期 (1-2岁)',
+      signs: [
+        '假装游戏有限或缺失',
+        '强烈偏好独自玩耍而非互动游戏',
+        '语言发育迟缓：16个月无单词，24个月无两词短语',
+        '失去之前已获得的语言或社交技能（退行）',
+        '不寻常的感官兴趣（盯着旋转物体、嗅闻物品）',
+        '按特定模式排列玩具或物品',
+        '难以应对日常规律或过渡的变化',
+        '共同注意力有限（不展示或带来物品分享兴趣）',
+        '踮脚走路',
+        '强烈关注物体的部分而非整体玩具'
+      ],
+      redFlags: [
+        '16个月时没有单词',
+        '24个月时没有有意义的两词短语',
+        '任何年龄的语言、牙牙学语或社交技能丧失',
+        '18个月时不会用手指指向表示兴趣'
+      ],
+      strengths: [
+        '对物体和图案细节的出色注意力',
+        '较强的视觉空间处理能力',
+        '对常规和序列的出色记忆力',
+        '对偏好活动的深度专注和集中'
+      ],
+      tips: [
+        '在18个月和24个月的儿童保健检查时要求进行M-CHAT-R筛查',
+        '使用视觉辅助（图片、简单时间表）帮助沟通',
+        '允许过渡时间，在活动变化之前提前预告',
+        '早期干预服务（言语治疗、职业治疗）可以显著支持发育'
+      ]
+    }
+  },
+  {
+    id: 'preschool',
+    icon: '\uD83C\uDFA8',
+    en: {
+      label: '3-5 yrs',
+      title: 'Preschool (3-5 years)',
+      signs: [
+        'Difficulty initiating or maintaining peer interactions',
+        'Echolalia (repeating words or phrases heard from others or media)',
+        'Restricted, intense interests in specific topics or objects',
+        'Significant difficulty with changes in routine or unexpected events',
+        'Unusual or repetitive play patterns (spinning wheels, opening/closing doors)',
+        'Sensory sensitivities: distress with loud noises, specific textures, bright lights, certain foods',
+        'Difficulty understanding or expressing emotions',
+        'Literal interpretation of language; difficulty with humor or sarcasm',
+        'May not engage in cooperative play with peers',
+        'Unusual speech patterns (monotone, sing-song, or formal speech)'
+      ],
+      redFlags: [
+        'No functional speech by age 3',
+        'Does not engage in any pretend or imaginative play',
+        'Extreme distress with minor routine changes',
+        'Complete lack of interest in other children'
+      ],
+      strengths: [
+        'Developing areas of deep expertise in preferred topics',
+        'Strong rule-following and sense of fairness',
+        'Excellent rote memory (letters, numbers, facts)',
+        'Creative and original thinking within preferred domains',
+        'Honest and straightforward communication style'
+      ],
+      tips: [
+        'Work with preschool teachers to create a supportive, predictable environment',
+        'Use social stories and visual schedules to prepare for new situations',
+        'Honor sensory needs; provide a quiet space or sensory tools as needed',
+        'Focus on building on strengths and interests to encourage engagement',
+        'Consider an evaluation for an Individualized Education Program (IEP) or 504 plan'
+      ]
+    },
+    zh: {
+      label: '3-5岁',
+      title: '学龄前期 (3-5岁)',
+      signs: [
+        '难以发起或维持同伴互动',
+        '仿说现象（重复从他人或媒体听到的词语或短语）',
+        '对特定主题或物品有受限的、强烈的兴趣',
+        '面对日常规律变化或意外事件时明显困难',
+        '不寻常或重复的游戏模式（转轮子、开关门）',
+        '感官敏感：对大声噪音、特定质地、强光、某些食物感到不适',
+        '理解或表达情感有困难',
+        '对语言的字面理解；难以理解幽默或讽刺',
+        '可能不参与与同伴的合作游戏',
+        '不寻常的语音模式（单调、唱歌般或正式的语言）'
+      ],
+      redFlags: [
+        '3岁时没有功能性语言',
+        '完全不参与假装或想象性游戏',
+        '对轻微的日常规律变化极度痛苦',
+        '对其他儿童完全缺乏兴趣'
+      ],
+      strengths: [
+        '在偏好主题领域发展出深层专业知识',
+        '较强的规则遵守意识和公平感',
+        '出色的机械记忆力（字母、数字、事实）',
+        '在偏好领域内有创造性和原创性思维',
+        '诚实直率的沟通风格'
+      ],
+      tips: [
+        '与幼儿园老师合作，创造一个支持性的、可预测的环境',
+        '使用社交故事和视觉时间表来为新情况做准备',
+        '尊重感官需求；根据需要提供安静空间或感官工具',
+        '专注于利用优势和兴趣来鼓励参与',
+        '考虑进行个别化教育计划（IEP）或504计划的评估'
+      ]
+    }
+  },
+  {
+    id: 'school',
+    icon: '\uD83D\uDCDA',
+    en: {
+      label: '6-12 yrs',
+      title: 'School Age (6-12 years)',
+      signs: [
+        'Social communication challenges: difficulty reading social cues, body language, tone of voice',
+        'Difficulty understanding unwritten social rules and norms',
+        'Intense, focused interests that may differ from peers',
+        'Executive function challenges: organization, planning, time management, flexible thinking',
+        'Potential co-occurring anxiety or depression',
+        'Vulnerability to bullying or social exclusion',
+        'Difficulty with group work and collaborative tasks',
+        'Need for sameness and routine; distress with schedule changes',
+        'May struggle with abstract concepts in schoolwork',
+        'Sensory challenges in busy school environments (cafeteria, assemblies, gym)'
+      ],
+      redFlags: [
+        'Persistent social isolation or being consistently excluded by peers',
+        'Increasing anxiety, school refusal, or frequent meltdowns',
+        'Significant academic decline despite apparent intelligence',
+        'Signs of depression or self-harm'
+      ],
+      strengths: [
+        'Deep knowledge in areas of interest, often exceeding adult-level expertise',
+        'Strong sense of justice and fairness',
+        'Logical and systematic thinking skills',
+        'Reliability and trustworthiness',
+        'Attention to detail and accuracy in tasks',
+        'Creative problem-solving approaches'
+      ],
+      tips: [
+        'Collaborate with the school to ensure appropriate support (IEP, 504 plan, accommodations)',
+        'Teach social skills explicitly; do not assume they will be picked up naturally',
+        'Create a safe, calm space at home for decompression after school',
+        'Connect with autism-informed extracurricular activities aligned with interests',
+        'Monitor for co-occurring mental health conditions and seek support proactively',
+        'Validate their experience; avoid trying to make them "fit in" at the expense of wellbeing'
+      ]
+    },
+    zh: {
+      label: '6-12岁',
+      title: '学龄期 (6-12岁)',
+      signs: [
+        '社交沟通挑战：难以理解社交暗示、肢体语言、语气',
+        '难以理解不成文的社交规则和规范',
+        '可能与同龄人不同的强烈、专注的兴趣',
+        '执行功能挑战：组织、计划、时间管理、灵活思维',
+        '可能共同出现焦虑或抑郁',
+        '容易受到欺凌或社交排斥',
+        '在小组合作和协作任务中有困难',
+        '需要一致性和常规；日程变化时感到不安',
+        '可能在学校作业中的抽象概念方面有困难',
+        '在嘈杂的学校环境中有感官挑战（食堂、集会、体育馆）'
+      ],
+      redFlags: [
+        '持续的社交孤立或始终被同龄人排斥',
+        '焦虑增加、拒绝上学或频繁情绪崩溃',
+        '尽管明显聪明但学业成绩显著下降',
+        '抑郁或自伤的迹象'
+      ],
+      strengths: [
+        '在兴趣领域有深入的知识，通常超过成人水平的专业知识',
+        '强烈的正义感和公平感',
+        '逻辑性和系统性思维能力',
+        '可靠性和值得信赖',
+        '对任务的细节关注和准确性',
+        '创造性的问题解决方法'
+      ],
+      tips: [
+        '与学校合作确保适当的支持（IEP、504计划、调整安排）',
+        '明确教授社交技能；不要假设他们会自然学会',
+        '在家里创造一个安全、平静的空间，让孩子放学后放松减压',
+        '联系与兴趣相关的自闭症友好课外活动',
+        '监测共同出现的心理健康状况并主动寻求支持',
+        '认可他们的体验；避免以牺牲身心健康为代价让他们"融入"'
+      ]
+    }
+  },
+  {
+    id: 'adolescent',
+    icon: '\uD83C\uDF1F',
+    en: {
+      label: '13-17 yrs',
+      title: 'Adolescence (13-17 years)',
+      signs: [
+        'Identity formation challenges: understanding self in context of neurodivergence',
+        'Increased social demand pressures as peer relationships become more complex',
+        'Masking or camouflaging behaviors, especially in females and gender-diverse youth',
+        'Mental health co-occurrences: anxiety, depression, OCD, eating disorders',
+        'Difficulty navigating romantic and closer friendships',
+        'Transition planning challenges (preparing for adult life)',
+        'Increased awareness of social differences from peers',
+        'Autistic burnout from sustained masking and overcompensation',
+        'Sensory overload in increasingly complex environments',
+        'Difficulty with abstract academic content and multi-step projects'
+      ],
+      redFlags: [
+        'Severe anxiety or depression impacting daily functioning',
+        'Social withdrawal or complete isolation',
+        'Self-harm, suicidal ideation, or substance use',
+        'Significant decline in previously manageable skills',
+        'Chronic exhaustion without physical cause (possible autistic burnout)'
+      ],
+      strengths: [
+        'Developing strong self-advocacy skills',
+        'Passionate expertise in areas of interest',
+        'Capacity for deep, loyal friendships',
+        'Growing ability for self-reflection and insight',
+        'Unique creative and analytical perspectives',
+        'Strong moral compass and commitment to authenticity'
+      ],
+      tips: [
+        'Support identity exploration, including understanding of their neurodivergence',
+        'Connect them with autistic peer communities (online and in-person)',
+        'Begin transition planning for post-secondary education or employment early',
+        'Address mental health proactively with autism-informed therapists',
+        'Encourage self-advocacy skills and self-accommodation strategies',
+        'Reduce masking demands where safe to do so; create accepting spaces',
+        'Discuss relationships, consent, and boundaries explicitly'
+      ]
+    },
+    zh: {
+      label: '13-17岁',
+      title: '青春期 (13-17岁)',
+      signs: [
+        '身份认同形成的挑战：在神经多样性背景下理解自我',
+        '随着同伴关系变得更加复杂，社交需求压力增加',
+        '掩饰或伪装行为，尤其在女性和性别多元青少年中',
+        '心理健康共病：焦虑、抑郁、强迫症、饮食障碍',
+        '在恋爱关系和亲密友谊中导航困难',
+        '过渡规划挑战（为成人生活做准备）',
+        '对与同龄人社交差异的意识增强',
+        '由于持续掩饰和过度补偿导致的自闭症倦怠',
+        '在日益复杂的环境中感官过载',
+        '在抽象学术内容和多步骤项目中有困难'
+      ],
+      redFlags: [
+        '严重的焦虑或抑郁影响日常功能',
+        '社交退缩或完全孤立',
+        '自伤、自杀意念或物质使用',
+        '之前可管理的技能显著下降',
+        '没有身体原因的慢性疲惫（可能是自闭症倦怠）'
+      ],
+      strengths: [
+        '发展出较强的自我倡导能力',
+        '在兴趣领域有热情的专业知识',
+        '具有建立深厚、忠诚友谊的能力',
+        '自我反思和洞察力不断增强',
+        '独特的创造性和分析性视角',
+        '强烈的道德感和对真实性的承诺'
+      ],
+      tips: [
+        '支持身份认同探索，包括理解自身的神经多样性',
+        '帮助他们联系自闭症同伴社区（线上和线下）',
+        '尽早开始中学后教育或就业的过渡规划',
+        '通过了解自闭症的治疗师主动解决心理健康问题',
+        '鼓励自我倡导技能和自我适应策略',
+        '在安全的情况下减少掩饰需求；创造接纳的空间',
+        '明确讨论人际关系、知情同意和边界'
+      ]
+    }
+  },
+  {
+    id: 'adult',
+    icon: '\uD83E\uDDD1',
+    en: {
+      label: '18+ yrs',
+      title: 'Adults (18+ years)',
+      signs: [
+        'Late diagnosis recognition: many adults discover they are autistic in adulthood',
+        'Workplace challenges: open offices, unwritten rules, networking, office politics',
+        'Relationship patterns: difficulty maintaining friendships, romantic relationships, or family dynamics',
+        'Autistic burnout: chronic exhaustion from years of masking and adapting',
+        'Self-advocacy needs: understanding and communicating accommodation needs',
+        'Strengths and differences perspective: reframing experiences through a neurodiversity lens',
+        'Sensory management challenges in daily life (grocery stores, commuting, social events)',
+        'Executive function impacts: bills, appointments, household management',
+        'Co-occurring conditions: anxiety, depression, ADHD, chronic fatigue, GI issues',
+        'Historical masking leading to identity confusion or lost sense of self'
+      ],
+      redFlags: [
+        'Chronic burnout that does not resolve with rest',
+        'Severe depression, anxiety, or suicidal ideation',
+        'Complete social withdrawal or inability to maintain employment',
+        'Substance use as a coping mechanism',
+        'Physical health decline related to chronic stress'
+      ],
+      strengths: [
+        'Deep expertise and passion in specialized areas',
+        'Pattern recognition and analytical thinking',
+        'Loyalty, honesty, and authenticity in relationships',
+        'Innovative and original problem-solving',
+        'Strong sense of justice and ethical standards',
+        'Resilience developed through navigating a neurotypical world',
+        'Capacity for intense focus and productivity in meaningful work'
+      ],
+      tips: [
+        'Seek assessment from a professional experienced with adult autism, especially late diagnosis',
+        'Connect with autistic adult communities for peer support and shared experience',
+        'Explore reasonable workplace accommodations (quiet workspace, written instructions, flexible scheduling)',
+        'Prioritize burnout prevention: identify energy drains and build in recovery time',
+        'Consider therapy with an autism-affirming practitioner',
+        'Develop a sensory toolkit for challenging environments',
+        'Practice self-compassion; a late diagnosis is a beginning, not a verdict',
+        'Explore resources on autistic identity and the neurodiversity movement'
+      ]
+    },
+    zh: {
+      label: '18+岁',
+      title: '成人期 (18岁以上)',
+      signs: [
+        '晚期诊断认知：许多成人在成年后才发现自己是自闭症患者',
+        '职场挑战：开放式办公室、不成文规则、社交网络、办公室政治',
+        '人际关系模式：维持友谊、恋爱关系或家庭关系困难',
+        '自闭症倦怠：多年掩饰和适应导致的慢性疲惫',
+        '自我倡导需求：理解和沟通适应需求',
+        '优势与差异的视角：通过神经多样性视角重新理解经历',
+        '日常生活中的感官管理挑战（超市、通勤、社交活动）',
+        '执行功能影响：账单、预约、家务管理',
+        '共病状况：焦虑、抑郁、ADHD、慢性疲劳、胃肠问题',
+        '长期掩饰导致的身份困惑或自我感丧失'
+      ],
+      redFlags: [
+        '休息后仍无法恢复的慢性倦怠',
+        '严重的抑郁、焦虑或自杀意念',
+        '完全的社交退缩或无法维持就业',
+        '将物质使用作为应对机制',
+        '与慢性压力相关的身体健康下降'
+      ],
+      strengths: [
+        '在专业领域有深厚的专业知识和热情',
+        '模式识别和分析思维能力',
+        '在关系中的忠诚、诚实和真实',
+        '创新和原创的问题解决能力',
+        '强烈的正义感和道德标准',
+        '在神经典型世界中发展出的韧性',
+        '对有意义的工作能够高度专注和高效'
+      ],
+      tips: [
+        '寻求有成人自闭症经验的专业人员进行评估，尤其是晚期诊断',
+        '联系自闭症成人社区获取同伴支持和共同经历',
+        '探索合理的职场调整（安静的工作空间、书面指示、灵活的时间安排）',
+        '优先预防倦怠：识别能量消耗因素并安排恢复时间',
+        '考虑接受自闭症肯定性治疗师的治疗',
+        '为挑战性环境准备感官工具包',
+        '练习自我同情；晚期诊断是一个开始，而非判决',
+        '探索关于自闭症身份和神经多样性运动的资源'
+      ]
+    }
+  }
+];
+
+// ====== INITIALIZATION ======
+function init() {
+  renderQuestions();
+  renderEncyclopedia();
+  setLang('en');
+}
+
+// ====== LANGUAGE ======
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+  const t = T[lang];
+  document.getElementById('headerTitle').textContent = t.headerTitle;
+  document.getElementById('headerDesc').textContent = t.headerDesc;
+  document.getElementById('navScreen').textContent = t.navScreen;
+  document.getElementById('navEncyclopedia').textContent = t.navEncyclopedia;
+  document.getElementById('aqTitle').textContent = t.aqTitle;
+  document.getElementById('aqDesc1').textContent = t.aqDesc1;
+  document.getElementById('aqDesc2').textContent = t.aqDesc2;
+  document.getElementById('aqDesc3').innerHTML = t.aqDesc3;
+  document.getElementById('submitLabel').textContent = t.submitLabel;
+  document.getElementById('encTitle').textContent = t.encTitle;
+  document.getElementById('encDesc').textContent = t.encDesc;
+  document.getElementById('refTitle').textContent = t.refTitle;
+  document.getElementById('footerText').textContent = t.footerText;
+
+  // Re-render questions with new language
+  renderQuestions();
+  updateProgress();
+  renderEncyclopedia();
+
+  // Re-render results if visible
+  if (!document.getElementById('resultsArea').classList.contains('hidden')) {
+    showResults();
+  }
+}
+
+// ====== AQ-10 QUESTIONS ======
+function renderQuestions() {
+  const t = T[currentLang];
+  const container = document.getElementById('aqQuestions');
+  container.innerHTML = '';
+
+  t.questions.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'card question-card' + (answers[i] !== null ? ' answered' : '');
+    card.id = 'qcard-' + i;
+    card.innerHTML = `
+      <div class="question-text"><span class="question-num">${i + 1}</span>${q}</div>
+      <div class="options">
+        ${t.options.map((opt, oi) => `
+          <button class="option-btn${answers[i] === oi ? ' selected' : ''}"
+                  onclick="selectAnswer(${i}, ${oi})">${opt}</button>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectAnswer(qIndex, optIndex) {
+  answers[qIndex] = optIndex;
+  renderQuestions();
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = answers.filter(a => a !== null).length;
+  const t = T[currentLang];
+  document.getElementById('progressText').textContent = `${answered} ${t.progressOf} 10`;
+  document.getElementById('progressFill').style.width = (answered * 10) + '%';
+  document.getElementById('submitBtn').classList.toggle('hidden', answered < 10);
+}
+
+// ====== SCORING ======
+function calculateScore() {
+  let score = 0;
+  const itemScores = [];
+
+  answers.forEach((answer, i) => {
+    // answer: 0=Definitely Agree, 1=Slightly Agree, 2=Slightly Disagree, 3=Definitely Disagree
+    let scored = false;
+    if (AGREE_ITEMS.includes(i)) {
+      // Items 1,7,8,10 (0-indexed: 0,6,7,9): agree = 1 point
+      if (answer === 0 || answer === 1) { scored = true; score++; }
+    } else {
+      // Items 2,3,4,5,6,9 (0-indexed: 1,2,3,4,5,8): disagree = 1 point
+      if (answer === 2 || answer === 3) { scored = true; score++; }
+    }
+    itemScores.push(scored);
+  });
+
+  return { score, itemScores };
+}
+
+function showResults() {
+  const { score, itemScores } = calculateScore();
+  const t = T[currentLang];
+  const above = score >= 6;
+
+  const area = document.getElementById('resultsArea');
+  area.classList.remove('hidden');
+
+  const questionsText = T[currentLang].questions;
+
+  area.innerHTML = `
+    <div class="result-box ${above ? 'above' : 'below'}">
+      <div class="result-label">${above ? t.aboveLabel : t.belowLabel}</div>
+      <div class="result-score">${score} / 10</div>
+      <div class="result-desc">${above ? t.aboveDesc : t.belowDesc}</div>
+      ${above ? `<a href="https://www.psychologytoday.com/us/therapists/autism" target="_blank" rel="noopener" class="btn-primary" style="display:inline-block;margin-top:1rem;text-decoration:none">${t.findPro}</a>` : ''}
+    </div>
+
+    <div class="card">
+      <h3>${t.itemResultsTitle}</h3>
+      <div class="item-results">
+        ${questionsText.map((q, i) => `
+          <div class="item-result">
+            <span class="dot ${itemScores[i] ? 'scored' : 'not-scored'}"></span>
+            <span><strong>Q${i + 1}:</strong> ${q} &mdash; <em>${itemScores[i] ? t.scored : t.notScored}</em></span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>${t.disclaimerTitle}</strong><br>
+      ${t.disclaimerText}
+    </div>
+
+    <div style="text-align:center">
+      <button class="btn-secondary" onclick="retake()">${t.retake}</button>
+    </div>
+  `;
+
+  area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function retake() {
+  answers = new Array(10).fill(null);
+  document.getElementById('resultsArea').classList.add('hidden');
+  document.getElementById('resultsArea').innerHTML = '';
+  renderQuestions();
+  updateProgress();
+  document.getElementById('sectionScreen').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ====== TOOL NAVIGATION ======
+function showTool(tool) {
+  document.querySelectorAll('.tool-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tool-nav button').forEach(b => b.classList.remove('active'));
+  if (tool === 'screen') {
+    document.getElementById('sectionScreen').classList.add('active');
+    document.getElementById('navScreen').classList.add('active');
+  } else {
+    document.getElementById('sectionEncyclopedia').classList.add('active');
+    document.getElementById('navEncyclopedia').classList.add('active');
+  }
+}
+
+// ====== ENCYCLOPEDIA ======
+function renderEncyclopedia() {
+  const lang = currentLang;
+
+  // Tabs
+  const tabsEl = document.getElementById('ageTabs');
+  tabsEl.innerHTML = ageGroups.map((g, i) => `
+    <button class="age-tab${i === 0 ? ' active' : ''}" onclick="showAge('${g.id}', this)">
+      <span class="age-icon">${g.icon}</span>${g[lang].label}
+    </button>
+  `).join('');
+
+  // Panels
+  const panelsEl = document.getElementById('agePanels');
+  const signsLabel = lang === 'zh' ? '主要特征与表现' : 'Key Signs & Characteristics';
+  const redFlagLabel = lang === 'zh' ? '何时寻求帮助' : 'When to Seek Help';
+  const strengthLabel = lang === 'zh' ? '常见优势' : 'Strengths Often Associated';
+  const tipsLabel = lang === 'zh' ? '实用建议' : 'Practical Tips';
+
+  panelsEl.innerHTML = ageGroups.map((g, i) => {
+    const d = g[lang];
+    return `
+    <div class="age-panel${i === 0 ? ' active' : ''}" id="panel-${g.id}">
+      <div class="card">
+        <h2>${g.icon} ${d.title}</h2>
+
+        <div class="feature-section">
+          <h4>\uD83D\uDD0D ${signsLabel}</h4>
+          <ul>${d.signs.map(s => `<li>${s}</li>`).join('')}</ul>
+        </div>
+
+        <div class="red-flag">
+          <h4>\u26A0\uFE0F ${redFlagLabel}</h4>
+          <ul>${d.redFlags.map(s => `<li>${s}</li>`).join('')}</ul>
+        </div>
+
+        <div class="strength-box">
+          <h4>\u2728 ${strengthLabel}</h4>
+          <ul>${d.strengths.map(s => `<li>${s}</li>`).join('')}</ul>
+        </div>
+
+        <div class="tips-box">
+          <h4>\uD83D\uDCA1 ${tipsLabel}</h4>
+          <ul>${d.tips.map(s => `<li>${s}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function showAge(id, btn) {
+  document.querySelectorAll('.age-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.age-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + id).classList.add('active');
+}
+
+// ====== START ======
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

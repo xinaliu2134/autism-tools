@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caregiver Well-Being Check-In | ASD Family Support</title>
+<style>
+:root {
+  --lavender: #c4b5e0;
+  --lavender-light: #e8e0f0;
+  --lavender-bg: #f5f0fa;
+  --sage: #8fbc8f;
+  --sage-light: #d4e8d4;
+  --sage-dark: #5a8a5a;
+  --beige: #f5e6c8;
+  --beige-light: #faf3e6;
+  --warm-gray: #6b6570;
+  --soft-blue: #7eb8d0;
+  --soft-pink: #d4a5b5;
+  --cream: #fefbf4;
+  --text: #3d3540;
+  --text-light: #6b6570;
+  --border: #e0d8e8;
+  --shadow: rgba(100, 80, 120, 0.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, var(--lavender-bg) 0%, var(--beige-light) 50%, var(--sage-light) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px;
+}
+/* Language Toggle */
+.lang-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  display: flex;
+  gap: 4px;
+  background: white;
+  border-radius: 20px;
+  padding: 4px;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+.lang-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 13px;
+  background: transparent;
+  color: var(--text-light);
+  transition: all 0.3s;
+}
+.lang-btn.active {
+  background: var(--lavender);
+  color: white;
+}
+/* Crisis Banner */
+.crisis-banner {
+  background: linear-gradient(135deg, var(--lavender-light), white);
+  border: 1px solid var(--lavender);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+.crisis-banner h3 {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: var(--warm-gray);
+}
+.crisis-banner p {
+  margin: 3px 0;
+  color: var(--text-light);
+}
+.crisis-banner a {
+  color: var(--sage-dark);
+  text-decoration: underline;
+}
+/* Header */
+.header {
+  text-align: center;
+  padding: 30px 0 20px;
+}
+.header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.header p {
+  color: var(--text-light);
+  font-size: 15px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+/* Cards */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 16px var(--shadow);
+  border: 1px solid var(--border);
+}
+.card h2 {
+  font-size: 20px;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+.card .subtitle {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+/* Affirmation */
+.affirmation {
+  text-align: center;
+  padding: 20px;
+  margin: 20px 0;
+  font-style: italic;
+  color: var(--sage-dark);
+  font-size: 16px;
+  background: linear-gradient(135deg, var(--sage-light), var(--beige-light));
+  border-radius: 12px;
+}
+/* Questions */
+.question-group {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0ecf4;
+}
+.question-group:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.question-text {
+  font-size: 15px;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+.question-num {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  background: var(--lavender-light);
+  border-radius: 50%;
+  font-size: 12px;
+  color: var(--warm-gray);
+  margin-right: 8px;
+}
+/* Radio options */
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.option-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.25s;
+  user-select: none;
+  color: var(--text-light);
+}
+.option-label:hover {
+  border-color: var(--lavender);
+  background: var(--lavender-bg);
+}
+.option-label input {
+  display: none;
+}
+.option-label.selected {
+  background: var(--lavender);
+  border-color: var(--lavender);
+  color: white;
+}
+.option-label.selected-green {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: white;
+}
+/* Progress */
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--lavender-light);
+  border-radius: 3px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--lavender), var(--sage));
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+/* Section navigation */
+.section-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 24px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: all 0.3s;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--lavender), #a89cc8);
+  color: white;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(160, 140, 200, 0.3); }
+.btn-secondary {
+  background: white;
+  color: var(--text-light);
+  border: 1.5px solid var(--border);
+}
+.btn-secondary:hover { border-color: var(--lavender); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+/* Section tabs */
+.section-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.tab {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  border: 1.5px solid var(--border);
+  background: white;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.tab.active {
+  background: var(--lavender);
+  border-color: var(--lavender);
+  color: white;
+}
+.tab.done {
+  background: var(--sage-light);
+  border-color: var(--sage);
+  color: var(--sage-dark);
+}
+/* Results */
+.results-section { display: none; }
+.score-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 16px var(--shadow);
+  border: 1px solid var(--border);
+}
+.score-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.score-value {
+  font-size: 32px;
+  font-weight: 700;
+}
+.score-bar {
+  height: 8px;
+  background: #f0ecf4;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+.score-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+.level-low { color: var(--sage-dark); }
+.level-moderate { color: #c09030; }
+.level-high { color: var(--soft-pink); }
+.bar-low { background: var(--sage); }
+.bar-moderate { background: #d4a840; }
+.bar-high { background: var(--soft-pink); }
+.interpretation {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+.interp-low { background: var(--sage-light); color: var(--sage-dark); }
+.interp-moderate { background: #faf0d8; color: #8a6a20; }
+.interp-high { background: #f5e0e8; color: #8a4060; }
+/* Radar chart */
+.radar-container {
+  text-align: center;
+  margin: 20px 0;
+}
+.radar-container svg { max-width: 100%; }
+/* Recommendations */
+.rec-group {
+  margin-bottom: 20px;
+}
+.rec-group h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+.rec-item {
+  padding: 12px 16px;
+  background: var(--lavender-bg);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.rec-item.green { background: var(--sage-light); }
+.rec-item.warm { background: var(--beige-light); }
+/* Resources */
+.resource-link {
+  display: block;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.2s;
+  font-size: 14px;
+}
+.resource-link:hover {
+  border-color: var(--lavender);
+  background: var(--lavender-bg);
+}
+.resource-link small { color: var(--text-light); display: block; margin-top: 2px; }
+/* Trend chart */
+.trend-container { margin: 20px 0; }
+.trend-container svg { width: 100%; }
+.trend-empty {
+  text-align: center;
+  padding: 30px;
+  color: var(--text-light);
+  font-size: 14px;
+}
+/* Print */
+.print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+@media print {
+  .lang-toggle, .crisis-banner, .section-nav, .print-btn, .trend-actions { display: none !important; }
+  body { background: white; }
+  .card, .score-card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+}
+/* Responsive */
+@media (max-width: 600px) {
+  .container { padding: 12px; }
+  .card { padding: 20px; }
+  .header h1 { font-size: 22px; }
+  .options { gap: 6px; }
+  .option-label { padding: 6px 10px; font-size: 12px; }
+  .score-value { font-size: 26px; }
+}
+/* Disclaimer */
+.disclaimer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-light);
+  padding: 20px;
+  line-height: 1.5;
+}
+/* Animation */
+.fade-in {
+  animation: fadeIn 0.4s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- Language Toggle -->
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('zh')">中文</button>
+</div>
+
+<div class="container">
+
+<!-- Crisis Banner -->
+<div class="crisis-banner" id="crisis-banner">
+  <h3 data-en="If you are in crisis, please reach out:" data-zh="如果您正处于危机中，请联系：">If you are in crisis, please reach out:</h3>
+  <p data-en="988 Suicide & Crisis Lifeline: call or text <strong>988</strong> (US)" data-zh="988 自杀与危机生命线：拨打或发短信 <strong>988</strong>（美国）">988 Suicide & Crisis Lifeline: call or text <strong>988</strong> (US)</p>
+  <p data-en="Crisis Text Line: text <strong>HOME</strong> to <strong>741741</strong>" data-zh="危机短信热线：发送 <strong>HOME</strong> 至 <strong>741741</strong>">Crisis Text Line: text <strong>HOME</strong> to <strong>741741</strong></p>
+  <p data-en="北京心理危机研究与干预中心: <strong>010-82951332</strong>" data-zh="北京心理危机研究与干预中心: <strong>010-82951332</strong>">北京心理危机研究与干预中心: <strong>010-82951332</strong></p>
+  <p data-en="全国心理援助热线: <strong>400-161-9995</strong>" data-zh="全国心理援助热线: <strong>400-161-9995</strong>">全国心理援助热线: <strong>400-161-9995</strong></p>
+  <p style="margin-top:6px;" data-en="<em>You are not alone. Reaching out is a sign of courage.</em>" data-zh="<em>你并不孤单。寻求帮助是勇气的体现。</em>"><em>You are not alone. Reaching out is a sign of courage.</em></p>
+</div>
+
+<!-- Header -->
+<div class="header">
+  <h1 data-en="Caregiver Well-Being Check-In" data-zh="照护者身心健康自评">Caregiver Well-Being Check-In</h1>
+  <p data-en="A private, anonymous self-assessment for parents and caregivers of children with ASD. No data ever leaves your browser." data-zh="为ASD儿童的父母和照护者提供的私密匿名自评工具。数据不会离开您的浏览器。">A private, anonymous self-assessment for parents and caregivers of children with ASD. No data ever leaves your browser.</p>
+</div>
+
+<!-- Progress -->
+<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+
+<!-- Section Tabs -->
+<div class="section-tabs" id="section-tabs">
+  <div class="tab active" data-section="0" onclick="goToSection(0)">
+    <span data-en="1. Stress" data-zh="1. 压力">1. Stress</span>
+  </div>
+  <div class="tab" data-section="1" onclick="goToSection(1)">
+    <span data-en="2. Well-Being" data-zh="2. 幸福感">2. Well-Being</span>
+  </div>
+  <div class="tab" data-section="2" onclick="goToSection(2)">
+    <span data-en="3. ASD Challenges" data-zh="3. ASD挑战">3. ASD Challenges</span>
+  </div>
+</div>
+
+<!-- SECTION 1: PSS-10 -->
+<div class="card fade-in" id="section-0">
+  <h2 data-en="Perceived Stress Scale (PSS-10)" data-zh="压力知觉量表 (PSS-10)">Perceived Stress Scale (PSS-10)</h2>
+  <p class="subtitle" data-en="Think about the last month. How often have you..." data-zh="回想过去一个月，您多常...">Think about the last month. How often have you...</p>
+  <div id="pss-questions"></div>
+  <div class="section-nav">
+    <div></div>
+    <button class="btn btn-primary" onclick="goToSection(1)" id="next-0">
+      <span data-en="Continue" data-zh="继续">Continue</span>
+    </button>
+  </div>
+</div>
+
+<!-- Affirmation 1 -->
+<div class="affirmation hidden" id="affirm-1">
+  <span data-en="Taking this step shows incredible strength. Your feelings matter." data-zh="迈出这一步展现了非凡的力量。您的感受很重要。">Taking this step shows incredible strength. Your feelings matter.</span>
+</div>
+
+<!-- SECTION 2: WHO-5 -->
+<div class="card hidden" id="section-1">
+  <h2 data-en="WHO-5 Well-Being Index" data-zh="WHO-5 幸福指数">WHO-5 Well-Being Index</h2>
+  <p class="subtitle" data-en="Over the last two weeks..." data-zh="在过去两周内...">Over the last two weeks...</p>
+  <div id="who5-questions"></div>
+  <div class="section-nav">
+    <button class="btn btn-secondary" onclick="goToSection(0)">
+      <span data-en="Back" data-zh="返回">Back</span>
+    </button>
+    <button class="btn btn-primary" onclick="goToSection(2)" id="next-1">
+      <span data-en="Continue" data-zh="继续">Continue</span>
+    </button>
+  </div>
+</div>
+
+<!-- Affirmation 2 -->
+<div class="affirmation hidden" id="affirm-2">
+  <span data-en="You give so much to others. This time is for you." data-zh="您为他人付出了太多。这段时间是属于您的。">You give so much to others. This time is for you.</span>
+</div>
+
+<!-- SECTION 3: ASD-Specific -->
+<div class="card hidden" id="section-2">
+  <h2 data-en="ASD-Specific Caregiver Challenges" data-zh="ASD照护者特有挑战">ASD-Specific Caregiver Challenges</h2>
+  <p class="subtitle" data-en="How often do you experience the following?" data-zh="您多常经历以下情况？">How often do you experience the following?</p>
+  <div id="asd-questions"></div>
+  <div class="section-nav">
+    <button class="btn btn-secondary" onclick="goToSection(1)">
+      <span data-en="Back" data-zh="返回">Back</span>
+    </button>
+    <button class="btn btn-primary" onclick="showResults()" id="submit-btn">
+      <span data-en="See My Results" data-zh="查看我的结果">See My Results</span>
+    </button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="results-section" id="results-section">
+
+  <div class="affirmation">
+    <span data-en="Thank you for taking this time for yourself. Whatever your results, remember: seeking support is a sign of strength, not weakness." data-zh="感谢您花时间关注自己。无论结果如何，请记住：寻求支持是力量的体现，而非软弱。">Thank you for taking this time for yourself. Whatever your results, remember: seeking support is a sign of strength, not weakness.</span>
+  </div>
+
+  <!-- Radar Chart -->
+  <div class="score-card">
+    <h2 data-en="Your Well-Being Profile" data-zh="您的身心健康概况">Your Well-Being Profile</h2>
+    <div class="radar-container" id="radar-chart"></div>
+  </div>
+
+  <!-- PSS Score -->
+  <div class="score-card" id="pss-result"></div>
+
+  <!-- WHO-5 Score -->
+  <div class="score-card" id="who5-result"></div>
+
+  <!-- ASD Challenges -->
+  <div class="score-card" id="asd-result"></div>
+
+  <!-- Recommendations -->
+  <div class="score-card" id="recommendations"></div>
+
+  <!-- Resources -->
+  <div class="score-card" id="resources"></div>
+
+  <!-- Trend -->
+  <div class="score-card" id="trend-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2 data-en="Your Trend Over Time" data-zh="您的趋势变化">Your Trend Over Time</h2>
+      <div class="trend-actions" style="display:flex;gap:8px;">
+        <button class="btn btn-secondary" style="padding:8px 16px;font-size:13px;" onclick="clearHistory()">
+          <span data-en="Clear History" data-zh="清除历史">Clear History</span>
+        </button>
+      </div>
+    </div>
+    <div class="trend-container" id="trend-chart"></div>
+  </div>
+
+  <!-- Actions -->
+  <div style="text-align:center;margin:20px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+    <button class="btn btn-primary print-btn" onclick="window.print()">
+      <span data-en="Save / Print for Therapist" data-zh="保存/打印给治疗师">Save / Print for Therapist</span>
+    </button>
+    <button class="btn btn-secondary" onclick="retake()">
+      <span data-en="Retake Assessment" data-zh="重新评估">Retake Assessment</span>
+    </button>
+  </div>
+
+  <!-- References -->
+  <div class="card" style="font-size:13px;color:var(--text-light);">
+    <h3 style="font-size:14px;margin-bottom:8px;" data-en="Scientific References" data-zh="科学参考文献">Scientific References</h3>
+    <p>Cohen S, Kamarck T, Mermelstein R (1983). A global measure of perceived stress. <em>J Health Soc Behav</em>, 24(4), 385-396.</p>
+    <p style="margin-top:4px;">WHO-5 Well-Being Index (1998). World Health Organization, Regional Office for Europe.</p>
+    <p style="margin-top:4px;">Bonis S (2016). Stress and parents of children with autism: A review of literature. <em>J Autism Dev Disord</em>, 3, 153-163.</p>
+    <p style="margin-top:8px;font-style:italic;" data-en="This tool is for informational and self-reflection purposes only. It is not a clinical diagnostic instrument. Please consult a qualified mental health professional for clinical assessment and treatment." data-zh="本工具仅供信息参考和自我反思之用，不是临床诊断工具。请咨询合格的心理健康专业人士进行临床评估和治疗。">This tool is for informational and self-reflection purposes only. It is not a clinical diagnostic instrument. Please consult a qualified mental health professional for clinical assessment and treatment.</p>
+  </div>
+</div>
+
+<div class="disclaimer" data-en="Completely anonymous — no data leaves your browser. All responses stored locally on your device only." data-zh="完全匿名 — 数据不会离开您的浏览器。所有回答仅存储在您的本地设备上。">Completely anonymous — no data leaves your browser. All responses stored locally on your device only.</div>
+
+</div><!-- /container -->
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+
+const PSS_QUESTIONS = [
+  { en: "Been upset because of something that happened unexpectedly?", zh: "因为意料之外的事情而感到不安？", reverse: false },
+  { en: "Felt that you were unable to control the important things in your life?", zh: "感觉无法控制生活中重要的事情？", reverse: false },
+  { en: "Felt nervous and stressed?", zh: "感到紧张和有压力？", reverse: false },
+  { en: "Felt confident about your ability to handle your personal problems?", zh: "对处理个人问题的能力感到自信？", reverse: true },
+  { en: "Felt that things were going your way?", zh: "感觉事情在朝好的方向发展？", reverse: true },
+  { en: "Found that you could not cope with all the things that you had to do?", zh: "发现自己无法应对所有必须做的事情？", reverse: false },
+  { en: "Been able to control irritations in your life?", zh: "能够控制生活中的烦恼？", reverse: true },
+  { en: "Felt that you were on top of things?", zh: "感觉自己能掌控局面？", reverse: true },
+  { en: "Been angered because of things that happened outside of your control?", zh: "因为无法控制的事情而生气？", reverse: false },
+  { en: "Felt difficulties were piling up so high that you could not overcome them?", zh: "感觉困难堆积如山，无法克服？", reverse: false }
+];
+
+const PSS_OPTIONS = {
+  en: ["Never", "Almost Never", "Sometimes", "Fairly Often", "Very Often"],
+  zh: ["从不", "几乎没有", "有时", "相当经常", "非常经常"]
+};
+
+const WHO5_QUESTIONS = [
+  { en: "I have felt cheerful and in good spirits", zh: "我感到愉快和心情良好" },
+  { en: "I have felt calm and relaxed", zh: "我感到平静和放松" },
+  { en: "I have felt active and vigorous", zh: "我感到精力充沛" },
+  { en: "I woke up feeling fresh and rested", zh: "我醒来时感到神清气爽" },
+  { en: "My daily life has been filled with things that interest me", zh: "我的日常生活中充满了令我感兴趣的事物" }
+];
+
+const WHO5_OPTIONS = {
+  en: ["At no time", "Some of the time", "Less than half", "More than half", "Most of the time", "All of the time"],
+  zh: ["从未", "偶尔", "少于一半时间", "超过一半时间", "大多数时候", "所有时间"]
+};
+
+const ASD_QUESTIONS = [
+  { en: "How often do you feel exhausted from managing your child's behavioral needs?", zh: "您多常因管理孩子的行为需求而感到精疲力竭？" },
+  { en: "How often do you worry about your child's future?", zh: "您多常担心孩子的未来？" },
+  { en: "How often do you feel isolated from friends or family due to caregiving demands?", zh: "您多常因照护需求而感到与朋友或家人隔离？" },
+  { en: "How often do you feel that services or support for your child are inadequate?", zh: "您多常觉得孩子获得的服务或支持不够？" },
+  { en: "How often do you postpone your own health needs because of caregiving?", zh: "您多常因照护而推迟自己的健康需求？" },
+  { en: "How often do you feel guilty about your feelings toward your caregiving role?", zh: "您多常对自己在照护角色中的感受感到内疚？" },
+  { en: "How often do you feel that your relationship with your partner or family is strained?", zh: "您多常觉得与伴侣或家人的关系紧张？" },
+  { en: "How often do you have difficulty sleeping due to caregiving concerns?", zh: "您多常因照护相关的担忧而难以入睡？" }
+];
+
+const ASD_OPTIONS = {
+  en: ["Never", "Rarely", "Sometimes", "Often", "Always"],
+  zh: ["从不", "很少", "有时", "经常", "总是"]
+};
+
+// ============================================================
+// STATE
+// ============================================================
+
+let currentLang = 'en';
+let currentSection = 0;
+const answers = { pss: Array(10).fill(null), who5: Array(5).fill(null), asd: Array(8).fill(null) };
+
+// ============================================================
+// LANGUAGE
+// ============================================================
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.trim() === (lang === 'en' ? 'EN' : '中文')));
+  document.querySelectorAll('[data-en]').forEach(el => { el.innerHTML = el.getAttribute('data-' + lang); });
+  renderAllQuestions();
+}
+
+// ============================================================
+// RENDER QUESTIONS
+// ============================================================
+
+function renderQuestions(containerId, questions, options, answerKey, valueOffset) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  questions.forEach((q, i) => {
+    const opts = options[currentLang];
+    const div = document.createElement('div');
+    div.className = 'question-group';
+    div.innerHTML = `
+      <div class="question-text"><span class="question-num">${i + 1}</span>${q[currentLang]}</div>
+      <div class="options">${opts.map((o, j) => {
+        const val = j + valueOffset;
+        const selected = answers[answerKey][i] === val;
+        const cls = selected ? (answerKey === 'who5' ? 'selected-green' : 'selected') : '';
+        return `<label class="option-label ${cls}" onclick="selectOption('${answerKey}',${i},${val},this)">
+          <input type="radio" name="${answerKey}-${i}" value="${val}" ${selected ? 'checked' : ''}>
+          ${o}
+        </label>`;
+      }).join('')}</div>`;
+    container.appendChild(div);
+  });
+}
+
+function renderAllQuestions() {
+  renderQuestions('pss-questions', PSS_QUESTIONS, PSS_OPTIONS, 'pss', 0);
+  renderQuestions('who5-questions', WHO5_QUESTIONS, WHO5_OPTIONS, 'who5', 0);
+  renderQuestions('asd-questions', ASD_QUESTIONS, ASD_OPTIONS, 'asd', 1);
+}
+
+function selectOption(key, qi, val, el) {
+  answers[key][qi] = val;
+  const siblings = el.parentElement.querySelectorAll('.option-label');
+  siblings.forEach(s => { s.classList.remove('selected', 'selected-green'); });
+  el.classList.add(key === 'who5' ? 'selected-green' : 'selected');
+  updateProgress();
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+
+function goToSection(idx) {
+  document.querySelectorAll('.card[id^="section-"]').forEach(c => c.classList.add('hidden'));
+  document.querySelectorAll('.affirmation[id^="affirm-"]').forEach(a => a.classList.add('hidden'));
+  document.getElementById('section-' + idx).classList.remove('hidden');
+  document.getElementById('section-' + idx).classList.add('fade-in');
+
+  // Show affirmation when moving forward
+  if (idx > currentSection) {
+    const aff = document.getElementById('affirm-' + idx);
+    if (aff) { aff.classList.remove('hidden'); setTimeout(() => aff.classList.add('hidden'), 4000); }
+  }
+
+  // Update tabs
+  document.querySelectorAll('.tab').forEach(t => {
+    const s = parseInt(t.dataset.section);
+    t.classList.toggle('active', s === idx);
+    if (s < idx && isSectionComplete(s)) t.classList.add('done');
+  });
+
+  currentSection = idx;
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function isSectionComplete(s) {
+  if (s === 0) return answers.pss.every(a => a !== null);
+  if (s === 1) return answers.who5.every(a => a !== null);
+  if (s === 2) return answers.asd.every(a => a !== null);
+  return false;
+}
+
+function updateProgress() {
+  const total = 23;
+  const done = [...answers.pss, ...answers.who5, ...answers.asd].filter(a => a !== null).length;
+  document.getElementById('progress-fill').style.width = (done / total * 100) + '%';
+}
+
+// ============================================================
+// SCORING
+// ============================================================
+
+function calcPSS() {
+  let score = 0;
+  answers.pss.forEach((v, i) => {
+    if (v === null) return;
+    score += PSS_QUESTIONS[i].reverse ? (4 - v) : v;
+  });
+  return score;
+}
+
+function calcWHO5() {
+  const raw = answers.who5.reduce((s, v) => s + (v || 0), 0);
+  return { raw, pct: raw * 4 };
+}
+
+function calcASD() {
+  const scores = answers.asd.map(v => v || 1);
+  const total = scores.reduce((s, v) => s + v, 0);
+  return { scores, total, avg: total / 8 };
+}
+
+// ============================================================
+// RESULTS
+// ============================================================
+
+function showResults() {
+  // Check completeness
+  const incomplete = [...answers.pss, ...answers.who5, ...answers.asd].some(a => a === null);
+  if (incomplete) {
+    const msg = currentLang === 'en'
+      ? 'Some questions are unanswered. Would you like to continue anyway?'
+      : '部分问题尚未回答。您要继续查看结果吗？';
+    if (!confirm(msg)) return;
+  }
+
+  const pss = calcPSS();
+  const who5 = calcWHO5();
+  const asd = calcASD();
+
+  // Hide quiz, show results
+  document.querySelectorAll('.card[id^="section-"]').forEach(c => c.classList.add('hidden'));
+  document.getElementById('section-tabs').classList.add('hidden');
+  document.getElementById('results-section').style.display = 'block';
+  document.getElementById('results-section').classList.add('fade-in');
+
+  renderPSSResult(pss);
+  renderWHO5Result(who5);
+  renderASDResult(asd);
+  renderRadar(pss, who5, asd);
+  renderRecommendations(pss, who5, asd);
+  renderResources();
+  saveHistory(pss, who5, asd);
+  renderTrend();
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function pssLevel(score) {
+  if (score <= 13) return { en: 'Low Stress', zh: '低压力', cls: 'low' };
+  if (score <= 26) return { en: 'Moderate Stress', zh: '中等压力', cls: 'moderate' };
+  return { en: 'High Stress', zh: '高压力', cls: 'high' };
+}
+
+function renderPSSResult(score) {
+  const lv = pssLevel(score);
+  const interpTexts = {
+    low: { en: 'Your stress levels appear manageable right now. Continue nurturing the coping strategies that are working for you.', zh: '您目前的压力水平看起来是可控的。请继续保持对您有效的应对策略。' },
+    moderate: { en: 'You are experiencing a notable level of stress, which is very common among ASD caregivers. Consider exploring additional support and self-care strategies.', zh: '您正在经历较明显的压力，这在ASD照护者中非常普遍。建议探索更多的支持和自我关怀策略。' },
+    high: { en: 'Your stress level is elevated. Many ASD caregivers share this experience. Connecting with a professional or support group could make a meaningful difference.', zh: '您的压力水平较高。许多ASD照护者都有类似经历。与专业人士或支持团体联系可能会带来有意义的改善。' }
+  };
+  document.getElementById('pss-result').innerHTML = `
+    <div class="score-header">
+      <div>
+        <h2 data-en="Perceived Stress" data-zh="压力知觉">${currentLang === 'en' ? 'Perceived Stress' : '压力知觉'}</h2>
+        <div style="font-size:14px;color:var(--text-light);">PSS-10</div>
+      </div>
+      <div class="score-value level-${lv.cls}">${score}<span style="font-size:16px;font-weight:400;color:var(--text-light)"> / 40</span></div>
+    </div>
+    <div class="score-bar"><div class="score-bar-fill bar-${lv.cls}" style="width:${score/40*100}%"></div></div>
+    <div style="text-align:right;font-size:14px;" class="level-${lv.cls}">${lv[currentLang]}</div>
+    <div class="interpretation interp-${lv.cls}">${interpTexts[lv.cls][currentLang]}</div>`;
+}
+
+function renderWHO5Result(who5) {
+  const pct = who5.pct;
+  let lv, cls;
+  if (pct >= 50) { lv = { en: 'Good Well-Being', zh: '良好幸福感' }; cls = 'low'; }
+  else if (pct >= 28) { lv = { en: 'Low Well-Being', zh: '较低幸福感' }; cls = 'moderate'; }
+  else { lv = { en: 'Very Low Well-Being', zh: '极低幸福感' }; cls = 'high'; }
+  const interpTexts = {
+    low: { en: 'Your well-being score is in a healthy range. Keep engaging in activities that bring you joy and fulfillment.', zh: '您的幸福感分数处于健康范围。请继续参与给您带来快乐和满足感的活动。' },
+    moderate: { en: 'Your well-being is below average. This is a gentle reminder to prioritize activities that nourish your spirit, even in small ways.', zh: '您的幸福感低于平均水平。这是一个温馨提醒，请优先安排那些能滋养心灵的活动，哪怕只是小事。' },
+    high: { en: 'Your well-being score suggests you may benefit from speaking with a healthcare professional. You deserve support and care.', zh: '您的幸福感分数较低，建议与医疗专业人士交谈。您值得获得支持和关怀。' }
+  };
+  document.getElementById('who5-result').innerHTML = `
+    <div class="score-header">
+      <div>
+        <h2 data-en="Well-Being" data-zh="幸福感">${currentLang === 'en' ? 'Well-Being' : '幸福感'}</h2>
+        <div style="font-size:14px;color:var(--text-light);">WHO-5</div>
+      </div>
+      <div class="score-value level-${cls}">${pct}%</div>
+    </div>
+    <div class="score-bar"><div class="score-bar-fill bar-${cls}" style="width:${pct}%"></div></div>
+    <div style="text-align:right;font-size:14px;" class="level-${cls}">${lv[currentLang]}</div>
+    <div class="interpretation interp-${cls}">${interpTexts[cls][currentLang]}</div>`;
+}
+
+function renderASDResult(asd) {
+  const labels = {
+    en: ['Behavioral exhaustion', 'Future worry', 'Social isolation', 'Service gaps', 'Health neglect', 'Guilt', 'Relationship strain', 'Sleep difficulty'],
+    zh: ['行为疲惫', '未来担忧', '社会隔离', '服务不足', '忽略健康', '内疚感', '关系紧张', '睡眠困难']
+  };
+  const highlights = asd.scores.map((s, i) => ({ score: s, label: labels[currentLang][i], idx: i }))
+    .filter(x => x.score >= 4).sort((a, b) => b.score - a.score);
+
+  let highlightHTML = '';
+  if (highlights.length > 0) {
+    const title = currentLang === 'en' ? 'Areas that may need attention:' : '可能需要关注的领域：';
+    highlightHTML = `<div style="margin-top:12px;"><strong>${title}</strong><ul style="margin:8px 0 0 20px;font-size:14px;line-height:1.8;">${highlights.map(h =>
+      `<li>${h.label}: <strong>${h.score}/5</strong></li>`).join('')}</ul></div>`;
+  } else {
+    highlightHTML = `<div class="interpretation interp-low" style="margin-top:12px;">${currentLang === 'en'
+      ? 'No individual area scored in the high range. Your challenges appear well-distributed.'
+      : '没有单项达到高分范围。您的挑战分布较为均衡。'}</div>`;
+  }
+
+  const avgPct = ((asd.avg - 1) / 4 * 100).toFixed(0);
+  let cls = avgPct < 40 ? 'low' : avgPct < 65 ? 'moderate' : 'high';
+  document.getElementById('asd-result').innerHTML = `
+    <div class="score-header">
+      <div>
+        <h2 data-en="ASD Caregiver Challenges" data-zh="ASD照护挑战">${currentLang === 'en' ? 'ASD Caregiver Challenges' : 'ASD照护挑战'}</h2>
+        <div style="font-size:14px;color:var(--text-light);">${currentLang === 'en' ? '8 areas assessed' : '8个评估领域'}</div>
+      </div>
+      <div class="score-value level-${cls}">${asd.total}<span style="font-size:16px;font-weight:400;color:var(--text-light)"> / 40</span></div>
+    </div>
+    <div class="score-bar"><div class="score-bar-fill bar-${cls}" style="width:${asd.total/40*100}%"></div></div>
+    ${highlightHTML}`;
+}
+
+// ============================================================
+// RADAR CHART (SVG)
+// ============================================================
+
+function renderRadar(pss, who5, asd) {
+  const cx = 150, cy = 150, r = 110;
+  const dims = [
+    { label: currentLang === 'en' ? 'Stress' : '压力', value: pss / 40 },
+    { label: currentLang === 'en' ? 'Well-Being' : '幸福感', value: 1 - who5.pct / 100 }, // inverted: lower is worse
+    { label: currentLang === 'en' ? 'Behavioral' : '行为', value: (asd.scores[0] - 1) / 4 },
+    { label: currentLang === 'en' ? 'Future Worry' : '未来担忧', value: (asd.scores[1] - 1) / 4 },
+    { label: currentLang === 'en' ? 'Isolation' : '隔离', value: (asd.scores[2] - 1) / 4 },
+    { label: currentLang === 'en' ? 'Services' : '服务', value: (asd.scores[3] - 1) / 4 },
+    { label: currentLang === 'en' ? 'Self-Care' : '自我关怀', value: (asd.scores[4] - 1) / 4 },
+    { label: currentLang === 'en' ? 'Sleep' : '睡眠', value: (asd.scores[7] - 1) / 4 }
+  ];
+  const n = dims.length;
+  const angleStep = (2 * Math.PI) / n;
+
+  function polar(angle, radius) {
+    return { x: cx + radius * Math.sin(angle), y: cy - radius * Math.cos(angle) };
+  }
+
+  // Grid rings
+  let gridLines = '';
+  [0.25, 0.5, 0.75, 1].forEach(frac => {
+    const pts = Array.from({ length: n }, (_, i) => polar(i * angleStep, r * frac));
+    gridLines += `<polygon points="${pts.map(p => p.x + ',' + p.y).join(' ')}" fill="none" stroke="#e0d8e8" stroke-width="0.5"/>`;
+  });
+
+  // Axis lines
+  let axes = '';
+  dims.forEach((_, i) => {
+    const p = polar(i * angleStep, r);
+    axes += `<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="#e0d8e8" stroke-width="0.5"/>`;
+  });
+
+  // Data polygon
+  const dataPoints = dims.map((d, i) => polar(i * angleStep, r * Math.max(d.value, 0.05)));
+  const dataPath = `<polygon points="${dataPoints.map(p => p.x + ',' + p.y).join(' ')}" fill="rgba(196,181,224,0.3)" stroke="#a89cc8" stroke-width="2"/>`;
+  const dots = dataPoints.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#a89cc8"/>`).join('');
+
+  // Labels
+  let labels = '';
+  dims.forEach((d, i) => {
+    const p = polar(i * angleStep, r + 22);
+    const anchor = Math.abs(p.x - cx) < 5 ? 'middle' : p.x > cx ? 'start' : 'end';
+    labels += `<text x="${p.x}" y="${p.y}" text-anchor="${anchor}" dominant-baseline="middle" font-size="11" fill="#6b6570">${d.label}</text>`;
+  });
+
+  document.getElementById('radar-chart').innerHTML = `
+    <svg viewBox="0 0 300 300" width="300" height="300">
+      ${gridLines}${axes}${dataPath}${dots}${labels}
+    </svg>
+    <div style="font-size:12px;color:var(--text-light);margin-top:4px;">${currentLang === 'en' ? 'Outer edge = higher concern' : '越靠外 = 越需要关注'}</div>`;
+}
+
+// ============================================================
+// RECOMMENDATIONS
+// ============================================================
+
+function renderRecommendations(pss, who5, asd) {
+  const recs = [];
+  const pssLv = pssLevel(pss).cls;
+  const who5Pct = who5.pct;
+
+  // Self-care
+  const selfCare = {
+    en: '<strong>Self-Care Strategies</strong>',
+    zh: '<strong>自我关怀策略</strong>',
+    items: []
+  };
+  selfCare.items.push({
+    en: 'Try the "5-minute rule": Give yourself just 5 minutes of intentional quiet each day. Even brief moments of rest can help restore your energy.',
+    zh: '尝试"5分钟法则"：每天给自己5分钟刻意的安静时间。即使短暂的休息也能帮助恢复精力。',
+    cls: 'green'
+  });
+  if (asd.scores[4] >= 3) {
+    selfCare.items.push({
+      en: 'You indicated that you sometimes postpone your own health needs. Consider scheduling one personal health appointment this week — you cannot pour from an empty cup.',
+      zh: '您表示有时会推迟自己的健康需求。考虑本周安排一次个人健康预约 — 您不能从空杯子里倒水。',
+      cls: 'warm'
+    });
+  }
+  if (asd.scores[7] >= 3) {
+    selfCare.items.push({
+      en: 'Sleep difficulty is common for ASD caregivers. A consistent wind-down routine 30 minutes before bed — without screens — may gradually improve sleep quality.',
+      zh: '睡眠困难在ASD照护者中很常见。睡前30分钟不看屏幕的固定放松程序可能会逐渐改善睡眠质量。',
+      cls: 'warm'
+    });
+  }
+  recs.push(selfCare);
+
+  // Connection
+  if (asd.scores[2] >= 3 || asd.scores[6] >= 3) {
+    const connection = {
+      en: '<strong>Connection & Relationships</strong>',
+      zh: '<strong>联系与关系</strong>',
+      items: []
+    };
+    if (asd.scores[2] >= 3) {
+      connection.items.push({
+        en: 'Feeling isolated is one of the most common experiences for ASD caregivers. Online communities and local parent groups can provide understanding that friends and family sometimes cannot.',
+        zh: '感到孤立是ASD照护者最常见的体验之一。在线社区和本地家长互助群可以提供朋友和家人有时无法给予的理解。',
+        cls: ''
+      });
+    }
+    if (asd.scores[6] >= 3) {
+      connection.items.push({
+        en: 'Relationship strain is a recognized challenge in ASD families. Even 15 minutes of intentional conversation with your partner each day — about something other than caregiving — can help maintain your bond.',
+        zh: '关系紧张是ASD家庭公认的挑战。即使每天与伴侣进行15分钟有意识的交谈 — 聊些照护之外的事 — 也能帮助维系感情。',
+        cls: ''
+      });
+    }
+    recs.push(connection);
+  }
+
+  // Professional support
+  if (pssLv === 'high' || who5Pct < 28) {
+    const prof = {
+      en: '<strong>Consider Professional Support</strong>',
+      zh: '<strong>建议寻求专业支持</strong>',
+      items: [{
+        en: 'Your scores suggest that speaking with a mental health professional could be very beneficial. This is not a sign of failure — it is one of the most effective ways to build resilience. Many therapists now offer online sessions that fit around caregiving schedules.',
+        zh: '您的分数表明，与心理健康专业人士交谈可能非常有益。这不是失败的标志 — 这是增强韧性最有效的方式之一。许多治疗师现在提供适合照护时间安排的在线咨询。',
+        cls: 'warm'
+      }]
+    };
+    recs.push(prof);
+  } else if (pssLv === 'moderate' || who5Pct < 50) {
+    const prof = {
+      en: '<strong>Support Options</strong>',
+      zh: '<strong>支持选择</strong>',
+      items: [{
+        en: 'If stress becomes harder to manage, consider reaching out to a counselor or therapist. Many caregivers find that even a few sessions can provide valuable coping tools.',
+        zh: '如果压力变得更难管理，考虑联系咨询师或治疗师。许多照护者发现即使几次咨询也能提供有价值的应对工具。',
+        cls: ''
+      }]
+    };
+    recs.push(prof);
+  }
+
+  // Respite
+  if (asd.scores[0] >= 4 || pss >= 27) {
+    const respite = {
+      en: '<strong>Respite Care</strong>',
+      zh: '<strong>暂托照护</strong>',
+      items: [{
+        en: 'Regular breaks are essential, not optional. Respite care — whether through family, friends, a trained sitter, or a local program — allows you to recharge so you can continue providing the best care. Contact your local Autism Society chapter for respite resources.',
+        zh: '定期休息是必须的，不是可选的。暂托照护 — 无论是通过家人、朋友、专业看护人还是本地项目 — 让您能够充电，从而继续提供最好的照护。联系当地的自闭症协会了解暂托资源。',
+        cls: 'green'
+      }]
+    };
+    recs.push(respite);
+  }
+
+  // Guilt
+  if (asd.scores[5] >= 3) {
+    const guilt = {
+      en: '<strong>About Guilt</strong>',
+      zh: '<strong>关于内疚</strong>',
+      items: [{
+        en: 'Feeling guilty about your emotions is incredibly common and completely understandable. Your feelings — all of them — are valid. Experiencing frustration, grief, or overwhelm does not make you a bad parent. It makes you a human one.',
+        zh: '对自己的情绪感到内疚是非常普遍且完全可以理解的。您的感受 — 所有的感受 — 都是合理的。经历挫折、悲伤或不堪重负不会让您成为一个坏父母。这只是说明您是一个有血有肉的人。',
+        cls: 'green'
+      }]
+    };
+    recs.push(guilt);
+  }
+
+  let html = `<h2 data-en="Personalized Suggestions" data-zh="个性化建议">${currentLang === 'en' ? 'Personalized Suggestions' : '个性化建议'}</h2>`;
+  recs.forEach(group => {
+    html += `<div class="rec-group"><h3>${group[currentLang]}</h3>`;
+    group.items.forEach(item => {
+      html += `<div class="rec-item ${item.cls}">${item[currentLang]}</div>`;
+    });
+    html += '</div>';
+  });
+  document.getElementById('recommendations').innerHTML = html;
+}
+
+// ============================================================
+// RESOURCES
+// ============================================================
+
+function renderResources() {
+  const title = currentLang === 'en' ? 'Support Resources' : '支持资源';
+  const resources = currentLang === 'en' ? `
+    <a class="resource-link" href="https://www.autismspeaks.org" target="_blank" rel="noopener">
+      Autism Speaks — Family Services
+      <small>Information, toolkits, and local resource guide</small>
+    </a>
+    <a class="resource-link" href="https://thearcautism.org" target="_blank" rel="noopener">
+      The Arc — Autism Now Center
+      <small>National resource and information center</small>
+    </a>
+    <a class="resource-link" href="https://www.autismsociety.org" target="_blank" rel="noopener">
+      Autism Society of America
+      <small>Local chapters, support groups, and advocacy</small>
+    </a>
+    <a class="resource-link" href="https://www.reddit.com/r/Autism_Parenting/" target="_blank" rel="noopener">
+      r/Autism_Parenting — Reddit Community
+      <small>Online peer support from fellow caregivers</small>
+    </a>
+    <a class="resource-link" href="tel:988">
+      988 Suicide & Crisis Lifeline
+      <small>Call or text 988 — available 24/7</small>
+    </a>
+    <a class="resource-link" href="sms:741741&body=HOME">
+      Crisis Text Line
+      <small>Text HOME to 741741</small>
+    </a>
+  ` : `
+    <a class="resource-link" href="https://www.autism.org.cn" target="_blank" rel="noopener">
+      中国自闭症联盟
+      <small>政策倡导、服务资源和家庭支持</small>
+    </a>
+    <a class="resource-link" href="https://www.stars-of-china.org" target="_blank" rel="noopener">
+      中国精协全国孤独症服务机构
+      <small>全国服务网络和资源</small>
+    </a>
+    <a class="resource-link" href="tel:010-82951332">
+      北京心理危机研究与干预中心
+      <small>010-82951332</small>
+    </a>
+    <a class="resource-link" href="tel:400-161-9995">
+      全国心理援助热线
+      <small>400-161-9995</small>
+    </a>
+    <a class="resource-link" href="tel:12320-5">
+      希望24热线
+      <small>12320-5 — 全天候心理支持</small>
+    </a>
+    <a class="resource-link" href="https://www.zhihu.com/topic/19554424" target="_blank" rel="noopener">
+      知乎 — 自闭症话题
+      <small>家长经验分享与交流</small>
+    </a>
+  `;
+  document.getElementById('resources').innerHTML = `<h2>${title}</h2><div style="margin-top:12px;">${resources}</div>`;
+}
+
+// ============================================================
+// HISTORY & TREND
+// ============================================================
+
+function saveHistory(pss, who5, asd) {
+  const history = JSON.parse(localStorage.getItem('caregiver-stress-history') || '[]');
+  history.push({
+    date: new Date().toISOString(),
+    pss,
+    who5pct: who5.pct,
+    asdTotal: asd.total
+  });
+  // Keep last 20 entries
+  if (history.length > 20) history.splice(0, history.length - 20);
+  localStorage.setItem('caregiver-stress-history', JSON.stringify(history));
+}
+
+function renderTrend() {
+  const history = JSON.parse(localStorage.getItem('caregiver-stress-history') || '[]');
+  if (history.length < 2) {
+    document.getElementById('trend-chart').innerHTML = `<div class="trend-empty">${currentLang === 'en'
+      ? 'Take this assessment again later to see your trend over time.'
+      : '稍后再次进行此评估，即可看到您的趋势变化。'}</div>`;
+    return;
+  }
+
+  const w = 600, h = 200, pad = 40;
+  const n = history.length;
+  const xStep = (w - pad * 2) / Math.max(n - 1, 1);
+
+  function yScale(val, max) {
+    return h - pad - ((val / max) * (h - pad * 2));
+  }
+
+  function line(data, max, color) {
+    const points = data.map((v, i) => `${pad + i * xStep},${yScale(v, max)}`);
+    let path = `<polyline points="${points.join(' ')}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    data.forEach((v, i) => {
+      path += `<circle cx="${pad + i * xStep}" cy="${yScale(v, max)}" r="3.5" fill="${color}"/>`;
+    });
+    return path;
+  }
+
+  // X-axis dates
+  let xLabels = '';
+  history.forEach((entry, i) => {
+    const d = new Date(entry.date);
+    const label = `${d.getMonth() + 1}/${d.getDate()}`;
+    if (n <= 10 || i % Math.ceil(n / 8) === 0 || i === n - 1) {
+      xLabels += `<text x="${pad + i * xStep}" y="${h - 8}" text-anchor="middle" font-size="10" fill="#999">${label}</text>`;
+    }
+  });
+
+  const svg = `
+    <svg viewBox="0 0 ${w} ${h}">
+      <!-- Grid -->
+      <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h - pad}" stroke="#e0d8e8" stroke-width="0.5"/>
+      <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#e0d8e8" stroke-width="0.5"/>
+      <!-- Lines -->
+      ${line(history.map(e => e.pss), 40, '#a89cc8')}
+      ${line(history.map(e => e.who5pct), 100, '#8fbc8f')}
+      ${line(history.map(e => e.asdTotal), 40, '#d4a5b5')}
+      ${xLabels}
+      <!-- Legend -->
+      <circle cx="${pad + 10}" cy="14" r="4" fill="#a89cc8"/>
+      <text x="${pad + 18}" y="18" font-size="11" fill="#666">PSS-10</text>
+      <circle cx="${pad + 80}" cy="14" r="4" fill="#8fbc8f"/>
+      <text x="${pad + 88}" y="18" font-size="11" fill="#666">WHO-5%</text>
+      <circle cx="${pad + 155}" cy="14" r="4" fill="#d4a5b5"/>
+      <text x="${pad + 163}" y="18" font-size="11" fill="#666">ASD</text>
+    </svg>`;
+  document.getElementById('trend-chart').innerHTML = svg;
+}
+
+function clearHistory() {
+  const msg = currentLang === 'en' ? 'Clear all saved history?' : '清除所有保存的历史记录？';
+  if (confirm(msg)) {
+    localStorage.removeItem('caregiver-stress-history');
+    renderTrend();
+  }
+}
+
+// ============================================================
+// RETAKE
+// ============================================================
+
+function retake() {
+  answers.pss.fill(null);
+  answers.who5.fill(null);
+  answers.asd.fill(null);
+  document.getElementById('results-section').style.display = 'none';
+  document.getElementById('section-tabs').classList.remove('hidden');
+  renderAllQuestions();
+  goToSection(0);
+  updateProgress();
+}
+
+// ============================================================
+// INIT
+// ============================================================
+
+renderAllQuestions();
+updateProgress();
+</script>
+</body>
+</html>

@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>M-CHAT-R/F Autism Screening | Free Online Tool | 自闭症筛查</title>
+<meta name="description" content="Free M-CHAT-R/F autism screening tool for toddlers aged 16-30 months. Validated screening questionnaire in English and Chinese. 免费自闭症筛查工具。">
+<meta name="keywords" content="M-CHAT online, autism screening test, 自闭症筛查, 孤独症筛查工具, M-CHAT-R/F, toddler screening, ASD screening, developmental screening">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://autism-tools.example.com/mchat/">
+<meta property="og:title" content="M-CHAT-R/F Autism Screening Tool | 自闭症筛查">
+<meta property="og:description" content="Free validated autism screening for toddlers 16-30 months. Available in English and Chinese.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "M-CHAT-R/F Autism Screening Tool",
+  "description": "Modified Checklist for Autism in Toddlers, Revised with Follow-Up (M-CHAT-R/F) online screening tool for children aged 16-30 months.",
+  "url": "https://autism-tools.example.com/mchat/",
+  "about": {
+    "@type": "MedicalCondition",
+    "name": "Autism Spectrum Disorder",
+    "alternateName": "ASD"
+  },
+  "audience": {
+    "@type": "MedicalAudience",
+    "audienceType": "Parents and Caregivers"
+  },
+  "lastReviewed": "2026-04-01",
+  "medicalAudience": "Patient",
+  "medicineSystem": "WesternConventional",
+  "inLanguage": ["en", "zh"]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-800: #1e40af;
+  --green-50: #f0fdf4;
+  --green-100: #dcfce7;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --yellow-50: #fffbeb;
+  --yellow-100: #fef3c7;
+  --yellow-500: #eab308;
+  --yellow-600: #ca8a04;
+  --yellow-700: #a16207;
+  --red-50: #fef2f2;
+  --red-100: #fee2e2;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --white: #ffffff;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+  --radius: 12px;
+  --radius-lg: 16px;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-800);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-600) 100%);
+  color: var(--white);
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.header h1 small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.lang-toggle {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: var(--white);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.lang-toggle:hover { background: rgba(255,255,255,0.3); }
+
+/* Progress Bar */
+.progress-container {
+  background: var(--gray-200);
+  height: 6px;
+  width: 100%;
+  position: relative;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, var(--blue-500), var(--blue-600));
+  height: 100%;
+  width: 0%;
+  transition: width 0.4s ease;
+  border-radius: 0 3px 3px 0;
+}
+
+.progress-text {
+  text-align: center;
+  font-size: 13px;
+  color: var(--gray-500);
+  padding: 8px 0;
+  font-weight: 500;
+}
+
+/* Screens */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* Welcome Screen */
+.welcome {
+  padding: 32px 0 40px;
+}
+
+.welcome-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.welcome-icon {
+  width: 80px;
+  height: 80px;
+  background: var(--blue-50);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 36px;
+}
+
+.welcome-card h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.welcome-card .subtitle {
+  font-size: 15px;
+  color: var(--gray-500);
+  margin-bottom: 24px;
+}
+
+.welcome-card p {
+  font-size: 15px;
+  color: var(--gray-600);
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.info-box {
+  background: var(--blue-50);
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.info-box h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue-800);
+  margin-bottom: 8px;
+}
+
+.info-box ul {
+  font-size: 13px;
+  color: var(--blue-800);
+  padding-left: 20px;
+}
+
+.info-box li { margin-bottom: 4px; }
+
+.disclaimer-box {
+  background: var(--yellow-50);
+  border: 1px solid var(--yellow-500);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.disclaimer-box p {
+  font-size: 13px;
+  color: var(--yellow-700);
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+.disclaimer-box p:last-child { margin-bottom: 0; }
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+  color: var(--white);
+  border: none;
+  padding: 16px 40px;
+  border-radius: 50px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  box-shadow: 0 4px 14px rgba(37,99,235,0.4);
+  width: 100%;
+  max-width: 320px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37,99,235,0.5);
+}
+
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--white);
+  color: var(--blue-700);
+  border: 2px solid var(--blue-200);
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  width: 100%;
+  max-width: 320px;
+}
+
+.btn-secondary:hover {
+  background: var(--blue-50);
+  border-color: var(--blue-500);
+}
+
+/* Question Screen */
+.question-screen { padding: 24px 0 40px; }
+
+.question-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 20px;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+}
+
+.question-number {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue-600);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+
+.question-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.question-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--gray-900);
+  line-height: 1.5;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.question-text-zh {
+  font-size: 16px;
+  color: var(--gray-500);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.reverse-note {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gray-400);
+  background: var(--gray-100);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.answer-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.btn-answer {
+  flex: 1;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+  border: 3px solid;
+  text-align: center;
+}
+
+.btn-yes {
+  background: var(--green-50);
+  color: var(--green-700);
+  border-color: var(--green-500);
+}
+
+.btn-yes:hover, .btn-yes:active {
+  background: var(--green-500);
+  color: var(--white);
+}
+
+.btn-no {
+  background: var(--red-50);
+  color: var(--red-700);
+  border-color: var(--red-500);
+}
+
+.btn-no:hover, .btn-no:active {
+  background: var(--red-500);
+  color: var(--white);
+}
+
+.btn-answer .btn-label-sub {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 2px;
+  opacity: 0.8;
+}
+
+.nav-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: var(--gray-400);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px 0;
+  font-family: inherit;
+}
+
+.nav-back:hover { color: var(--gray-600); }
+
+/* Results Screen */
+.results-screen { padding: 24px 0 40px; }
+
+.result-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.result-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 32px;
+}
+
+.result-icon.low { background: var(--green-100); }
+.result-icon.medium { background: var(--yellow-100); }
+.result-icon.high { background: var(--red-100); }
+
+.result-level {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.result-level.low { color: var(--green-600); }
+.result-level.medium { color: var(--yellow-600); }
+.result-level.high { color: var(--red-600); }
+
+.result-score {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 4px;
+}
+
+.result-score span {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--gray-400);
+}
+
+.result-message {
+  font-size: 15px;
+  color: var(--gray-600);
+  line-height: 1.6;
+  margin: 16px 0;
+  text-align: left;
+}
+
+.result-message-zh {
+  font-size: 14px;
+  color: var(--gray-400);
+  line-height: 1.6;
+  margin: 8px 0 16px;
+  text-align: left;
+}
+
+.failed-items {
+  background: var(--gray-50);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.failed-items h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 10px;
+}
+
+.failed-item {
+  font-size: 13px;
+  color: var(--gray-600);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--gray-200);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.failed-item:last-child { border-bottom: none; }
+
+.failed-item .item-num {
+  font-weight: 600;
+  color: var(--red-600);
+  white-space: nowrap;
+}
+
+.next-steps {
+  background: var(--blue-50);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.next-steps h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue-800);
+  margin-bottom: 8px;
+}
+
+.next-steps ul {
+  font-size: 13px;
+  color: var(--blue-800);
+  padding-left: 20px;
+}
+
+.next-steps li { margin-bottom: 6px; }
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.btn-print {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--gray-100);
+  color: var(--gray-700);
+  border: 1px solid var(--gray-300);
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.btn-print:hover { background: var(--gray-200); }
+
+/* Follow-Up Screen */
+.followup-screen { padding: 24px 0 40px; }
+
+.followup-intro {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 20px;
+}
+
+.followup-intro h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 8px;
+}
+
+.followup-intro p {
+  font-size: 14px;
+  color: var(--gray-600);
+}
+
+.followup-item-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 16px;
+}
+
+.followup-item-header {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue-700);
+  margin-bottom: 8px;
+}
+
+.followup-item-question {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gray-900);
+  margin-bottom: 4px;
+}
+
+.followup-item-question-zh {
+  font-size: 14px;
+  color: var(--gray-500);
+  margin-bottom: 16px;
+}
+
+.followup-sub-question {
+  background: var(--gray-50);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.followup-sub-text {
+  font-size: 14px;
+  color: var(--gray-700);
+  margin-bottom: 4px;
+}
+
+.followup-sub-text-zh {
+  font-size: 13px;
+  color: var(--gray-400);
+  margin-bottom: 10px;
+}
+
+.followup-sub-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-fu {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+  border: 2px solid;
+  text-align: center;
+}
+
+.btn-fu-pass {
+  background: var(--green-50);
+  color: var(--green-700);
+  border-color: var(--green-500);
+}
+
+.btn-fu-pass:hover, .btn-fu-pass.selected {
+  background: var(--green-500);
+  color: var(--white);
+}
+
+.btn-fu-fail {
+  background: var(--red-50);
+  color: var(--red-700);
+  border-color: var(--red-500);
+}
+
+.btn-fu-fail:hover, .btn-fu-fail.selected {
+  background: var(--red-500);
+  color: var(--white);
+}
+
+/* Follow-Up Results */
+.followup-results-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Footer */
+.footer {
+  background: var(--white);
+  border-top: 1px solid var(--gray-200);
+  padding: 24px 0;
+  margin-top: 40px;
+}
+
+.footer p {
+  font-size: 12px;
+  color: var(--gray-400);
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.copyright {
+  font-size: 11px;
+  color: var(--gray-400);
+  text-align: center;
+  margin-top: 12px;
+  padding: 0 16px;
+  line-height: 1.5;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.screen.active { animation: fadeIn 0.3s ease; }
+
+/* Print */
+@media print {
+  .header, .progress-container, .progress-text, .btn-primary, .btn-secondary, .btn-print, .lang-toggle, .nav-back, .answer-buttons, .footer { display: none !important; }
+  .screen { display: block !important; }
+  .screen:not(.results-screen):not(.followup-results-screen) { display: none !important; }
+  body { background: white; }
+  .result-card, .followup-results-card { box-shadow: none; border: 1px solid #ddd; }
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .question-text { font-size: 16px; }
+  .btn-answer { padding: 14px 12px; font-size: 16px; }
+  .welcome-card { padding: 24px 16px; }
+  .result-card { padding: 24px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="container">
+    <h1>
+      M-CHAT-R/F
+      <small class="header-subtitle">Modified Checklist for Autism in Toddlers</small>
+    </h1>
+    <button class="lang-toggle" onclick="toggleLang()" aria-label="Toggle language">
+      EN | 中文
+    </button>
+  </div>
+</header>
+
+<!-- Progress -->
+<div class="progress-container" id="progressContainer" style="display:none;">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+<div class="progress-text" id="progressText" style="display:none;"></div>
+
+<!-- Screen: Welcome -->
+<div class="screen active" id="welcomeScreen">
+  <div class="container welcome">
+    <div class="welcome-card">
+      <div class="welcome-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="14" r="8" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+          <path d="M8 36c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="#2563eb" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <circle cx="17" cy="13" r="1.5" fill="#2563eb"/>
+          <circle cx="23" cy="13" r="1.5" fill="#2563eb"/>
+          <path d="M16 17c1.5 1.5 5.5 1.5 7 0" stroke="#2563eb" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 data-en="Developmental Screening" data-zh="发育筛查工具">Developmental Screening</h2>
+      <p class="subtitle" data-en="M-CHAT-R/F for children aged 16-30 months" data-zh="M-CHAT-R/F 适用于16-30个月儿童">M-CHAT-R/F for children aged 16-30 months</p>
+
+      <p data-en="The M-CHAT-R/F is a scientifically validated screening tool that helps identify children who may benefit from a developmental evaluation. It takes about 5 minutes to complete." data-zh="M-CHAT-R/F 是一项经过科学验证的筛查工具，帮助识别可能需要发育评估的儿童。完成大约需要5分钟。">The M-CHAT-R/F is a scientifically validated screening tool that helps identify children who may benefit from a developmental evaluation. It takes about 5 minutes to complete.</p>
+
+      <div class="info-box">
+        <h3 data-en="How it works:" data-zh="使用说明：">How it works:</h3>
+        <ul>
+          <li data-en="Answer 20 yes/no questions about your child's behavior" data-zh="回答20个关于您孩子行为的是/否问题">Answer 20 yes/no questions about your child's behavior</li>
+          <li data-en="Get an immediate risk assessment" data-zh="立即获得风险评估结果">Get an immediate risk assessment</li>
+          <li data-en="If needed, complete follow-up questions for clarification" data-zh="如有需要，完成后续问题以进一步明确">If needed, complete follow-up questions for clarification</li>
+        </ul>
+      </div>
+
+      <div class="disclaimer-box">
+        <p><strong data-en="Important:" data-zh="重要提示：">Important:</strong></p>
+        <p data-en="This is a screening tool, NOT a diagnostic instrument. A positive screen does NOT mean your child has autism. Only a qualified professional can diagnose Autism Spectrum Disorder (ASD)." data-zh="这是一个筛查工具，不是诊断工具。筛查阳性并不意味着您的孩子患有自闭症。只有专业人员才能诊断自闭症谱系障碍（ASD）。">This is a screening tool, NOT a diagnostic instrument. A positive screen does NOT mean your child has autism. Only a qualified professional can diagnose Autism Spectrum Disorder (ASD).</p>
+        <p data-en="For children aged 16-30 months only." data-zh="仅适用于16-30个月的儿童。">For children aged 16-30 months only.</p>
+      </div>
+
+      <button class="btn-primary" onclick="startScreening()">
+        <span data-en="Begin Screening" data-zh="开始筛查">Begin Screening</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Screen: Questions -->
+<div class="screen" id="questionScreen">
+  <div class="container question-screen">
+    <button class="nav-back" onclick="prevQuestion()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 010 .708L5.707 8l5.647 5.646a.5.5 0 01-.708.708l-6-6a.5.5 0 010-.708l6-6a.5.5 0 01.708 0z"/></svg>
+      <span data-en="Back" data-zh="返回">Back</span>
+    </button>
+
+    <div class="question-card">
+      <div class="question-number" id="questionNumber"></div>
+      <div class="question-icon" id="questionIcon"></div>
+      <div class="question-text" id="questionText"></div>
+      <div class="question-text-zh" id="questionTextZh"></div>
+      <div class="reverse-note" id="reverseNote" style="display:none;" data-en="Reverse scored" data-zh="反向计分">Reverse scored</div>
+
+      <div class="answer-buttons">
+        <button class="btn-answer btn-yes" onclick="answer(true)">
+          <span data-en="Yes" data-zh="是">Yes</span>
+          <span class="btn-label-sub" data-en="是" data-zh="Yes">是</span>
+        </button>
+        <button class="btn-answer btn-no" onclick="answer(false)">
+          <span data-en="No" data-zh="否">No</span>
+          <span class="btn-label-sub" data-en="否" data-zh="No">否</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Screen: Results -->
+<div class="screen" id="resultsScreen">
+  <div class="container results-screen">
+    <div class="result-card">
+      <div class="result-icon" id="resultIcon"></div>
+      <div class="result-level" id="resultLevel"></div>
+      <div class="result-score" id="resultScore"></div>
+      <div class="result-message" id="resultMessage"></div>
+      <div class="result-message-zh" id="resultMessageZh"></div>
+
+      <div class="failed-items" id="failedItems" style="display:none;">
+        <h3 data-en="Items that did not pass:" data-zh="未通过的项目：">Items that did not pass:</h3>
+        <div id="failedItemsList"></div>
+      </div>
+
+      <div class="next-steps" id="nextSteps"></div>
+
+      <div class="disclaimer-box" style="margin-top:20px;">
+        <p data-en="M-CHAT-R/F &copy;2009 Diana L. Robins, Deborah Fein, &amp; Marianne Barton. Licensed for free use for clinical, research, and educational purposes." data-zh="M-CHAT-R/F &copy;2009 Diana L. Robins, Deborah Fein, &amp; Marianne Barton。经授权免费用于临床、研究和教育目的。">M-CHAT-R/F &copy;2009 Diana L. Robins, Deborah Fein, &amp; Marianne Barton. Licensed for free use for clinical, research, and educational purposes.</p>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-primary" id="followupBtn" style="display:none;" onclick="startFollowUp()">
+          <span data-en="Continue to Follow-Up" data-zh="继续后续问题">Continue to Follow-Up</span>
+        </button>
+        <button class="btn-print" onclick="window.print()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 1a2 2 0 00-2 2v1H2a2 2 0 00-2 2v4a2 2 0 002 2h1v1a2 2 0 002 2h6a2 2 0 002-2v-1h1a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a2 2 0 00-2-2H5zm6 3V3a1 1 0 00-1-1H6a1 1 0 00-1 1v1h6zm-3 7a1 1 0 110-2h4a1 1 0 110 2H8z"/></svg>
+          <span data-en="Print / Save Results" data-zh="打印 / 保存结果">Print / Save Results</span>
+        </button>
+        <button class="btn-secondary" onclick="resetAll()">
+          <span data-en="Start Over" data-zh="重新开始">Start Over</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Screen: Follow-Up -->
+<div class="screen" id="followupScreen">
+  <div class="container followup-screen">
+    <div class="followup-intro">
+      <h2 data-en="Follow-Up Questions" data-zh="后续访谈问题">Follow-Up Questions</h2>
+      <p data-en="These follow-up questions help clarify the items your child did not pass. Answer each sub-question based on your child's typical behavior." data-zh="这些后续问题帮助澄清您孩子未通过的项目。请根据您孩子的日常行为回答每个子问题。">These follow-up questions help clarify the items your child did not pass. Answer each sub-question based on your child's typical behavior.</p>
+    </div>
+    <div id="followupContent"></div>
+    <div style="text-align:center; margin-top:24px;">
+      <button class="btn-primary" id="submitFollowup" onclick="submitFollowUp()">
+        <span data-en="See Follow-Up Results" data-zh="查看后续结果">See Follow-Up Results</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Screen: Follow-Up Results -->
+<div class="screen" id="followupResultsScreen">
+  <div class="container results-screen">
+    <div class="followup-results-card">
+      <div class="result-icon" id="fuResultIcon"></div>
+      <div class="result-level" id="fuResultLevel"></div>
+      <div class="result-score" id="fuResultScore"></div>
+      <div class="result-message" id="fuResultMessage"></div>
+      <div class="result-message-zh" id="fuResultMessageZh"></div>
+
+      <div class="next-steps" id="fuNextSteps"></div>
+
+      <div class="disclaimer-box" style="margin-top:20px;">
+        <p data-en="M-CHAT-R/F &copy;2009 Diana L. Robins, Deborah Fein, &amp; Marianne Barton." data-zh="M-CHAT-R/F &copy;2009 Diana L. Robins, Deborah Fein, &amp; Marianne Barton。">M-CHAT-R/F &copy;2009 Diana L. Robins, Deborah Fein, &amp; Marianne Barton.</p>
+        <p data-en="This screening result is NOT a diagnosis. Please discuss these results with a qualified healthcare professional." data-zh="此筛查结果不是诊断。请与专业医疗人员讨论这些结果。">This screening result is NOT a diagnosis. Please discuss these results with a qualified healthcare professional.</p>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-print" onclick="window.print()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 1a2 2 0 00-2 2v1H2a2 2 0 00-2 2v4a2 2 0 002 2h1v1a2 2 0 002 2h6a2 2 0 002-2v-1h1a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a2 2 0 00-2-2H5zm6 3V3a1 1 0 00-1-1H6a1 1 0 00-1 1v1h6zm-3 7a1 1 0 110-2h4a1 1 0 110 2H8z"/></svg>
+          <span data-en="Print / Save Results" data-zh="打印 / 保存结果">Print / Save Results</span>
+        </button>
+        <button class="btn-secondary" onclick="resetAll()">
+          <span data-en="Start Over" data-zh="重新开始">Start Over</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <p data-en="This tool is for screening purposes only. It is not a diagnostic instrument." data-zh="本工具仅用于筛查目的，不是诊断工具。">This tool is for screening purposes only. It is not a diagnostic instrument.</p>
+    <p data-en="Only a qualified professional can diagnose Autism Spectrum Disorder." data-zh="只有专业人员才能诊断自闭症谱系障碍。">Only a qualified professional can diagnose Autism Spectrum Disorder.</p>
+    <p class="copyright">
+      M-CHAT-R/F &copy;2009 Diana L. Robins, Deborah Fein, &amp; Marianne Barton.<br>
+      Reference: Robins DL, Casagrande K, Barton M, Chen CM, Dumont-Mathieu T, Fein D. (2014). Pediatrics, 133(1):37-45.
+    </p>
+  </div>
+</footer>
+
+<script>
+// ==================== DATA ====================
+
+const QUESTIONS = [
+  {
+    id: 1,
+    en: "If you point at something across the room, does your child look at it?",
+    zh: "如果您指向房间另一端的东西，您的孩子会看吗？",
+    icon: "👆", iconBg: "#dbeafe",
+    reverse: false
+  },
+  {
+    id: 2,
+    en: "Have you ever wondered if your child might be deaf?",
+    zh: "您是否曾经怀疑您的孩子可能是聋的？",
+    icon: "👂", iconBg: "#fef3c7",
+    reverse: true
+  },
+  {
+    id: 3,
+    en: "Does your child play pretend or make-believe?",
+    zh: "您的孩子会玩假装游戏或想象游戏吗？",
+    icon: "🎭", iconBg: "#ede9fe",
+    reverse: false
+  },
+  {
+    id: 4,
+    en: "Does your child like climbing on things?",
+    zh: "您的孩子喜欢爬东西吗？",
+    icon: "🧗", iconBg: "#dcfce7",
+    reverse: false
+  },
+  {
+    id: 5,
+    en: "Does your child make unusual finger movements near his/her eyes?",
+    zh: "您的孩子会在眼睛附近做不寻常的手指动作吗？",
+    icon: "🖐️", iconBg: "#fef3c7",
+    reverse: true
+  },
+  {
+    id: 6,
+    en: "Does your child point with one finger to ask for something or to get help?",
+    zh: "您的孩子会用一个手指指向东西来要求某物或寻求帮助吗？",
+    icon: "☝️", iconBg: "#dbeafe",
+    reverse: false
+  },
+  {
+    id: 7,
+    en: "Does your child point with one finger to show you something interesting?",
+    zh: "您的孩子会用一个手指指向有趣的东西给您看吗？",
+    icon: "🌟", iconBg: "#fef9c3",
+    reverse: false
+  },
+  {
+    id: 8,
+    en: "Is your child interested in other children?",
+    zh: "您的孩子对其他孩子感兴趣吗？",
+    icon: "👫", iconBg: "#fce7f3",
+    reverse: false
+  },
+  {
+    id: 9,
+    en: "Does your child show you things by bringing them to you or holding them up for you to see?",
+    zh: "您的孩子会把东西拿给您看或举起来给您看吗？",
+    icon: "🎁", iconBg: "#ede9fe",
+    reverse: false
+  },
+  {
+    id: 10,
+    en: "Does your child respond when you call his/her name?",
+    zh: "当您叫孩子名字时，他/她会有反应吗？",
+    icon: "📢", iconBg: "#dbeafe",
+    reverse: false
+  },
+  {
+    id: 11,
+    en: "When you smile at your child, does he/she smile back?",
+    zh: "当您对孩子微笑时，他/她会对您微笑吗？",
+    icon: "😊", iconBg: "#dcfce7",
+    reverse: false
+  },
+  {
+    id: 12,
+    en: "Does your child get upset by everyday noises?",
+    zh: "您的孩子会因为日常噪音而不安吗？",
+    icon: "🔊", iconBg: "#fef3c7",
+    reverse: true
+  },
+  {
+    id: 13,
+    en: "Does your child walk?",
+    zh: "您的孩子会走路吗？",
+    icon: "🚶", iconBg: "#dcfce7",
+    reverse: false
+  },
+  {
+    id: 14,
+    en: "Does your child look you in the eye when you are talking to him/her, playing with him/her, or dressing him/her?",
+    zh: "当您和孩子说话、玩耍或给他/她穿衣服时，他/她会看着您的眼睛吗？",
+    icon: "👀", iconBg: "#dbeafe",
+    reverse: false
+  },
+  {
+    id: 15,
+    en: "Does your child try to copy what you do?",
+    zh: "您的孩子会尝试模仿您做的事情吗？",
+    icon: "🪞", iconBg: "#ede9fe",
+    reverse: false
+  },
+  {
+    id: 16,
+    en: "If you turn your head to look at something, does your child look around to see what you are looking at?",
+    zh: "如果您转头看某样东西，您的孩子会跟着看您在看什么吗？",
+    icon: "🔄", iconBg: "#dbeafe",
+    reverse: false
+  },
+  {
+    id: 17,
+    en: "Does your child try to get you to look at him/her?",
+    zh: "您的孩子会试图引起您的注意让您看他/她吗？",
+    icon: "🙋", iconBg: "#fce7f3",
+    reverse: false
+  },
+  {
+    id: 18,
+    en: "Does your child understand when you tell him/her to do something?",
+    zh: "当您告诉孩子做某件事时，他/她能理解吗？",
+    icon: "💬", iconBg: "#dcfce7",
+    reverse: false
+  },
+  {
+    id: 19,
+    en: "If something new happens, does your child look at your face to see how you feel about it?",
+    zh: "如果发生了新的事情，您的孩子会看您的脸来了解您的感受吗？",
+    icon: "🤔", iconBg: "#fef9c3",
+    reverse: false
+  },
+  {
+    id: 20,
+    en: "Does your child like movement activities?",
+    zh: "您的孩子喜欢运动类的活动吗？",
+    icon: "🏃", iconBg: "#dcfce7",
+    reverse: false
+  }
+];
+
+// Follow-up questions for the 5 most commonly failed items: 6, 7, 9, 14, 15
+const FOLLOWUP_QUESTIONS = {
+  6: {
+    en: "Item 6: Pointing to request",
+    zh: "第6项：指向要求",
+    originalEn: "Does your child point with one finger to ask for something or to get help?",
+    originalZh: "您的孩子会用一个手指指向东西来要求某物或寻求帮助吗？",
+    subs: [
+      {
+        en: "If there is something your child wants that is out of reach (e.g., a snack on a shelf), how does your child try to get it?",
+        zh: "如果孩子想要够不到的东西（如架子上的零食），他/她会怎么做？",
+        passExample: { en: "Points with index finger at the item", zh: "用食指指向那个东西" },
+        failExample: { en: "Pulls your hand, cries, or reaches without pointing", zh: "拉您的手、哭闹或伸手但不指" }
+      },
+      {
+        en: "Does your child extend his/her index finger (not whole hand) to point at things he/she wants?",
+        zh: "孩子是否伸出食指（而不是整只手）指向他/她想要的东西？",
+        passExample: { en: "Yes, uses index finger", zh: "是，使用食指" },
+        failExample: { en: "Uses whole hand or doesn't point", zh: "用整只手或不会指" }
+      },
+      {
+        en: "How often does your child point to ask for things? (Not counting when you ask them to point.)",
+        zh: "孩子多久会通过指来要求东西？（不包括您要求他/她指的时候。）",
+        passExample: { en: "A few times a day or more", zh: "每天几次或更多" },
+        failExample: { en: "Rarely or never", zh: "很少或从不" }
+      }
+    ]
+  },
+  7: {
+    en: "Item 7: Pointing to share interest",
+    zh: "第7项：指向分享兴趣",
+    originalEn: "Does your child point with one finger to show you something interesting?",
+    originalZh: "您的孩子会用一个手指指向有趣的东西给您看吗？",
+    subs: [
+      {
+        en: "Does your child point at things just to share them with you (not to get something)? For example, pointing at an airplane in the sky or a dog on the street.",
+        zh: "孩子是否会仅仅为了和您分享而指向某些东西（不是为了得到什么）？例如，指向天上的飞机或街上的狗。",
+        passExample: { en: "Points to share interesting things", zh: "会指向有趣的东西来分享" },
+        failExample: { en: "Only points to request things", zh: "只在要东西时才指" }
+      },
+      {
+        en: "When your child points at something interesting, does he/she look back at you to make sure you are looking too?",
+        zh: "当孩子指向有趣的东西时，他/她会回头看您以确保您也在看吗？",
+        passExample: { en: "Looks back to check if you're looking", zh: "会回头确认您是否在看" },
+        failExample: { en: "Does not look back at you", zh: "不会回头看您" }
+      },
+      {
+        en: "Does your child point with his/her index finger (not whole hand) to show you things?",
+        zh: "孩子是否用食指（不是整只手）指给您看东西？",
+        passExample: { en: "Uses index finger", zh: "使用食指" },
+        failExample: { en: "Uses whole hand or doesn't point to show", zh: "用整只手或不会指给人看" }
+      }
+    ]
+  },
+  9: {
+    en: "Item 9: Showing objects",
+    zh: "第9项：展示物品",
+    originalEn: "Does your child show you things by bringing them to you or holding them up for you to see?",
+    originalZh: "您的孩子会把东西拿给您看或举起来给您看吗？",
+    subs: [
+      {
+        en: "Does your child bring objects over to you, just to show you (not for help with the object)?",
+        zh: "孩子是否会拿东西给您看（不是为了让您帮忙）？",
+        passExample: { en: "Brings toys/things to show you", zh: "会拿玩具/东西给您看" },
+        failExample: { en: "Only brings things when needing help", zh: "只有需要帮忙时才拿东西给您" }
+      },
+      {
+        en: "Does your child hold up objects for you to look at? For example, showing you a drawing, a toy, or something they found.",
+        zh: "孩子是否举起东西让您看？例如，给您看他/她的画、玩具或发现的东西。",
+        passExample: { en: "Holds up objects for you to see", zh: "会举起东西让您看" },
+        failExample: { en: "Does not show you objects", zh: "不会展示东西给您" }
+      },
+      {
+        en: "When your child shows you something, does he/she seem to enjoy sharing it with you?",
+        zh: "当孩子给您展示东西时，他/她似乎享受和您分享的过程吗？",
+        passExample: { en: "Seems pleased to share", zh: "看起来很高兴分享" },
+        failExample: { en: "Shows little interest in sharing", zh: "对分享没什么兴趣" }
+      }
+    ]
+  },
+  14: {
+    en: "Item 14: Eye contact",
+    zh: "第14项：眼神接触",
+    originalEn: "Does your child look you in the eye when you are talking to him/her, playing with him/her, or dressing him/her?",
+    originalZh: "当您和孩子说话、玩耍或给他/她穿衣服时，他/她会看着您的眼睛吗？",
+    subs: [
+      {
+        en: "When you are face to face with your child and talking to him/her, does your child look at your eyes?",
+        zh: "当您面对面和孩子说话时，孩子会看您的眼睛吗？",
+        passExample: { en: "Makes eye contact during conversation", zh: "交谈时有眼神接触" },
+        failExample: { en: "Avoids or rarely makes eye contact", zh: "回避或很少有眼神接触" }
+      },
+      {
+        en: "When your child wants something from you, does he/she look at your face/eyes?",
+        zh: "当孩子想从您那里得到什么时，他/她会看您的脸/眼睛吗？",
+        passExample: { en: "Looks at your face when wanting something", zh: "想要什么时会看您的脸" },
+        failExample: { en: "Reaches without looking at you", zh: "伸手但不看您" }
+      },
+      {
+        en: "Does your child give you a big smile when looking at you (not in response to tickling or physical play)?",
+        zh: "孩子看着您时会给您一个大大的笑容吗（不是因为挠痒或肢体游戏）？",
+        passExample: { en: "Smiles warmly while making eye contact", zh: "眼神接触时温暖地微笑" },
+        failExample: { en: "Rarely smiles while making eye contact", zh: "很少在眼神接触时微笑" }
+      }
+    ]
+  },
+  15: {
+    en: "Item 15: Imitation",
+    zh: "第15项：模仿",
+    originalEn: "Does your child try to copy what you do?",
+    originalZh: "您的孩子会尝试模仿您做的事情吗？",
+    subs: [
+      {
+        en: "If you make a funny face or action, does your child try to imitate it?",
+        zh: "如果您做一个有趣的表情或动作，孩子会尝试模仿吗？",
+        passExample: { en: "Tries to copy expressions/actions", zh: "尝试模仿表情/动作" },
+        failExample: { en: "Does not try to copy", zh: "不会尝试模仿" }
+      },
+      {
+        en: "Does your child copy things you do around the house? For example, sweeping, wiping, or talking on the phone.",
+        zh: "孩子会模仿您在家里做的事情吗？例如，扫地、擦东西或打电话。",
+        passExample: { en: "Imitates household activities", zh: "会模仿家务活动" },
+        failExample: { en: "Does not imitate activities", zh: "不会模仿活动" }
+      },
+      {
+        en: "If you clap your hands, does your child try to clap his/her hands?",
+        zh: "如果您拍手，孩子会尝试拍手吗？",
+        passExample: { en: "Claps or attempts to clap along", zh: "跟着拍手或尝试拍手" },
+        failExample: { en: "Does not try to clap along", zh: "不会跟着拍手" }
+      }
+    ]
+  }
+};
+
+
+// ==================== STATE ====================
+
+let currentLang = 'en';
+let currentQuestion = 0;
+let answers = new Array(20).fill(null);
+let followUpAnswers = {};
+
+// ==================== LANGUAGE ====================
+
+function toggleLang() {
+  currentLang = currentLang === 'en' ? 'zh' : 'en';
+  applyLang();
+  // Re-render current question if on question screen
+  if (document.getElementById('questionScreen').classList.contains('active')) {
+    renderQuestion();
+  }
+}
+
+function applyLang() {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + currentLang);
+  });
+  document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+}
+
+// ==================== NAVIGATION ====================
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+
+  const showProgress = (id === 'questionScreen');
+  document.getElementById('progressContainer').style.display = showProgress ? '' : 'none';
+  document.getElementById('progressText').style.display = showProgress ? '' : 'none';
+}
+
+function startScreening() {
+  currentQuestion = 0;
+  answers = new Array(20).fill(null);
+  showScreen('questionScreen');
+  renderQuestion();
+}
+
+function resetAll() {
+  currentQuestion = 0;
+  answers = new Array(20).fill(null);
+  followUpAnswers = {};
+  showScreen('welcomeScreen');
+}
+
+// ==================== QUESTIONS ====================
+
+function renderQuestion() {
+  const q = QUESTIONS[currentQuestion];
+  const num = currentQuestion + 1;
+
+  document.getElementById('questionNumber').textContent =
+    currentLang === 'en' ? `Question ${num} of 20` : `第 ${num} / 20 题`;
+
+  document.getElementById('questionIcon').style.background = q.iconBg;
+  document.getElementById('questionIcon').textContent = q.icon;
+
+  document.getElementById('questionText').textContent = currentLang === 'en' ? q.en : q.zh;
+  document.getElementById('questionTextZh').textContent = currentLang === 'en' ? q.zh : q.en;
+  document.getElementById('questionTextZh').style.display = '';
+
+  const reverseNote = document.getElementById('reverseNote');
+  if (q.reverse) {
+    reverseNote.style.display = '';
+    reverseNote.textContent = currentLang === 'en' ? 'Reverse scored' : '反向计分';
+  } else {
+    reverseNote.style.display = 'none';
+  }
+
+  // Progress
+  const pct = (num / 20) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent =
+    currentLang === 'en' ? `${num} of 20` : `${num} / 20`;
+
+  applyLang();
+}
+
+function answer(yes) {
+  answers[currentQuestion] = yes;
+  if (currentQuestion < 19) {
+    currentQuestion++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function prevQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
+  } else {
+    showScreen('welcomeScreen');
+  }
+}
+
+// ==================== SCORING ====================
+
+function isFailed(index) {
+  const q = QUESTIONS[index];
+  const ans = answers[index];
+  if (ans === null) return false;
+  // Reverse-scored items (2, 5, 12): YES = pass, NO = fail
+  // For reverse items: answering YES means pass (not failed)
+  // Normal items: answering YES = pass, NO = fail
+  if (q.reverse) {
+    // YES = at risk (fail) for the literal question, but since it's reverse scored:
+    // For item 2 "wondered if deaf": YES = concern = FAIL
+    // For item 5 "unusual finger movements": YES = concern = FAIL
+    // For item 12 "upset by everyday noises": YES = concern = FAIL
+    // Reverse scored means: YES = fail, NO = pass (opposite of other items)
+    return ans === true;
+  } else {
+    // Normal items: NO = fail
+    return ans === false;
+  }
+}
+
+function getScore() {
+  let score = 0;
+  for (let i = 0; i < 20; i++) {
+    if (isFailed(i)) score++;
+  }
+  return score;
+}
+
+function getRiskLevel(score) {
+  if (score <= 2) return 'low';
+  if (score <= 7) return 'medium';
+  return 'high';
+}
+
+// ==================== RESULTS ====================
+
+function showResults() {
+  const score = getScore();
+  const risk = getRiskLevel(score);
+
+  showScreen('resultsScreen');
+
+  // Icon
+  const iconEl = document.getElementById('resultIcon');
+  iconEl.className = 'result-icon ' + risk;
+  if (risk === 'low') iconEl.textContent = '✓';
+  else if (risk === 'medium') iconEl.textContent = '!';
+  else iconEl.textContent = '!!';
+
+  // Level
+  const levelEl = document.getElementById('resultLevel');
+  levelEl.className = 'result-level ' + risk;
+  const levelTexts = {
+    low: { en: 'Low Risk', zh: '低风险' },
+    medium: { en: 'Medium Risk', zh: '中等风险' },
+    high: { en: 'High Risk', zh: '高风险' }
+  };
+  levelEl.textContent = levelTexts[risk][currentLang];
+
+  // Score
+  document.getElementById('resultScore').innerHTML = `${score} <span>/ 20</span>`;
+
+  // Messages
+  const messages = {
+    low: {
+      en: "Based on this screening, your child's score is in the low-risk range. No further action is needed at this time, but continue to monitor your child's development. If you have concerns about your child's development at any time, talk to your pediatrician.",
+      zh: "根据此筛查，您孩子的得分处于低风险范围。目前不需要进一步行动，但请继续关注孩子的发育情况。如果您在任何时候对孩子的发育有担忧，请与儿科医生沟通。"
+    },
+    medium: {
+      en: "Your child's score is in the medium-risk range. The Follow-Up questions can help clarify this result. Many children who screen positive at this level do NOT have ASD after follow-up. You may also want to discuss these results with your pediatrician.",
+      zh: "您孩子的得分处于中等风险范围。后续问题可以帮助澄清这一结果。许多在此水平筛查阳性的儿童在后续跟进后并没有ASD。您也可以与儿科医生讨论这些结果。"
+    },
+    high: {
+      en: "Your child's score is in the high-risk range. Please consult a developmental pediatrician or psychologist for a comprehensive developmental evaluation. Early identification allows access to early intervention services, which can make a significant positive difference. Remember, this is a screening, not a diagnosis.",
+      zh: "您孩子的得分处于高风险范围。请咨询发育儿科医生或心理学家进行全面的发育评估。早期发现有助于获得早期干预服务，这可以产生显著的积极影响。请记住，这是筛查，不是诊断。"
+    }
+  };
+
+  document.getElementById('resultMessage').textContent = messages[risk][currentLang === 'en' ? 'en' : 'zh'];
+  document.getElementById('resultMessageZh').textContent = messages[risk][currentLang === 'en' ? 'zh' : 'en'];
+
+  // Failed items
+  const failedIndices = [];
+  for (let i = 0; i < 20; i++) {
+    if (isFailed(i)) failedIndices.push(i);
+  }
+
+  const failedContainer = document.getElementById('failedItems');
+  const failedList = document.getElementById('failedItemsList');
+  if (failedIndices.length > 0) {
+    failedContainer.style.display = '';
+    failedList.innerHTML = failedIndices.map(i => {
+      const q = QUESTIONS[i];
+      return `<div class="failed-item">
+        <span class="item-num">#${q.id}${q.reverse ? '*' : ''}</span>
+        <span>${currentLang === 'en' ? q.en : q.zh}</span>
+      </div>`;
+    }).join('');
+  } else {
+    failedContainer.style.display = 'none';
+  }
+
+  // Next steps
+  const nextStepsEl = document.getElementById('nextSteps');
+  const steps = {
+    low: {
+      en: '<h3>What to do next</h3><ul><li>No further action is required at this time</li><li>Continue routine developmental check-ups with your pediatrician</li><li>If you have any concerns in the future, you can retake this screening or ask your doctor</li><li>The AAP recommends developmental screening at 9, 18, and 30 months</li></ul>',
+      zh: '<h3>后续建议</h3><ul><li>目前不需要进一步行动</li><li>继续与儿科医生进行常规发育检查</li><li>如果将来有任何担忧，可以重新进行此筛查或咨询医生</li><li>美国儿科学会建议在9个月、18个月和30个月进行发育筛查</li></ul>'
+    },
+    medium: {
+      en: '<h3>What to do next</h3><ul><li><strong>Recommended:</strong> Complete the Follow-Up questions below to clarify results</li><li>Share these results with your child\'s pediatrician</li><li>Consider a developmental evaluation if concerns persist</li><li>Many children with medium-risk scores do not have ASD after follow-up clarification</li></ul>',
+      zh: '<h3>后续建议</h3><ul><li><strong>建议：</strong>完成下方的后续问题以澄清结果</li><li>与孩子的儿科医生分享这些结果</li><li>如果担忧持续存在，考虑进行发育评估</li><li>许多中等风险得分的儿童在后续澄清后并没有ASD</li></ul>'
+    },
+    high: {
+      en: '<h3>What to do next</h3><ul><li><strong>Refer for diagnostic evaluation immediately</strong></li><li>Contact your pediatrician to discuss these results</li><li>Request a referral to a developmental specialist</li><li>Look into your local early intervention program (in the US: contact your state\'s Part C Early Intervention program)</li><li>Early intervention can begin even before a formal diagnosis</li></ul>',
+      zh: '<h3>后续建议</h3><ul><li><strong>请立即转介进行诊断评估</strong></li><li>联系您的儿科医生讨论这些结果</li><li>请求转介到发育专科医生</li><li>了解当地的早期干预项目</li><li>早期干预甚至可以在正式诊断之前开始</li></ul>'
+    }
+  };
+
+  nextStepsEl.innerHTML = steps[risk][currentLang];
+
+  // Follow-up button
+  document.getElementById('followupBtn').style.display = risk === 'medium' ? '' : 'none';
+
+  applyLang();
+}
+
+// ==================== FOLLOW-UP ====================
+
+function startFollowUp() {
+  followUpAnswers = {};
+  showScreen('followupScreen');
+  renderFollowUp();
+}
+
+function renderFollowUp() {
+  const failedIndices = [];
+  for (let i = 0; i < 20; i++) {
+    if (isFailed(i)) failedIndices.push(i);
+  }
+
+  const content = document.getElementById('followupContent');
+  let html = '';
+
+  failedIndices.forEach(idx => {
+    const itemId = QUESTIONS[idx].id;
+    const fuData = FOLLOWUP_QUESTIONS[itemId];
+
+    if (!fuData) {
+      // No follow-up available for this item — it passes through as still failed
+      html += `<div class="followup-item-card">
+        <div class="followup-item-header">${currentLang === 'en' ? `Item ${itemId}` : `第${itemId}项`}</div>
+        <div class="followup-item-question">${currentLang === 'en' ? QUESTIONS[idx].en : QUESTIONS[idx].zh}</div>
+        <div class="followup-item-question-zh">${currentLang === 'en' ? QUESTIONS[idx].zh : QUESTIONS[idx].en}</div>
+        <div style="padding:12px;background:var(--gray-50);border-radius:8px;font-size:13px;color:var(--gray-500);">
+          ${currentLang === 'en' ? 'No follow-up questions available for this item. The initial screening result will be used.' : '此项目无后续问题。将使用初始筛查结果。'}
+        </div>
+      </div>`;
+      return;
+    }
+
+    html += `<div class="followup-item-card">
+      <div class="followup-item-header">${currentLang === 'en' ? fuData.en : fuData.zh}</div>
+      <div class="followup-item-question">${currentLang === 'en' ? fuData.originalEn : fuData.originalZh}</div>
+      <div class="followup-item-question-zh">${currentLang === 'en' ? fuData.originalZh : fuData.originalEn}</div>`;
+
+    fuData.subs.forEach((sub, si) => {
+      const key = `${itemId}_${si}`;
+      html += `<div class="followup-sub-question">
+        <div class="followup-sub-text">${currentLang === 'en' ? sub.en : sub.zh}</div>
+        <div class="followup-sub-text-zh">${currentLang === 'en' ? sub.zh : sub.en}</div>
+        <div style="font-size:12px;color:var(--gray-400);margin-bottom:8px;">
+          <span style="color:var(--green-600);">Pass: ${currentLang === 'en' ? sub.passExample.en : sub.passExample.zh}</span> &nbsp;|&nbsp;
+          <span style="color:var(--red-500);">Fail: ${currentLang === 'en' ? sub.failExample.en : sub.failExample.zh}</span>
+        </div>
+        <div class="followup-sub-buttons">
+          <button class="btn-fu btn-fu-pass" id="fu_pass_${key}" onclick="answerFollowUp('${key}', true)">
+            ${currentLang === 'en' ? 'Pass' : '通过'}
+          </button>
+          <button class="btn-fu btn-fu-fail" id="fu_fail_${key}" onclick="answerFollowUp('${key}', false)">
+            ${currentLang === 'en' ? 'Fail' : '未通过'}
+          </button>
+        </div>
+      </div>`;
+    });
+
+    html += `</div>`;
+  });
+
+  content.innerHTML = html;
+  applyLang();
+}
+
+function answerFollowUp(key, pass) {
+  followUpAnswers[key] = pass;
+  // Update button styles
+  const passBtn = document.getElementById('fu_pass_' + key);
+  const failBtn = document.getElementById('fu_fail_' + key);
+  passBtn.classList.toggle('selected', pass);
+  failBtn.classList.toggle('selected', !pass);
+}
+
+function submitFollowUp() {
+  // For items with follow-up: item passes if majority of sub-questions pass
+  // For items without follow-up: item remains failed
+
+  const failedIndices = [];
+  for (let i = 0; i < 20; i++) {
+    if (isFailed(i)) failedIndices.push(i);
+  }
+
+  let fuFailCount = 0;
+
+  failedIndices.forEach(idx => {
+    const itemId = QUESTIONS[idx].id;
+    const fuData = FOLLOWUP_QUESTIONS[itemId];
+
+    if (!fuData) {
+      // No follow-up — remains failed
+      fuFailCount++;
+      return;
+    }
+
+    let subPasses = 0;
+    let subTotal = fuData.subs.length;
+    let answered = 0;
+
+    fuData.subs.forEach((_, si) => {
+      const key = `${itemId}_${si}`;
+      if (followUpAnswers[key] !== undefined) {
+        answered++;
+        if (followUpAnswers[key] === true) subPasses++;
+      }
+    });
+
+    // If not all answered, treat unanswered as fail
+    if (subPasses <= subTotal / 2) {
+      fuFailCount++;
+    }
+  });
+
+  showFollowUpResults(fuFailCount);
+}
+
+function showFollowUpResults(fuScore) {
+  showScreen('followupResultsScreen');
+
+  const risk = fuScore <= 2 ? 'low' : fuScore <= 7 ? 'medium' : 'high';
+
+  const iconEl = document.getElementById('fuResultIcon');
+  iconEl.className = 'result-icon ' + risk;
+  if (risk === 'low') iconEl.textContent = '✓';
+  else if (risk === 'medium') iconEl.textContent = '!';
+  else iconEl.textContent = '!!';
+
+  const levelEl = document.getElementById('fuResultLevel');
+  levelEl.className = 'result-level ' + risk;
+  const levelTexts = {
+    low: { en: 'Low Risk (After Follow-Up)', zh: '低风险（后续跟进后）' },
+    medium: { en: 'Medium Risk (After Follow-Up)', zh: '中等风险（后续跟进后）' },
+    high: { en: 'High Risk (After Follow-Up)', zh: '高风险（后续跟进后）' }
+  };
+  levelEl.textContent = levelTexts[risk][currentLang];
+
+  document.getElementById('fuResultScore').innerHTML = `${fuScore} <span>/ ${getScore()}</span>`;
+
+  const messages = {
+    low: {
+      en: "After the follow-up interview, your child's score has moved to the low-risk range. This is a reassuring result. Many children who initially screen in the medium-risk range pass after the follow-up questions. Continue to monitor development and discuss any concerns with your pediatrician.",
+      zh: "经过后续访谈，您孩子的得分已降至低风险范围。这是一个令人放心的结果。许多最初筛查为中等风险的儿童在后续问题后通过。请继续关注发育情况，并与儿科医生讨论任何担忧。"
+    },
+    medium: {
+      en: "After the follow-up interview, your child still scores in the medium-risk range. Please discuss these results with your child's pediatrician and consider a referral for a developmental evaluation.",
+      zh: "经过后续访谈，您孩子的得分仍在中等风险范围。请与孩子的儿科医生讨论这些结果，并考虑转介进行发育评估。"
+    },
+    high: {
+      en: "After the follow-up interview, your child scores in the high-risk range. Please refer for a diagnostic evaluation as soon as possible. Contact your pediatrician to discuss next steps and request a referral to a developmental specialist.",
+      zh: "经过后续访谈，您孩子的得分处于高风险范围。请尽快转介进行诊断评估。联系您的儿科医生讨论后续步骤，并请求转介到发育专科医生。"
+    }
+  };
+
+  document.getElementById('fuResultMessage').textContent = messages[risk][currentLang === 'en' ? 'en' : 'zh'];
+  document.getElementById('fuResultMessageZh').textContent = messages[risk][currentLang === 'en' ? 'zh' : 'en'];
+
+  const nextStepsEl = document.getElementById('fuNextSteps');
+  const steps = {
+    low: {
+      en: '<h3>What to do next</h3><ul><li>No further action is needed based on this screening</li><li>Continue regular well-child visits with your pediatrician</li><li>Monitor your child\'s development and re-screen if concerns arise</li></ul>',
+      zh: '<h3>后续建议</h3><ul><li>基于此筛查不需要进一步行动</li><li>继续与儿科医生进行常规儿童保健</li><li>关注孩子的发育，如有担忧可重新筛查</li></ul>'
+    },
+    medium: {
+      en: '<h3>What to do next</h3><ul><li>Share these results with your child\'s pediatrician</li><li>Request a referral for developmental evaluation</li><li>Contact your local early intervention program</li><li>A positive follow-up screen warrants professional evaluation</li></ul>',
+      zh: '<h3>后续建议</h3><ul><li>与孩子的儿科医生分享这些结果</li><li>请求转介进行发育评估</li><li>联系当地的早期干预项目</li><li>后续筛查阳性需要进行专业评估</li></ul>'
+    },
+    high: {
+      en: '<h3>What to do next</h3><ul><li><strong>Immediate referral for diagnostic evaluation</strong></li><li>Contact your pediatrician right away</li><li>Access your local early intervention services</li><li>Early intervention can begin before a formal diagnosis is made</li></ul>',
+      zh: '<h3>后续建议</h3><ul><li><strong>立即转介进行诊断评估</strong></li><li>立即联系您的儿科医生</li><li>获取当地的早期干预服务</li><li>早期干预可以在正式诊断之前开始</li></ul>'
+    }
+  };
+
+  nextStepsEl.innerHTML = steps[risk][currentLang];
+  applyLang();
+}
+
+// ==================== INIT ====================
+applyLang();
+</script>
+
+</body>
+</html>

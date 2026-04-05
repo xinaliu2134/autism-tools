@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>ABC Behavior Tracker | ABC行为追踪工具</title>
+<meta name="description" content="ABC behavior tracking tool for ASD families and ABA therapists. Record antecedent-behavior-consequence data, analyze patterns, generate reports. ABC行为追踪工具，用于ASD家庭和ABA治疗师。">
+<meta name="keywords" content="ABC behavior tracking, ABA data collection, behavior analysis, ASD, autism, 行为记录工具, ABC行为追踪, 应用行为分析, 自闭症">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#f8f9fa;--surface:#fff;--surface2:#f1f3f5;--text:#212529;--text2:#495057;--text3:#868e96;
+--border:#dee2e6;--primary:#4263eb;--primary-light:#edf2ff;--primary-dark:#3b5bdb;
+--green:#2b8a3e;--green-bg:#ebfbee;--yellow:#e67700;--yellow-bg:#fff9db;--red:#c92a2a;--red-bg:#ffe3e3;
+--radius:8px;--shadow:0 1px 3px rgba(0,0,0,.08);--shadow2:0 4px 12px rgba(0,0,0,.1);
+--font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+[data-theme="dark"]{
+--bg:#1a1b1e;--surface:#25262b;--surface2:#2c2e33;--text:#c1c2c5;--text2:#909296;--text3:#5c5f66;
+--border:#373a40;--primary:#5c7cfa;--primary-light:#1c2333;--primary-dark:#748ffc;
+--green:#51cf66;--green-bg:#1a2e1f;--yellow:#fcc419;--yellow-bg:#2e2a1a;--red:#ff6b6b;--red-bg:#2e1a1a;
+--shadow:0 1px 3px rgba(0,0,0,.3);--shadow2:0 4px 12px rgba(0,0,0,.4);
+}
+html{font-size:16px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100dvh;padding-bottom:80px}
+
+/* Header */
+.header{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
+.header h1{font-size:1.1rem;font-weight:700}
+.header-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{background:none;border:1px solid var(--border);border-radius:var(--radius);padding:6px 10px;cursor:pointer;color:var(--text2);font-size:.85rem;display:flex;align-items:center;gap:4px}
+.icon-btn:hover{background:var(--surface2)}
+
+/* Tabs */
+.tab-bar{display:flex;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab-btn{flex:1;min-width:0;padding:12px 8px;border:none;background:none;color:var(--text3);font-size:.8rem;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .15s}
+.tab-btn.active{color:var(--primary);border-bottom-color:var(--primary);background:var(--primary-light)}
+.tab-btn:hover{background:var(--surface2)}
+
+/* Tab content */
+.tab-content{display:none;padding:16px;max-width:800px;margin:0 auto}
+.tab-content.active{display:block}
+
+/* Form elements */
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:.8rem;font-weight:600;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px}
+.form-row{display:flex;gap:12px}
+.form-row>*{flex:1}
+input[type="text"],input[type="date"],input[type="time"],input[type="number"],input[type="search"],textarea,select{
+width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);font-size:.95rem;font-family:var(--font);
+background:var(--surface);color:var(--text);transition:border .15s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(66,99,235,.15)}
+textarea{resize:vertical;min-height:60px}
+
+/* Quick select chips */
+.chip-group{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{padding:8px 14px;border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--text2);font-size:.85rem;cursor:pointer;transition:all .15s;user-select:none;-webkit-tap-highlight-color:transparent}
+.chip:hover{background:var(--surface2)}
+.chip.selected{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* Intensity chips */
+.chip.intensity-mild.selected{background:var(--green);border-color:var(--green)}
+.chip.intensity-moderate.selected{background:var(--yellow);border-color:var(--yellow);color:#fff}
+.chip.intensity-severe.selected{background:var(--red);border-color:var(--red);color:#fff}
+
+/* Buttons */
+.btn{padding:12px 24px;border:none;border-radius:var(--radius);font-size:1rem;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.btn-primary{background:var(--primary);color:#fff;width:100%;font-size:1.1rem;padding:14px}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-primary:active{transform:scale(.98)}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--border)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-danger:hover{opacity:.9}
+.btn-sm{padding:6px 12px;font-size:.8rem}
+
+/* Duration input */
+.duration-row{display:flex;gap:8px;align-items:center}
+.duration-row input{width:80px}
+.duration-row select{width:110px}
+
+/* Section dividers */
+.section-title{font-size:1rem;font-weight:700;color:var(--text);margin:20px 0 12px;padding-top:16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.section-title:first-child{border-top:none;margin-top:0;padding-top:0}
+.section-letter{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-weight:800;font-size:.9rem;color:#fff}
+.letter-a{background:#4263eb}
+.letter-b{background:#e67700}
+.letter-c{background:#2b8a3e}
+
+/* Entry cards */
+.entry-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.entry-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.entry-date{font-size:.8rem;color:var(--text3)}
+.entry-badges{display:flex;gap:4px;flex-wrap:wrap}
+.badge{padding:2px 8px;border-radius:10px;font-size:.7rem;font-weight:600}
+.badge-mild{background:var(--green-bg);color:var(--green)}
+.badge-moderate{background:var(--yellow-bg);color:var(--yellow)}
+.badge-severe{background:var(--red-bg);color:var(--red)}
+.badge-setting{background:var(--primary-light);color:var(--primary)}
+.badge-function{background:var(--surface2);color:var(--text2)}
+.entry-abc{display:grid;gap:8px}
+.entry-abc-item{display:flex;gap:8px;font-size:.9rem;line-height:1.4}
+.entry-abc-label{font-weight:700;min-width:20px}
+.entry-abc-label.a-label{color:#4263eb}
+.entry-abc-label.b-label{color:#e67700}
+.entry-abc-label.c-label{color:#2b8a3e}
+.entry-actions{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+
+/* Filters */
+.filter-bar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.filter-bar .form-group{margin-bottom:0;min-width:140px}
+.filter-bar .form-label{margin-bottom:4px}
+
+/* Pagination */
+.pagination{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px;padding:12px 0}
+.pagination button{padding:8px 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);cursor:pointer;font-size:.85rem}
+.pagination button:hover{background:var(--surface2)}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
+.pagination span{font-size:.85rem;color:var(--text2)}
+
+/* Charts */
+.chart-container{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:var(--shadow)}
+.chart-title{font-size:.9rem;font-weight:700;margin-bottom:12px;color:var(--text)}
+.chart-subtitle{font-size:.75rem;color:var(--text3);margin-bottom:12px}
+.bar-chart{display:flex;align-items:flex-end;gap:4px;height:180px;padding:0 4px}
+.bar-wrapper{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.bar{width:100%;max-width:50px;border-radius:4px 4px 0 0;transition:height .3s;min-height:2px;cursor:pointer;position:relative}
+.bar:hover{opacity:.85}
+.bar-label{font-size:.65rem;color:var(--text3);margin-top:4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60px}
+.bar-value{font-size:.65rem;color:var(--text2);margin-bottom:2px;font-weight:600}
+.donut-container{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center}
+.donut-legend{display:flex;flex-direction:column;gap:6px}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--text2)}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.no-data{text-align:center;padding:40px 20px;color:var(--text3);font-size:.9rem}
+.trend-line-container{height:200px;position:relative}
+
+/* Report */
+.report-section{margin-bottom:24px}
+.report-section h3{font-size:1rem;font-weight:700;margin-bottom:8px;color:var(--text)}
+.report-stat{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:.9rem}
+.report-stat:last-child{border-bottom:none}
+.stat-label{color:var(--text2)}
+.stat-value{font-weight:600}
+.report-highlight{background:var(--primary-light);border:1px solid var(--primary);border-radius:var(--radius);padding:12px;margin-bottom:12px;font-size:.9rem;color:var(--text)}
+.report-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+
+/* Toast */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 20px;border-radius:20px;font-size:.85rem;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+[data-theme="dark"] .toast{background:#e9ecef;color:#212529}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:12px;padding:20px;width:100%;max-width:500px;max-height:85vh;overflow-y:auto;box-shadow:var(--shadow2)}
+.modal h2{font-size:1.1rem;margin-bottom:16px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+
+/* Empty state */
+.empty-state{text-align:center;padding:60px 20px}
+.empty-state h3{font-size:1.1rem;margin-bottom:8px;color:var(--text)}
+.empty-state p{color:var(--text3);font-size:.9rem;margin-bottom:16px}
+
+/* Print */
+@media print{
+.header,.tab-bar,.filter-bar,.entry-actions,.btn,.icon-btn,.report-controls,.pagination,.no-print{display:none!important}
+.tab-content{display:block!important;padding:0}
+.tab-content:not(#tab-report){display:none!important}
+#tab-report{display:block!important}
+body{padding:0;background:#fff;color:#000}
+.entry-card,.chart-container{break-inside:avoid;box-shadow:none;border:1px solid #ccc}
+}
+
+/* Responsive */
+@media(max-width:500px){
+.form-row{flex-direction:column;gap:8px}
+.filter-bar{flex-direction:column}
+.filter-bar .form-group{width:100%}
+.donut-container{flex-direction:column;align-items:center}
+}
+
+/* Success flash */
+@keyframes successFlash{0%{background:var(--green-bg)}100%{background:var(--surface)}}
+.flash-success{animation:successFlash .8s ease}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1 id="appTitle">ABC Tracker</h1>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="toggleLang()" id="langBtn" title="Switch language">EN/中</button>
+    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle dark mode">Dark</button>
+    <button class="icon-btn" onclick="openSettings()" title="Settings">Menu</button>
+  </div>
+</div>
+
+<div class="tab-bar" id="tabBar">
+  <button class="tab-btn active" data-tab="record" onclick="switchTab('record')"><span data-i18n="tab_record">Record</span></button>
+  <button class="tab-btn" data-tab="history" onclick="switchTab('history')"><span data-i18n="tab_history">History</span></button>
+  <button class="tab-btn" data-tab="analysis" onclick="switchTab('analysis')"><span data-i18n="tab_analysis">Patterns</span></button>
+  <button class="tab-btn" data-tab="report" onclick="switchTab('report')"><span data-i18n="tab_report">Report</span></button>
+</div>
+
+<!-- ==================== TAB 1: RECORD ==================== -->
+<div class="tab-content active" id="tab-record">
+  <div class="section-title" style="border-top:none;margin-top:0;padding-top:0">
+    <span data-i18n="context_title">Context</span>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label" data-i18n="label_date">Date</label>
+      <input type="date" id="entryDate">
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="label_time">Time</label>
+      <input type="time" id="entryTime">
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label" data-i18n="label_setting">Setting</label>
+      <select id="entrySetting">
+        <option value="Home" data-i18n-opt="setting_home">Home</option>
+        <option value="School" data-i18n-opt="setting_school">School</option>
+        <option value="Community" data-i18n-opt="setting_community">Community</option>
+        <option value="Therapy" data-i18n-opt="setting_therapy">Therapy</option>
+        <option value="Other" data-i18n-opt="setting_other">Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="label_state">State before</label>
+      <select id="entryState">
+        <option value="Calm" data-i18n-opt="state_calm">Calm</option>
+        <option value="Tired" data-i18n-opt="state_tired">Tired</option>
+        <option value="Hungry" data-i18n-opt="state_hungry">Hungry</option>
+        <option value="Overstimulated" data-i18n-opt="state_overstimulated">Overstimulated</option>
+        <option value="Anxious" data-i18n-opt="state_anxious">Anxious</option>
+        <option value="Other" data-i18n-opt="state_other">Other</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="section-title"><span class="section-letter letter-a">A</span><span data-i18n="section_antecedent">Antecedent — What happened before?</span></div>
+  <div class="chip-group" id="antecedentChips"></div>
+  <div class="form-group">
+    <textarea id="antecedentDetail" rows="2" data-i18n-ph="ph_antecedent" placeholder="Details about what happened before..."></textarea>
+  </div>
+
+  <div class="section-title"><span class="section-letter letter-b">B</span><span data-i18n="section_behavior">Behavior — What did the child do?</span></div>
+  <div class="chip-group" id="behaviorChips"></div>
+  <div class="form-group">
+    <label class="form-label" data-i18n="label_intensity">Intensity</label>
+    <div class="chip-group" id="intensityChips"></div>
+  </div>
+  <div class="form-group">
+    <label class="form-label" data-i18n="label_duration">Duration</label>
+    <div class="duration-row">
+      <input type="number" id="durationValue" min="0" placeholder="0">
+      <select id="durationUnit">
+        <option value="seconds" data-i18n-opt="unit_seconds">seconds</option>
+        <option value="minutes" data-i18n-opt="unit_minutes">minutes</option>
+      </select>
+    </div>
+  </div>
+  <div class="form-group">
+    <textarea id="behaviorDetail" rows="2" data-i18n-ph="ph_behavior" placeholder="Describe the behavior objectively..."></textarea>
+  </div>
+
+  <div class="section-title"><span class="section-letter letter-c">C</span><span data-i18n="section_consequence">Consequence — What happened after?</span></div>
+  <div class="chip-group" id="consequenceChips"></div>
+  <div class="form-group">
+    <textarea id="consequenceDetail" rows="2" data-i18n-ph="ph_consequence" placeholder="Describe what happened after the behavior..."></textarea>
+  </div>
+
+  <div class="section-title"><span data-i18n="section_function">Behavior Function (optional)</span></div>
+  <div class="chip-group" id="functionChips"></div>
+
+  <div style="margin-top:20px">
+    <button class="btn btn-primary" onclick="saveEntry()" id="saveBtn" data-i18n="btn_save">Save Entry</button>
+  </div>
+</div>
+
+<!-- ==================== TAB 2: HISTORY ==================== -->
+<div class="tab-content" id="tab-history">
+  <div class="filter-bar">
+    <div class="form-group">
+      <label class="form-label" data-i18n="label_search">Search</label>
+      <input type="search" id="searchInput" data-i18n-ph="ph_search" placeholder="Search entries..." oninput="renderHistory()">
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="label_from">From</label>
+      <input type="date" id="filterFrom" onchange="renderHistory()">
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="label_to">To</label>
+      <input type="date" id="filterTo" onchange="renderHistory()">
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="label_filter_behavior">Behavior</label>
+      <select id="filterBehavior" onchange="renderHistory()"><option value="">All</option></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="label_filter_setting">Setting</label>
+      <select id="filterSetting" onchange="renderHistory()"><option value="">All</option></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="label_filter_function">Function</label>
+      <select id="filterFunction" onchange="renderHistory()"><option value="">All</option></select>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px">
+    <button class="btn btn-secondary btn-sm" onclick="exportCSV()" data-i18n="btn_export_csv">Export CSV</button>
+    <button class="btn btn-secondary btn-sm" onclick="exportJSON()" data-i18n="btn_export_json">Export JSON</button>
+    <label class="btn btn-secondary btn-sm" style="cursor:pointer" data-i18n="btn_import_json">Import JSON<input type="file" accept=".json" onchange="importJSON(event)" style="display:none"></label>
+  </div>
+  <div id="historyList"></div>
+  <div class="pagination" id="pagination"></div>
+</div>
+
+<!-- ==================== TAB 3: ANALYSIS ==================== -->
+<div class="tab-content" id="tab-analysis">
+  <div id="analysisContent"></div>
+</div>
+
+<!-- ==================== TAB 4: REPORT ==================== -->
+<div class="tab-content" id="tab-report">
+  <div class="report-controls no-print">
+    <div class="form-group">
+      <label class="form-label" data-i18n="label_report_from">Report From</label>
+      <input type="date" id="reportFrom" onchange="renderReport()">
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="label_report_to">Report To</label>
+      <input type="date" id="reportTo" onchange="renderReport()">
+    </div>
+    <button class="btn btn-secondary btn-sm" onclick="window.print()" data-i18n="btn_print">Print Report</button>
+  </div>
+  <div id="reportContent"></div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <h2 data-i18n="settings_title">Settings</h2>
+    <div class="form-group">
+      <button class="btn btn-secondary" onclick="exportJSON()" style="width:100%;margin-bottom:8px" data-i18n="btn_backup">Backup Data (JSON)</button>
+      <label class="btn btn-secondary" style="width:100%;margin-bottom:8px;cursor:pointer" data-i18n="btn_restore">Restore Data (JSON)<input type="file" accept=".json" onchange="importJSON(event)" style="display:none"></label>
+      <button class="btn btn-danger" onclick="clearAllData()" style="width:100%" data-i18n="btn_clear_all">Clear All Data</button>
+    </div>
+    <p style="font-size:.75rem;color:var(--text3);margin-top:12px" data-i18n="privacy_note">All data is stored locally on your device. Nothing is sent to any server.</p>
+    <p style="font-size:.7rem;color:var(--text3);margin-top:8px">Based on Cooper, Heron & Heward (2020) Applied Behavior Analysis, 3rd ed. and Bijou, Peterson & Ault (1968) ABC model.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeSettings()" data-i18n="btn_close">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h2 data-i18n="edit_title">Edit Entry</h2>
+    <div id="editForm"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeEdit()" data-i18n="btn_cancel">Cancel</button>
+      <button class="btn btn-primary" style="width:auto;padding:10px 20px" onclick="saveEdit()" data-i18n="btn_save_changes">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========================================
+   DATA & STATE
+   ======================================== */
+const STORAGE_KEY = 'abc_tracker_entries';
+const SETTINGS_KEY = 'abc_tracker_settings';
+const PAGE_SIZE = 20;
+let currentPage = 1;
+let editingId = null;
+
+function getEntries() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  catch { return []; }
+}
+function setEntries(entries) { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); }
+function getSettings() {
+  try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || { lang: 'en', theme: 'light' }; }
+  catch { return { lang: 'en', theme: 'light' }; }
+}
+function setSettings(s) { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); }
+
+/* ========================================
+   i18n
+   ======================================== */
+const i18n = {
+  en: {
+    tab_record: 'Record', tab_history: 'History', tab_analysis: 'Patterns', tab_report: 'Report',
+    context_title: 'Context', label_date: 'Date', label_time: 'Time', label_setting: 'Setting', label_state: 'State before',
+    setting_home: 'Home', setting_school: 'School', setting_community: 'Community', setting_therapy: 'Therapy', setting_other: 'Other',
+    state_calm: 'Calm', state_tired: 'Tired', state_hungry: 'Hungry', state_overstimulated: 'Overstimulated', state_anxious: 'Anxious', state_other: 'Other',
+    section_antecedent: 'Antecedent \u2014 What happened before?',
+    section_behavior: 'Behavior \u2014 What did the child do?',
+    section_consequence: 'Consequence \u2014 What happened after?',
+    section_function: 'Behavior Function (optional)',
+    label_intensity: 'Intensity', label_duration: 'Duration',
+    ph_antecedent: 'Details about what happened before...',
+    ph_behavior: 'Describe the behavior objectively...',
+    ph_consequence: 'Describe what happened after the behavior...',
+    btn_save: 'Save Entry', btn_saving: 'Saved!',
+    label_search: 'Search', ph_search: 'Search entries...', label_from: 'From', label_to: 'To',
+    label_filter_behavior: 'Behavior', label_filter_setting: 'Setting', label_filter_function: 'Function',
+    btn_export_csv: 'Export CSV', btn_export_json: 'Export JSON', btn_import_json: 'Import JSON',
+    settings_title: 'Settings', btn_backup: 'Backup Data (JSON)', btn_restore: 'Restore Data (JSON)', btn_clear_all: 'Clear All Data',
+    privacy_note: 'All data is stored locally on your device. Nothing is sent to any server.',
+    btn_close: 'Close', edit_title: 'Edit Entry', btn_cancel: 'Cancel', btn_save_changes: 'Save Changes',
+    label_report_from: 'Report From', label_report_to: 'Report To', btn_print: 'Print Report',
+    btn_edit: 'Edit', btn_delete: 'Delete',
+    confirm_delete: 'Delete this entry?', confirm_clear: 'Delete ALL data? This cannot be undone.',
+    toast_saved: 'Entry saved', toast_deleted: 'Entry deleted', toast_imported: 'Data imported',
+    toast_cleared: 'All data cleared', toast_exported: 'File exported',
+    empty_history: 'No entries yet', empty_history_sub: 'Record your first ABC entry to get started.',
+    empty_analysis: 'Not enough data', empty_analysis_sub: 'Record at least 3 entries to see pattern analysis.',
+    empty_report: 'No data for this period', btn_go_record: 'Record Entry',
+    all: 'All',
+    // Chips
+    ant_transition: 'Transition', ant_demand: 'Demand/Request', ant_denied: 'Denied Access', ant_sensory: 'Sensory Input',
+    ant_social: 'Social Interaction', ant_unstructured: 'Unstructured Time', ant_routine_change: 'Change in Routine', ant_other: 'Other',
+    beh_crying: 'Crying/Screaming', beh_hitting: 'Hitting/Kicking', beh_self_injury: 'Self-Injury', beh_elopement: 'Elopement/Running',
+    beh_refusal: 'Refusal', beh_meltdown: 'Meltdown', beh_stimming: 'Stimming', beh_verbal: 'Verbal Outburst',
+    beh_property: 'Property Destruction', beh_other: 'Other',
+    int_mild: 'Mild', int_moderate: 'Moderate', int_severe: 'Severe',
+    con_redirect: 'Verbal Redirect', con_prompt: 'Physical Prompt', con_ignored: 'Ignored', con_access: 'Given Access',
+    con_removed: 'Removed from Situation', con_comfort: 'Comfort/Calm Down', con_timeout: 'Time Out',
+    con_reinforcement: 'Reinforcement Given', con_other: 'Other',
+    func_escape: 'Escape/Avoidance', func_attention: 'Attention', func_tangible: 'Access to Tangible',
+    func_sensory: 'Sensory/Automatic', func_unknown: 'Unknown',
+    unit_seconds: 'seconds', unit_minutes: 'minutes',
+    // Analysis
+    freq_by_day: 'Frequency by Day of Week', freq_by_time: 'Frequency by Time of Day',
+    freq_by_setting: 'Frequency by Setting', common_antecedents: 'Most Common Antecedents',
+    consequence_effect: 'Consequence Usage', function_dist: 'Behavior Function Distribution',
+    trend_title: 'Behavior Trend Over Time', trend_sub: 'Daily incident count',
+    day_mon: 'Mon', day_tue: 'Tue', day_wed: 'Wed', day_thu: 'Thu', day_fri: 'Fri', day_sat: 'Sat', day_sun: 'Sun',
+    time_morning: 'Morning', time_afternoon: 'Afternoon', time_evening: 'Evening',
+    // Report
+    report_title: 'ABC Behavior Summary Report', report_period: 'Report Period',
+    report_total: 'Total Incidents', report_daily_avg: 'Daily Average',
+    report_top_behaviors: 'Top Behaviors', report_top_antecedents: 'Top Antecedents',
+    report_top_consequences: 'Top Consequences', report_top_functions: 'Top Functions',
+    report_intensity_dist: 'Intensity Distribution', report_settings_dist: 'Settings Distribution',
+    report_pattern_highlights: 'Pattern Highlights',
+    report_most_common_day: 'Most common day',
+    report_most_common_time: 'Most common time of day',
+    report_most_common_setting: 'Most common setting',
+    report_trend: 'Trend',
+    report_trend_improving: 'Improving (fewer incidents recently)',
+    report_trend_stable: 'Stable',
+    report_trend_worsening: 'Worsening (more incidents recently)',
+  },
+  zh: {
+    tab_record: '记录', tab_history: '历史', tab_analysis: '模式分析', tab_report: '报告',
+    context_title: '情境', label_date: '日期', label_time: '时间', label_setting: '场景', label_state: '之前状态',
+    setting_home: '家里', setting_school: '学校', setting_community: '社区', setting_therapy: '治疗', setting_other: '其他',
+    state_calm: '平静', state_tired: '疲倦', state_hungry: '饥饿', state_overstimulated: '过度刺激', state_anxious: '焦虑', state_other: '其他',
+    section_antecedent: '前因 (A) \u2014 之前发生了什么？',
+    section_behavior: '行为 (B) \u2014 孩子做了什么？',
+    section_consequence: '结果 (C) \u2014 之后发生了什么？',
+    section_function: '行为功能（可选）',
+    label_intensity: '强度', label_duration: '持续时间',
+    ph_antecedent: '描述之前发生了什么...',
+    ph_behavior: '客观描述行为...',
+    ph_consequence: '描述行为之后发生了什么...',
+    btn_save: '保存记录', btn_saving: '已保存!',
+    label_search: '搜索', ph_search: '搜索记录...', label_from: '从', label_to: '到',
+    label_filter_behavior: '行为', label_filter_setting: '场景', label_filter_function: '功能',
+    btn_export_csv: '导出CSV', btn_export_json: '导出JSON', btn_import_json: '导入JSON',
+    settings_title: '设置', btn_backup: '备份数据 (JSON)', btn_restore: '恢复数据 (JSON)', btn_clear_all: '清除所有数据',
+    privacy_note: '所有数据存储在您的设备上，不会发送到任何服务器。',
+    btn_close: '关闭', edit_title: '编辑记录', btn_cancel: '取消', btn_save_changes: '保存修改',
+    label_report_from: '报告起始', label_report_to: '报告截止', btn_print: '打印报告',
+    btn_edit: '编辑', btn_delete: '删除',
+    confirm_delete: '删除此记录？', confirm_clear: '删除所有数据？此操作无法撤消。',
+    toast_saved: '记录已保存', toast_deleted: '记录已删除', toast_imported: '数据已导入',
+    toast_cleared: '所有数据已清除', toast_exported: '文件已导出',
+    empty_history: '暂无记录', empty_history_sub: '记录您的第一条ABC数据开始使用。',
+    empty_analysis: '数据不足', empty_analysis_sub: '至少记录3条数据后才能看到模式分析。',
+    empty_report: '此时间段无数据', btn_go_record: '记录数据',
+    all: '全部',
+    ant_transition: '过渡/转换', ant_demand: '要求/指令', ant_denied: '被拒绝', ant_sensory: '感觉输入',
+    ant_social: '社交互动', ant_unstructured: '无结构时间', ant_routine_change: '常规改变', ant_other: '其他',
+    beh_crying: '哭喊/尖叫', beh_hitting: '打/踢', beh_self_injury: '自伤', beh_elopement: '逃跑',
+    beh_refusal: '拒绝', beh_meltdown: '崩溃', beh_stimming: '自我刺激', beh_verbal: '言语爆发',
+    beh_property: '破坏物品', beh_other: '其他',
+    int_mild: '轻度', int_moderate: '中度', int_severe: '重度',
+    con_redirect: '言语引导', con_prompt: '身体提示', con_ignored: '忽略', con_access: '给予访问',
+    con_removed: '带离情境', con_comfort: '安抚/冷静', con_timeout: '暂停',
+    con_reinforcement: '给予强化', con_other: '其他',
+    func_escape: '逃避', func_attention: '注意力', func_tangible: '获取实物',
+    func_sensory: '感觉刺激', func_unknown: '未知',
+    unit_seconds: '秒', unit_minutes: '分钟',
+    freq_by_day: '按星期频率', freq_by_time: '按时间段频率',
+    freq_by_setting: '按场景频率', common_antecedents: '最常见前因',
+    consequence_effect: '结果使用分布', function_dist: '行为功能分布',
+    trend_title: '行为趋势', trend_sub: '每日事件数',
+    day_mon: '周一', day_tue: '周二', day_wed: '周三', day_thu: '周四', day_fri: '周五', day_sat: '周六', day_sun: '周日',
+    time_morning: '上午', time_afternoon: '下午', time_evening: '晚上',
+    report_title: 'ABC行为总结报告', report_period: '报告期间',
+    report_total: '总事件数', report_daily_avg: '日均频率',
+    report_top_behaviors: '主要行为', report_top_antecedents: '主要前因',
+    report_top_consequences: '主要结果', report_top_functions: '主要功能',
+    report_intensity_dist: '强度分布', report_settings_dist: '场景分布',
+    report_pattern_highlights: '模式亮点',
+    report_most_common_day: '最常见日期',
+    report_most_common_time: '最常见时段',
+    report_most_common_setting: '最常见场景',
+    report_trend: '趋势',
+    report_trend_improving: '改善中（近期事件减少）',
+    report_trend_stable: '稳定',
+    report_trend_worsening: '恶化中（近期事件增多）',
+  }
+};
+
+let lang = getSettings().lang || 'en';
+
+function t(key) { return (i18n[lang] && i18n[lang][key]) || (i18n.en[key]) || key; }
+
+function applyI18n() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    el.placeholder = t(el.getAttribute('data-i18n-ph'));
+  });
+  document.querySelectorAll('[data-i18n-opt]').forEach(el => {
+    el.textContent = t(el.getAttribute('data-i18n-opt'));
+  });
+}
+
+function toggleLang() {
+  lang = lang === 'en' ? 'zh' : 'en';
+  const s = getSettings(); s.lang = lang; setSettings(s);
+  applyI18n();
+  buildChips();
+  renderHistory();
+  renderAnalysis();
+  renderReport();
+}
+
+/* ========================================
+   THEME
+   ======================================== */
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('themeBtn').textContent = theme === 'dark' ? 'Light' : 'Dark';
+}
+function toggleTheme() {
+  const s = getSettings();
+  s.theme = s.theme === 'dark' ? 'light' : 'dark';
+  setSettings(s);
+  applyTheme(s.theme);
+}
+
+/* ========================================
+   CHIPS
+   ======================================== */
+const chipDefs = {
+  antecedent: [
+    { key: 'ant_transition', value: 'Transition' },
+    { key: 'ant_demand', value: 'Demand/Request' },
+    { key: 'ant_denied', value: 'Denied Access' },
+    { key: 'ant_sensory', value: 'Sensory Input' },
+    { key: 'ant_social', value: 'Social Interaction' },
+    { key: 'ant_unstructured', value: 'Unstructured Time' },
+    { key: 'ant_routine_change', value: 'Change in Routine' },
+    { key: 'ant_other', value: 'Other' },
+  ],
+  behavior: [
+    { key: 'beh_crying', value: 'Crying/Screaming' },
+    { key: 'beh_hitting', value: 'Hitting/Kicking' },
+    { key: 'beh_self_injury', value: 'Self-Injury' },
+    { key: 'beh_elopement', value: 'Elopement/Running' },
+    { key: 'beh_refusal', value: 'Refusal' },
+    { key: 'beh_meltdown', value: 'Meltdown' },
+    { key: 'beh_stimming', value: 'Stimming' },
+    { key: 'beh_verbal', value: 'Verbal Outburst' },
+    { key: 'beh_property', value: 'Property Destruction' },
+    { key: 'beh_other', value: 'Other' },
+  ],
+  intensity: [
+    { key: 'int_mild', value: 'Mild', cls: 'intensity-mild' },
+    { key: 'int_moderate', value: 'Moderate', cls: 'intensity-moderate' },
+    { key: 'int_severe', value: 'Severe', cls: 'intensity-severe' },
+  ],
+  consequence: [
+    { key: 'con_redirect', value: 'Verbal Redirect' },
+    { key: 'con_prompt', value: 'Physical Prompt' },
+    { key: 'con_ignored', value: 'Ignored' },
+    { key: 'con_access', value: 'Given Access' },
+    { key: 'con_removed', value: 'Removed from Situation' },
+    { key: 'con_comfort', value: 'Comfort/Calm Down' },
+    { key: 'con_timeout', value: 'Time Out' },
+    { key: 'con_reinforcement', value: 'Reinforcement Given' },
+    { key: 'con_other', value: 'Other' },
+  ],
+  function: [
+    { key: 'func_escape', value: 'Escape/Avoidance' },
+    { key: 'func_attention', value: 'Attention' },
+    { key: 'func_tangible', value: 'Access to Tangible' },
+    { key: 'func_sensory', value: 'Sensory/Automatic' },
+    { key: 'func_unknown', value: 'Unknown' },
+  ]
+};
+
+const chipState = { antecedent: [], behavior: [], intensity: '', consequence: [], function: '' };
+
+function buildChips() {
+  ['antecedent', 'behavior', 'consequence'].forEach(group => {
+    const container = document.getElementById(group + 'Chips');
+    container.innerHTML = '';
+    chipDefs[group].forEach(def => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip' + (chipState[group].includes(def.value) ? ' selected' : '');
+      chip.textContent = t(def.key);
+      chip.onclick = () => {
+        const idx = chipState[group].indexOf(def.value);
+        if (idx >= 0) { chipState[group].splice(idx, 1); chip.classList.remove('selected'); }
+        else { chipState[group].push(def.value); chip.classList.add('selected'); }
+      };
+      container.appendChild(chip);
+    });
+  });
+
+  // Intensity (single select)
+  const intContainer = document.getElementById('intensityChips');
+  intContainer.innerHTML = '';
+  chipDefs.intensity.forEach(def => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip ' + (def.cls || '') + (chipState.intensity === def.value ? ' selected' : '');
+    chip.textContent = t(def.key);
+    chip.onclick = () => {
+      chipState.intensity = chipState.intensity === def.value ? '' : def.value;
+      intContainer.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      if (chipState.intensity === def.value) chip.classList.add('selected');
+    };
+    intContainer.appendChild(chip);
+  });
+
+  // Function (single select)
+  const funcContainer = document.getElementById('functionChips');
+  funcContainer.innerHTML = '';
+  chipDefs.function.forEach(def => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip' + (chipState.function === def.value ? ' selected' : '');
+    chip.textContent = t(def.key);
+    chip.onclick = () => {
+      chipState.function = chipState.function === def.value ? '' : def.value;
+      funcContainer.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      if (chipState.function === def.value) chip.classList.add('selected');
+    };
+    funcContainer.appendChild(chip);
+  });
+}
+
+/* ========================================
+   TAB SWITCHING
+   ======================================== */
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === 'tab-' + tab));
+  if (tab === 'history') renderHistory();
+  if (tab === 'analysis') renderAnalysis();
+  if (tab === 'report') renderReport();
+}
+
+/* ========================================
+   SAVE ENTRY
+   ======================================== */
+function saveEntry() {
+  const entry = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    date: document.getElementById('entryDate').value,
+    time: document.getElementById('entryTime').value,
+    setting: document.getElementById('entrySetting').value,
+    state: document.getElementById('entryState').value,
+    antecedents: [...chipState.antecedent],
+    antecedentDetail: document.getElementById('antecedentDetail').value.trim(),
+    behaviors: [...chipState.behavior],
+    intensity: chipState.intensity,
+    durationValue: document.getElementById('durationValue').value,
+    durationUnit: document.getElementById('durationUnit').value,
+    behaviorDetail: document.getElementById('behaviorDetail').value.trim(),
+    consequences: [...chipState.consequence],
+    consequenceDetail: document.getElementById('consequenceDetail').value.trim(),
+    behaviorFunction: chipState.function,
+    createdAt: new Date().toISOString()
+  };
+
+  if (entry.antecedents.length === 0 && !entry.antecedentDetail &&
+      entry.behaviors.length === 0 && !entry.behaviorDetail) {
+    showToast(lang === 'zh' ? '请至少填写前因或行为' : 'Please fill in at least the antecedent or behavior');
+    return;
+  }
+
+  const entries = getEntries();
+  entries.unshift(entry);
+  setEntries(entries);
+  resetForm();
+  showToast(t('toast_saved'));
+
+  const saveBtn = document.getElementById('saveBtn');
+  saveBtn.textContent = t('btn_saving');
+  saveBtn.classList.add('flash-success');
+  setTimeout(() => { saveBtn.textContent = t('btn_save'); saveBtn.classList.remove('flash-success'); }, 800);
+}
+
+function resetForm() {
+  const now = new Date();
+  document.getElementById('entryDate').value = now.toISOString().slice(0, 10);
+  document.getElementById('entryTime').value = now.toTimeString().slice(0, 5);
+  document.getElementById('entrySetting').selectedIndex = 0;
+  document.getElementById('entryState').selectedIndex = 0;
+  document.getElementById('antecedentDetail').value = '';
+  document.getElementById('behaviorDetail').value = '';
+  document.getElementById('consequenceDetail').value = '';
+  document.getElementById('durationValue').value = '';
+  document.getElementById('durationUnit').selectedIndex = 0;
+  chipState.antecedent = [];
+  chipState.behavior = [];
+  chipState.intensity = '';
+  chipState.consequence = [];
+  chipState.function = '';
+  buildChips();
+}
+
+/* ========================================
+   HISTORY
+   ======================================== */
+function getFilteredEntries() {
+  let entries = getEntries();
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const from = document.getElementById('filterFrom').value;
+  const to = document.getElementById('filterTo').value;
+  const behavior = document.getElementById('filterBehavior').value;
+  const setting = document.getElementById('filterSetting').value;
+  const func = document.getElementById('filterFunction').value;
+
+  if (from) entries = entries.filter(e => e.date >= from);
+  if (to) entries = entries.filter(e => e.date <= to);
+  if (behavior) entries = entries.filter(e => e.behaviors.includes(behavior));
+  if (setting) entries = entries.filter(e => e.setting === setting);
+  if (func) entries = entries.filter(e => e.behaviorFunction === func);
+  if (search) {
+    entries = entries.filter(e => {
+      const text = [e.antecedents.join(' '), e.antecedentDetail, e.behaviors.join(' '),
+        e.behaviorDetail, e.consequences.join(' '), e.consequenceDetail, e.setting, e.state].join(' ').toLowerCase();
+      return text.includes(search);
+    });
+  }
+  return entries;
+}
+
+function populateFilterDropdowns() {
+  const entries = getEntries();
+  const behaviors = new Set();
+  const settings = new Set();
+  const functions = new Set();
+  entries.forEach(e => {
+    e.behaviors.forEach(b => behaviors.add(b));
+    if (e.setting) settings.add(e.setting);
+    if (e.behaviorFunction) functions.add(e.behaviorFunction);
+  });
+
+  const fillSelect = (id, values) => {
+    const sel = document.getElementById(id);
+    const current = sel.value;
+    sel.innerHTML = '<option value="">' + t('all') + '</option>';
+    [...values].sort().forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = translateValue(v);
+      sel.appendChild(opt);
+    });
+    sel.value = current;
+  };
+  fillSelect('filterBehavior', behaviors);
+  fillSelect('filterSetting', settings);
+  fillSelect('filterFunction', functions);
+}
+
+function translateValue(v) {
+  const map = {};
+  Object.values(chipDefs).flat().forEach(d => { map[d.value] = t(d.key); });
+  const settingsMap = {
+    Home: t('setting_home'), School: t('setting_school'), Community: t('setting_community'),
+    Therapy: t('setting_therapy'), Other: t('setting_other')
+  };
+  return map[v] || settingsMap[v] || v;
+}
+
+function renderHistory() {
+  populateFilterDropdowns();
+  const filtered = getFilteredEntries();
+  const list = document.getElementById('historyList');
+
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="empty-state"><h3>${t('empty_history')}</h3><p>${t('empty_history_sub')}</p>
+      <button class="btn btn-primary" style="width:auto;padding:10px 24px" onclick="switchTab('record')">${t('btn_go_record')}</button></div>`;
+    document.getElementById('pagination').innerHTML = '';
+    return;
+  }
+
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  if (currentPage > totalPages) currentPage = totalPages;
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const page = filtered.slice(start, start + PAGE_SIZE);
+
+  list.innerHTML = page.map(e => {
+    const intensityCls = e.intensity === 'Mild' ? 'mild' : e.intensity === 'Moderate' ? 'moderate' : e.intensity === 'Severe' ? 'severe' : '';
+    const aText = (e.antecedents.map(translateValue).join(', ') + (e.antecedentDetail ? ' \u2014 ' + esc(e.antecedentDetail) : '')) || '\u2014';
+    const bText = (e.behaviors.map(translateValue).join(', ') + (e.behaviorDetail ? ' \u2014 ' + esc(e.behaviorDetail) : '')) || '\u2014';
+    const dur = e.durationValue ? ` (${e.durationValue} ${t('unit_' + e.durationUnit)})` : '';
+    const cText = (e.consequences.map(translateValue).join(', ') + (e.consequenceDetail ? ' \u2014 ' + esc(e.consequenceDetail) : '')) || '\u2014';
+    return `<div class="entry-card">
+      <div class="entry-header">
+        <div class="entry-date">${e.date} ${e.time}</div>
+        <div class="entry-badges">
+          ${intensityCls ? `<span class="badge badge-${intensityCls}">${translateValue(e.intensity)}</span>` : ''}
+          <span class="badge badge-setting">${translateValue(e.setting)}</span>
+          ${e.behaviorFunction ? `<span class="badge badge-function">${translateValue(e.behaviorFunction)}</span>` : ''}
+        </div>
+      </div>
+      <div class="entry-abc">
+        <div class="entry-abc-item"><span class="entry-abc-label a-label">A:</span><span>${aText}</span></div>
+        <div class="entry-abc-item"><span class="entry-abc-label b-label">B:</span><span>${bText}${dur}</span></div>
+        <div class="entry-abc-item"><span class="entry-abc-label c-label">C:</span><span>${cText}</span></div>
+      </div>
+      <div class="entry-actions">
+        <button class="btn btn-secondary btn-sm" onclick="openEdit('${e.id}')">${t('btn_edit')}</button>
+        <button class="btn btn-secondary btn-sm" onclick="deleteEntry('${e.id}')" style="color:var(--red)">${t('btn_delete')}</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  const pag = document.getElementById('pagination');
+  if (totalPages <= 1) { pag.innerHTML = ''; return; }
+  pag.innerHTML = `
+    <button onclick="currentPage=1;renderHistory()" ${currentPage === 1 ? 'disabled' : ''}>&laquo;</button>
+    <button onclick="currentPage--;renderHistory()" ${currentPage === 1 ? 'disabled' : ''}>&lsaquo;</button>
+    <span>${currentPage} / ${totalPages}</span>
+    <button onclick="currentPage++;renderHistory()" ${currentPage === totalPages ? 'disabled' : ''}>&rsaquo;</button>
+    <button onclick="currentPage=${totalPages};renderHistory()" ${currentPage === totalPages ? 'disabled' : ''}>&raquo;</button>`;
+}
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function deleteEntry(id) {
+  if (!confirm(t('confirm_delete'))) return;
+  const entries = getEntries().filter(e => e.id !== id);
+  setEntries(entries);
+  renderHistory();
+  showToast(t('toast_deleted'));
+}
+
+/* ========================================
+   EDIT ENTRY
+   ======================================== */
+function openEdit(id) {
+  editingId = id;
+  const e = getEntries().find(x => x.id === id);
+  if (!e) return;
+  const form = document.getElementById('editForm');
+  form.innerHTML = `
+    <div class="form-row"><div class="form-group"><label class="form-label">${t('label_date')}</label><input type="date" id="editDate" value="${e.date}"></div>
+    <div class="form-group"><label class="form-label">${t('label_time')}</label><input type="time" id="editTime" value="${e.time}"></div></div>
+    <div class="form-group"><label class="form-label">${t('section_antecedent')}</label><textarea id="editA" rows="2">${esc(e.antecedents.join(', ') + (e.antecedentDetail ? ' - ' + e.antecedentDetail : ''))}</textarea></div>
+    <div class="form-group"><label class="form-label">${t('section_behavior')}</label><textarea id="editB" rows="2">${esc(e.behaviors.join(', ') + (e.behaviorDetail ? ' - ' + e.behaviorDetail : ''))}</textarea></div>
+    <div class="form-group"><label class="form-label">${t('label_intensity')}</label>
+      <select id="editIntensity"><option value="">-</option><option value="Mild" ${e.intensity==='Mild'?'selected':''}>${t('int_mild')}</option>
+      <option value="Moderate" ${e.intensity==='Moderate'?'selected':''}>${t('int_moderate')}</option>
+      <option value="Severe" ${e.intensity==='Severe'?'selected':''}>${t('int_severe')}</option></select></div>
+    <div class="form-group"><label class="form-label">${t('section_consequence')}</label><textarea id="editC" rows="2">${esc(e.consequences.join(', ') + (e.consequenceDetail ? ' - ' + e.consequenceDetail : ''))}</textarea></div>
+  `;
+  document.getElementById('editModal').classList.add('open');
+}
+
+function saveEdit() {
+  const entries = getEntries();
+  const idx = entries.findIndex(e => e.id === editingId);
+  if (idx < 0) return;
+  entries[idx].date = document.getElementById('editDate').value;
+  entries[idx].time = document.getElementById('editTime').value;
+  entries[idx].intensity = document.getElementById('editIntensity').value;
+  const aRaw = document.getElementById('editA').value;
+  const bRaw = document.getElementById('editB').value;
+  const cRaw = document.getElementById('editC').value;
+  // Simple parse: keep first part as chips summary, rest as detail
+  entries[idx].antecedentDetail = aRaw;
+  entries[idx].behaviorDetail = bRaw;
+  entries[idx].consequenceDetail = cRaw;
+  setEntries(entries);
+  closeEdit();
+  renderHistory();
+  showToast(t('toast_saved'));
+}
+
+function closeEdit() { document.getElementById('editModal').classList.remove('open'); editingId = null; }
+
+/* ========================================
+   EXPORT / IMPORT
+   ======================================== */
+function exportCSV() {
+  const entries = getFilteredEntries();
+  if (entries.length === 0) return;
+  const headers = ['Date','Time','Setting','State','Antecedents','Antecedent Detail','Behaviors','Intensity','Duration','Behavior Detail','Consequences','Consequence Detail','Function'];
+  const rows = entries.map(e => [
+    e.date, e.time, e.setting, e.state,
+    e.antecedents.join('; '), e.antecedentDetail,
+    e.behaviors.join('; '), e.intensity,
+    e.durationValue ? e.durationValue + ' ' + e.durationUnit : '',
+    e.behaviorDetail, e.consequences.join('; '), e.consequenceDetail, e.behaviorFunction
+  ].map(v => '"' + (v || '').replace(/"/g, '""') + '"'));
+  const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+  downloadFile(csv, 'abc-data-' + new Date().toISOString().slice(0,10) + '.csv', 'text/csv');
+  showToast(t('toast_exported'));
+}
+
+function exportJSON() {
+  const data = { version: 1, exportedAt: new Date().toISOString(), entries: getEntries() };
+  downloadFile(JSON.stringify(data, null, 2), 'abc-backup-' + new Date().toISOString().slice(0,10) + '.json', 'application/json');
+  showToast(t('toast_exported'));
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      const imported = data.entries || data;
+      if (!Array.isArray(imported)) throw new Error('Invalid format');
+      const existing = getEntries();
+      const existingIds = new Set(existing.map(e => e.id));
+      const newEntries = imported.filter(e => !existingIds.has(e.id));
+      setEntries([...newEntries, ...existing].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || '')));
+      renderHistory();
+      showToast(t('toast_imported') + ` (${newEntries.length} new)`);
+    } catch { showToast('Import failed: invalid file'); }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+  closeSettings();
+}
+
+function downloadFile(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ========================================
+   ANALYSIS (TAB 3)
+   ======================================== */
+const CHART_COLORS = ['#4263eb','#e67700','#2b8a3e','#c92a2a','#862e9c','#0c8599','#d9480f','#5c940d','#e8590c','#1864ab'];
+
+function renderAnalysis() {
+  const entries = getEntries();
+  const container = document.getElementById('analysisContent');
+
+  if (entries.length < 3) {
+    container.innerHTML = `<div class="empty-state"><h3>${t('empty_analysis')}</h3><p>${t('empty_analysis_sub')}</p></div>`;
+    return;
+  }
+
+  let html = '';
+
+  // 1. Frequency by day of week
+  const dayNames = ['day_sun','day_mon','day_tue','day_wed','day_thu','day_fri','day_sat'];
+  const dayCounts = [0,0,0,0,0,0,0];
+  entries.forEach(e => { if (e.date) { const d = new Date(e.date + 'T12:00:00'); dayCounts[d.getDay()]++; }});
+  // Reorder Mon-Sun
+  const orderedDays = [1,2,3,4,5,6,0];
+  const dayData = orderedDays.map(i => ({ label: t(dayNames[i]), count: dayCounts[i] }));
+  html += chartContainer(t('freq_by_day'), renderBarChart(dayData, '#4263eb'));
+
+  // 2. Frequency by time of day
+  const timeCounts = { morning: 0, afternoon: 0, evening: 0 };
+  entries.forEach(e => {
+    if (e.time) {
+      const h = parseInt(e.time.split(':')[0]);
+      if (h < 12) timeCounts.morning++;
+      else if (h < 18) timeCounts.afternoon++;
+      else timeCounts.evening++;
+    }
+  });
+  const timeData = [
+    { label: t('time_morning'), count: timeCounts.morning },
+    { label: t('time_afternoon'), count: timeCounts.afternoon },
+    { label: t('time_evening'), count: timeCounts.evening },
+  ];
+  html += chartContainer(t('freq_by_time'), renderBarChart(timeData, '#e67700'));
+
+  // 3. Frequency by setting
+  const settingCounts = {};
+  entries.forEach(e => { settingCounts[e.setting] = (settingCounts[e.setting] || 0) + 1; });
+  const settingData = Object.entries(settingCounts).map(([k, v]) => ({ label: translateValue(k), count: v })).sort((a, b) => b.count - a.count);
+  html += chartContainer(t('freq_by_setting'), renderBarChart(settingData, '#2b8a3e'));
+
+  // 4. Antecedent analysis (donut)
+  const antCounts = {};
+  entries.forEach(e => e.antecedents.forEach(a => { antCounts[a] = (antCounts[a] || 0) + 1; }));
+  html += chartContainer(t('common_antecedents'), renderDonut(antCounts));
+
+  // 5. Consequence distribution (donut)
+  const conCounts = {};
+  entries.forEach(e => e.consequences.forEach(c => { conCounts[c] = (conCounts[c] || 0) + 1; }));
+  html += chartContainer(t('consequence_effect'), renderDonut(conCounts));
+
+  // 6. Function distribution (donut)
+  const funcCounts = {};
+  entries.forEach(e => { if (e.behaviorFunction) funcCounts[e.behaviorFunction] = (funcCounts[e.behaviorFunction] || 0) + 1; });
+  if (Object.keys(funcCounts).length > 0) {
+    html += chartContainer(t('function_dist'), renderDonut(funcCounts));
+  }
+
+  // 7. Trend line
+  html += chartContainer(t('trend_title'), renderTrendLine(entries), t('trend_sub'));
+
+  container.innerHTML = html;
+}
+
+function chartContainer(title, content, subtitle) {
+  return `<div class="chart-container"><div class="chart-title">${title}</div>${subtitle ? `<div class="chart-subtitle">${subtitle}</div>` : ''}${content}</div>`;
+}
+
+function renderBarChart(data, color) {
+  if (data.length === 0) return '<div class="no-data">No data</div>';
+  const max = Math.max(...data.map(d => d.count), 1);
+  return `<div class="bar-chart">${data.map(d => {
+    const h = Math.max((d.count / max) * 150, 2);
+    return `<div class="bar-wrapper"><div class="bar-value">${d.count}</div><div class="bar" style="height:${h}px;background:${color}" title="${d.label}: ${d.count}"></div><div class="bar-label">${d.label}</div></div>`;
+  }).join('')}</div>`;
+}
+
+function renderDonut(counts) {
+  const items = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  if (items.length === 0) return '<div class="no-data">No data</div>';
+  const total = items.reduce((s, [, v]) => s + v, 0);
+
+  // SVG donut
+  const size = 160;
+  const cx = size / 2, cy = size / 2, r = 55, strokeWidth = 30;
+  let cumAngle = -90;
+  const circumference = 2 * Math.PI * r;
+  let paths = '';
+  items.forEach(([, v], i) => {
+    const pct = v / total;
+    const dashLen = pct * circumference;
+    const dashGap = circumference - dashLen;
+    const rotation = cumAngle;
+    paths += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${CHART_COLORS[i % CHART_COLORS.length]}" stroke-width="${strokeWidth}" stroke-dasharray="${dashLen} ${dashGap}" transform="rotate(${rotation} ${cx} ${cy})" />`;
+    cumAngle += pct * 360;
+  });
+
+  const svg = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${paths}<text x="${cx}" y="${cy}" text-anchor="middle" dy=".3em" font-size="18" font-weight="700" fill="var(--text)">${total}</text></svg>`;
+  const legend = items.slice(0, 8).map(([k, v], i) =>
+    `<div class="legend-item"><span class="legend-dot" style="background:${CHART_COLORS[i % CHART_COLORS.length]}"></span>${translateValue(k)}: ${v} (${Math.round(v/total*100)}%)</div>`
+  ).join('');
+
+  return `<div class="donut-container">${svg}<div class="donut-legend">${legend}</div></div>`;
+}
+
+function renderTrendLine(entries) {
+  // Group by date
+  const dateCounts = {};
+  entries.forEach(e => { if (e.date) dateCounts[e.date] = (dateCounts[e.date] || 0) + 1; });
+  const dates = Object.keys(dateCounts).sort();
+  if (dates.length < 2) return '<div class="no-data">Need at least 2 days of data</div>';
+
+  const values = dates.map(d => dateCounts[d]);
+  const max = Math.max(...values, 1);
+  const w = 600;
+  const h = 180;
+  const padX = 40;
+  const padY = 20;
+  const plotW = w - padX * 2;
+  const plotH = h - padY * 2;
+
+  const points = values.map((v, i) => {
+    const x = padX + (i / (values.length - 1)) * plotW;
+    const y = padY + plotH - (v / max) * plotH;
+    return `${x},${y}`;
+  });
+
+  // Axis labels
+  const firstDate = dates[0].slice(5);
+  const lastDate = dates[dates.length - 1].slice(5);
+
+  const svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto">
+    <line x1="${padX}" y1="${padY}" x2="${padX}" y2="${h-padY}" stroke="var(--border)" stroke-width="1"/>
+    <line x1="${padX}" y1="${h-padY}" x2="${w-padX}" y2="${h-padY}" stroke="var(--border)" stroke-width="1"/>
+    <text x="${padX+4}" y="${padY+12}" font-size="10" fill="var(--text3)">${max}</text>
+    <text x="${padX+4}" y="${h-padY-4}" font-size="10" fill="var(--text3)">0</text>
+    <text x="${padX}" y="${h-4}" font-size="9" fill="var(--text3)">${firstDate}</text>
+    <text x="${w-padX}" y="${h-4}" font-size="9" fill="var(--text3)" text-anchor="end">${lastDate}</text>
+    <polyline points="${points.join(' ')}" fill="none" stroke="#4263eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${values.map((v, i) => {
+      const x = padX + (i / (values.length - 1)) * plotW;
+      const y = padY + plotH - (v / max) * plotH;
+      return `<circle cx="${x}" cy="${y}" r="3" fill="#4263eb"/>`;
+    }).join('')}
+  </svg>`;
+  return `<div class="trend-line-container">${svg}</div>`;
+}
+
+/* ========================================
+   REPORT (TAB 4)
+   ======================================== */
+function renderReport() {
+  const allEntries = getEntries();
+  const from = document.getElementById('reportFrom').value;
+  const to = document.getElementById('reportTo').value;
+
+  let entries = allEntries;
+  if (from) entries = entries.filter(e => e.date >= from);
+  if (to) entries = entries.filter(e => e.date <= to);
+
+  const container = document.getElementById('reportContent');
+  if (entries.length === 0) {
+    container.innerHTML = `<div class="empty-state"><h3>${t('empty_report')}</h3></div>`;
+    return;
+  }
+
+  const dates = entries.map(e => e.date).filter(Boolean).sort();
+  const dateRange = dates.length > 0 ? dates[0] + ' \u2014 ' + dates[dates.length - 1] : '';
+  const uniqueDays = new Set(dates).size;
+  const dailyAvg = uniqueDays > 0 ? (entries.length / uniqueDays).toFixed(1) : 0;
+
+  // Top counts
+  function topN(arr, n) {
+    const counts = {};
+    arr.forEach(v => { counts[v] = (counts[v] || 0) + 1; });
+    return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, n);
+  }
+
+  const topBehaviors = topN(entries.flatMap(e => e.behaviors), 5);
+  const topAntecedents = topN(entries.flatMap(e => e.antecedents), 5);
+  const topConsequences = topN(entries.flatMap(e => e.consequences), 5);
+  const topFunctions = topN(entries.map(e => e.behaviorFunction).filter(Boolean), 5);
+
+  const intensityCounts = topN(entries.map(e => e.intensity).filter(Boolean), 3);
+  const settingCounts = topN(entries.map(e => e.setting).filter(Boolean), 5);
+
+  // Pattern highlights
+  const dayNames = ['day_sun','day_mon','day_tue','day_wed','day_thu','day_fri','day_sat'];
+  const dayCounts = [0,0,0,0,0,0,0];
+  entries.forEach(e => { if (e.date) { const d = new Date(e.date + 'T12:00:00'); dayCounts[d.getDay()]++; }});
+  const peakDay = dayCounts.indexOf(Math.max(...dayCounts));
+
+  const timeCounts = { morning: 0, afternoon: 0, evening: 0 };
+  entries.forEach(e => {
+    if (e.time) { const h = parseInt(e.time.split(':')[0]); if (h < 12) timeCounts.morning++; else if (h < 18) timeCounts.afternoon++; else timeCounts.evening++; }
+  });
+  const peakTime = Object.entries(timeCounts).sort((a, b) => b[1] - a[1])[0];
+
+  // Trend
+  const dateCounts = {};
+  entries.forEach(e => { if (e.date) dateCounts[e.date] = (dateCounts[e.date] || 0) + 1; });
+  const sortedDates = Object.keys(dateCounts).sort();
+  let trendText = t('report_trend_stable');
+  if (sortedDates.length >= 4) {
+    const half = Math.floor(sortedDates.length / 2);
+    const firstHalf = sortedDates.slice(0, half).reduce((s, d) => s + dateCounts[d], 0) / half;
+    const secondHalf = sortedDates.slice(half).reduce((s, d) => s + dateCounts[d], 0) / (sortedDates.length - half);
+    if (secondHalf < firstHalf * 0.8) trendText = t('report_trend_improving');
+    else if (secondHalf > firstHalf * 1.2) trendText = t('report_trend_worsening');
+  }
+
+  const statRow = (label, value) => `<div class="report-stat"><span class="stat-label">${label}</span><span class="stat-value">${value}</span></div>`;
+  const topList = (items) => items.map(([k, v]) => statRow(translateValue(k), v)).join('');
+
+  container.innerHTML = `
+    <h2 style="margin-bottom:16px">${t('report_title')}</h2>
+    <div class="report-section">
+      ${statRow(t('report_period'), dateRange)}
+      ${statRow(t('report_total'), entries.length)}
+      ${statRow(t('report_daily_avg'), dailyAvg)}
+    </div>
+    <div class="report-section"><h3>${t('report_top_behaviors')}</h3>${topList(topBehaviors)}</div>
+    <div class="report-section"><h3>${t('report_top_antecedents')}</h3>${topList(topAntecedents)}</div>
+    <div class="report-section"><h3>${t('report_top_consequences')}</h3>${topList(topConsequences)}</div>
+    ${topFunctions.length > 0 ? `<div class="report-section"><h3>${t('report_top_functions')}</h3>${topList(topFunctions)}</div>` : ''}
+    <div class="report-section"><h3>${t('report_intensity_dist')}</h3>${topList(intensityCounts)}</div>
+    <div class="report-section"><h3>${t('report_settings_dist')}</h3>${topList(settingCounts)}</div>
+    <div class="report-section"><h3>${t('report_pattern_highlights')}</h3>
+      <div class="report-highlight">
+        ${statRow(t('report_most_common_day'), t(dayNames[peakDay]))}
+        ${statRow(t('report_most_common_time'), peakTime ? (peakTime[0] === 'morning' ? t('time_morning') : peakTime[0] === 'afternoon' ? t('time_afternoon') : t('time_evening')) : '-')}
+        ${statRow(t('report_most_common_setting'), settingCounts.length > 0 ? translateValue(settingCounts[0][0]) : '-')}
+        ${statRow(t('report_trend'), trendText)}
+      </div>
+    </div>
+    <p style="font-size:.7rem;color:var(--text3);margin-top:24px;text-align:center">Generated by ABC Behavior Tracker | Based on Cooper, Heron & Heward (2020) ABA methodology</p>
+  `;
+}
+
+/* ========================================
+   SETTINGS / DATA MANAGEMENT
+   ======================================== */
+function openSettings() { document.getElementById('settingsModal').classList.add('open'); }
+function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
+
+function clearAllData() {
+  if (!confirm(t('confirm_clear'))) return;
+  if (!confirm(t('confirm_clear'))) return; // Double confirm
+  localStorage.removeItem(STORAGE_KEY);
+  renderHistory();
+  showToast(t('toast_cleared'));
+  closeSettings();
+}
+
+/* ========================================
+   TOAST
+   ======================================== */
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+/* ========================================
+   INIT
+   ======================================== */
+function init() {
+  const settings = getSettings();
+  applyTheme(settings.theme || 'light');
+  lang = settings.lang || 'en';
+  resetForm();
+  buildChips();
+  applyI18n();
+
+  // Set default report range to last 30 days
+  const now = new Date();
+  document.getElementById('reportTo').value = now.toISOString().slice(0, 10);
+  const thirtyAgo = new Date(now.getTime() - 30 * 86400000);
+  document.getElementById('reportFrom').value = thirtyAgo.toISOString().slice(0, 10);
+
+  // Close modals on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+  });
+}
+
+init();
+</script>
+</body>
+</html>
